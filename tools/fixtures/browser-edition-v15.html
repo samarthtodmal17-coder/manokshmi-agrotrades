@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manokshmi Agrotrades</title>
+<style id="pgs"></style>
+<style>
+:root{--ink:#1c2420;--mut:#66726b;--line:#dfe5e1;--bg:#f5f7f6;--acc:#1f6f43;--acc2:#e8f3ec;--red:#b3261e;--amb:#a86400}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Mangal,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+.app{display:flex;min-height:100vh}
+.side{width:218px;flex:none;background:#fff;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;padding:12px 8px;display:flex;flex-direction:column}
+.brand{padding:6px 10px 12px}.brand b{font-size:16px;color:var(--acc)}.brand small{display:block;color:var(--mut);font-size:11px}
+.nav a{display:flex;justify-content:space-between;gap:6px;padding:8px 10px;border-radius:6px;color:var(--ink);cursor:pointer;font-size:13.5px;white-space:nowrap}
+.nav a small{color:var(--mut);font-size:11px}
+.nav a.on{background:var(--acc2);color:var(--acc);font-weight:600}
+.nav a:hover{background:#f0f4f2}
+.sidefoot{margin-top:auto;padding:10px;font-size:11.5px;color:var(--mut)}
+.main{flex:1;min-width:0;padding:18px 20px 70px;max-width:1240px}
+h1{font-size:20px;margin:0 0 2px}h2{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--mut)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.bar .sp{flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin:12px 0}
+.k{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.v{font-size:20px;font-weight:650;margin-top:2px}
+.btn{border:1px solid #cfd8d3;background:#fff;border-radius:6px;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#f3f6f4}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff}.btn.p:hover{background:#185a37}
+.btn.d{color:var(--red)}
+.btn.sm{padding:3px 8px;font-size:12.5px}
+input,select,textarea{width:100%;padding:7px 9px;border:1px solid #cfd8d3;border-radius:6px;background:#fff}
+input[type=checkbox]{width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid #b9dcc8;border-color:var(--acc)}
+input[readonly]{background:#f3f6f4}
+.f>.fl{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}
+.row{display:flex;gap:6px;align-items:center}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.tw{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #eef1ef;white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;color:var(--mut);background:#fafbfa}
+td.r,th.r{text-align:right}
+tr:hover td{background:#fafcfb}
+.pos{color:var(--acc)}.neg{color:var(--red)}.amb{color:var(--amb)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;background:#eef1ef}
+.tag.g{background:var(--acc2);color:var(--acc)}.tag.r{background:#fbe9e7;color:var(--red)}.tag.a{background:#fff3dc;color:var(--amb)}
+.alert{padding:9px 12px;border-radius:8px;margin:8px 0;background:#fff3dc;color:#6f4300;border:1px solid #f1d9a4}
+.alert.r{background:#fbe9e7;color:#7d1a13;border-color:#f1c4bf}
+.ov{position:fixed;inset:0;background:rgba(20,30,25,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:22px 10px;z-index:50}
+.md{background:#fff;border-radius:10px;width:100%;max-width:600px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.md.wide{max-width:940px}
+.mh{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.mb{padding:16px}.mf{position:sticky;bottom:0;background:#fff;border-radius:0 0 10px 10px;padding:12px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;align-items:center}
+.x{border:0;background:none;font-size:18px;cursor:pointer}
+.sum{background:var(--acc2);border-radius:8px;padding:10px 12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px;margin-top:12px}
+.sum div{font-size:12px;color:var(--mut)}.sum b{display:block;font-size:15px;color:var(--ink)}
+.ln{border:1px solid var(--line);border-radius:8px;padding:10px;margin-bottom:8px;background:#fcfdfc}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c2420;color:#fff;padding:9px 16px;border-radius:8px;z-index:99}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0}
+.tabs a{padding:6px 12px;border-radius:6px;cursor:pointer;border:1px solid var(--line);background:#fff}
+.tabs a.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.mini{height:8px;background:var(--acc);border-radius:4px;min-width:2px}
+.mini.b{background:#7a8f83}
+.lock{position:fixed;inset:0;background:#f5f7f6;z-index:200;display:flex;align-items:center;justify-content:center}
+.lock .card{width:300px;text-align:center}
+.savebar{position:sticky;bottom:0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:14px;box-shadow:0 -4px 14px rgba(0,0,0,.06)}
+/* documents */
+/* ---- colour theme v1.4 ---- */
+:root{--bg:#f3f6f4;--acc:#1f7a4d;--acc2:#e4f4ea;--blue:#2563a8;--blue2:#e6f0fb;--gold:#c58a00;--gold2:#fdf3d8;--plum:#7a3e8e;--teal:#0f7f86;--side:#14352a}
+body{background:linear-gradient(180deg,#eaf3ee 0,#f3f6f4 260px) no-repeat,var(--bg)}
+.side{background:var(--side);border-right:0}
+.brand b{color:#fff;font-size:17px}.brand small{color:#8fb8a4}
+.nav a{color:#cfe3d8}.nav a small{color:#7fa592}
+.nav a:hover{background:rgba(255,255,255,.08)}
+.nav a.on{background:#fff;color:var(--side);font-weight:600}.nav a.on small{color:var(--acc)}
+.sidefoot{color:#8fb8a4}
+h1{color:var(--side)}h2{color:var(--acc)}
+.card{box-shadow:0 1px 2px rgba(20,53,42,.05)}
+.cards .card{border-top:3px solid var(--acc)}
+.cards .card:nth-child(5n+2){border-top-color:var(--blue)}.cards .card:nth-child(5n+2) .v{color:var(--blue)}
+.cards .card:nth-child(5n+3){border-top-color:var(--gold)}.cards .card:nth-child(5n+3) .v{color:#9a6a00}
+.cards .card:nth-child(5n+4){border-top-color:var(--plum)}.cards .card:nth-child(5n+4) .v{color:var(--plum)}
+.cards .card:nth-child(5n+5){border-top-color:var(--teal)}.cards .card:nth-child(5n+5) .v{color:var(--teal)}
+.cards .card:nth-child(5n+1) .v{color:var(--acc)}
+.cards .card .v.neg{color:var(--red)}.cards .card .v.pos{color:var(--acc)}.cards .card .v.amb{color:var(--amb)}
+.btn.p{background:linear-gradient(180deg,#25915c,#1b6e45);border-color:#1b6e45}
+.btn.p:hover{background:#185f3b}
+.btn:hover{background:var(--acc2);border-color:#b7d9c5}
+.btn.d:hover{background:#fbe9e7}
+th{background:#e9f2ed;color:#2f5846}
+tr:hover td{background:#f4faf6}
+.tabs a:hover{background:var(--acc2)}
+.tabs a.on{background:var(--side);border-color:var(--side)}
+.tag.g{background:var(--acc2);color:#17653f}.tag.a{background:var(--gold2);color:#8a5d00}
+.sum{background:var(--blue2);border:1px solid #cfe1f5}.sum b{color:var(--blue)}
+.mini{background:linear-gradient(90deg,#25915c,#5bbf8a)}.mini.b{background:linear-gradient(90deg,#2563a8,#6aa3dc)}
+.mh{background:linear-gradient(90deg,#e4f4ea,#fff);border-radius:10px 10px 0 0}
+.alert{background:var(--gold2);border-left:4px solid var(--gold)}
+.alert.r{border-left-color:var(--red)}
+.savebar{border-top:3px solid var(--acc)}
+.lock{background:linear-gradient(135deg,#14352a,#1f7a4d)}
+.toast{background:var(--side)}
+@media(max-width:820px){.side{background:var(--side)}}
+#printArea{display:none}
+.doc{background:#fff;color:#000;font-size:12px;padding:8px;line-height:1.4}
+.doc .ph{display:flex;gap:10px;align-items:center;border-bottom:2px solid #000;padding-bottom:6px}
+.doc .plogo{height:48px}
+.doc .pf{font-size:18px;font-weight:700}
+.doc .pt{text-align:center;font-weight:700;letter-spacing:.04em;margin:8px 0;font-size:13px}
+.doc table{width:100%;border-collapse:collapse;margin:6px 0}
+.doc th,.doc td{border:1px solid #555;padding:3px 6px;white-space:normal;font-size:12px;text-align:left;background:#fff;color:#000;text-transform:none;letter-spacing:0}
+.doc td.r,.doc th.r{text-align:right}
+.doc tr:hover td{background:#fff}
+.doc .meta{display:flex;justify-content:space-between;gap:10px;margin:6px 0;flex-wrap:wrap}
+.doc .sig{display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;gap:12px}
+.doc .sig img{max-height:64px;max-width:150px;display:block;margin:0 auto}
+.doc .note{font-size:11px;color:#333}
+.doc.t80{width:72mm;font-size:11px}
+.doc.t80 th,.doc.t80 td{font-size:11px;padding:2px 3px}
+.doc.t80 .pf{font-size:15px}.doc.t80 .plogo{height:34px}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important}body{background:#fff}}
+@media(max-width:820px){
+ .app{display:block}.side{position:static;width:auto;height:auto;flex-direction:row;padding:6px;overflow-x:auto}
+ .nav{display:flex;gap:2px}.nav a small{display:none}.brand,.sidefoot{display:none}
+ .main{padding:12px 10px 70px}.v{font-size:17px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand"><b>Agrotrades</b><small>Manokshmi Technologies</small></div>
+  <nav class="nav" id="nav"></nav>
+  <div class="sidefoot" id="sidefoot"></div>
+ </aside>
+ <main class="main" id="main"></main>
+</div>
+<div id="printArea"></div>
+
+<script>
+'use strict';
+/* ================= core ================= */
+const KEY='manokshmi_mandibook_v1';
+const UF={qtl:100,kg:1,kg10:10,kg20:20,candy:355.56,ton:1000};
+const UN={qtl:'/qtl',kg:'/kg',kg10:'/10 kg',kg20:'/20 kg',candy:'/candy',ton:'/tonne'};
+const UL={qtl:'per quintal (100 kg)',kg:'per kg',kg10:'per 10 kg',kg20:'per 20 kg',candy:'per candy (about 356 kg)',ton:'per tonne'};
+const MODES=['Cash','UPI','Bank transfer','Cheque'];
+const CATS=['Transport','Labour / Hamali','Godown rent','Electricity','Salary','Interest','Packing','Market fee','Commission paid','Phone / Office','Other'];
+const SEED=[
+ {id:'onion',name:'Onion',mr:'कांदा',unit:'qtl',gst:0,hsn:'0703'},
+ {id:'kapas',name:'Cotton (Kapas)',mr:'कापूस',unit:'qtl',gst:0,hsn:''},
+ {id:'bale',name:'Cotton Bale',mr:'रुई गाठी',unit:'candy',gst:5,hsn:'5201'},
+ {id:'cseed',name:'Cotton Seed',mr:'सरकी',unit:'qtl',gst:0,hsn:''},
+ {id:'soy',name:'Soybean',mr:'सोयाबीन',unit:'qtl',gst:0,hsn:''},
+ {id:'tur',name:'Tur',mr:'तूर',unit:'qtl',gst:0,hsn:''},
+ {id:'gram',name:'Gram (Harbhara)',mr:'हरभरा',unit:'qtl',gst:0,hsn:''},
+ {id:'maize',name:'Maize',mr:'मका',unit:'qtl',gst:0,hsn:''},
+ {id:'wheat',name:'Wheat',mr:'गहू',unit:'qtl',gst:0,hsn:''},
+ {id:'jowar',name:'Jowar',mr:'ज्वारी',unit:'qtl',gst:0,hsn:''},
+ {id:'turmeric',name:'Turmeric',mr:'हळद',unit:'qtl',gst:0,hsn:''},
+ {id:'tomato',name:'Tomato',mr:'टोमॅटो',unit:'qtl',gst:0,hsn:''}
+];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const pad2=x=>String(x).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())};
+const addDays=(d,k)=>{const t=new Date(d+'T00:00:00');t.setDate(t.getDate()+k);return t.getFullYear()+'-'+pad2(t.getMonth()+1)+'-'+pad2(t.getDate())};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/864e5);
+const dmy=d=>d?d.split('-').reverse().join('-'):'';
+const n=v=>{let x=typeof v==='number'?v:parseFloat(v);if(typeof v==='string'&&isNaN(x))x=parseFloat(nrm(v));else if(typeof v==='string'&&/[,०-९₹]/.test(v))x=parseFloat(nrm(v));return isFinite(x)?x:0};
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const fIN=(x,mn)=>{x=r2(x);if(!isFinite(x))return String(x);const neg=x<0||Object.is(x,-0)&&false;let a=Math.abs(x);let t=a.toFixed(2);let [i,d]=t.split('.');if(mn===0&&d==='00')d='';else if(mn===0&&d[1]==='0')d=d[0];let o=i.length>3?i.slice(0,-3).replace(/\B(?=(\d{2})+(?!\d))/g,',')+','+i.slice(-3):i;return(neg&&(a>0)?'-':'')+o+(d?'.'+d:'')};
+const n2=x=>fIN(x,2);
+const money=x=>{const v=r2(x);return v<0?'-₹'+fIN(-v,0):'₹'+fIN(v,0)};
+const qtlS=kg=>fIN(kg/100,0)+' q';
+const kgS=k=>r2(k).toLocaleString('en-IN',{maximumFractionDigits:2})+' kg';
+const nrm=v=>String(v==null?'':v).replace(/[०-९]/g,c=>c.charCodeAt(0)-2406).replace(/[٠-٩]/g,c=>c.charCodeAt(0)-1632).replace(/[,₹\s]|Rs\.?/gi,'').replace(/[−–—]/g,'-').replace(/[×xX]/g,'*');
+function ex(v){v=nrm(v);if(!v)return 0;if(!/^[0-9.+\-*]+$/.test(v))return NaN;try{const r=Function('"use strict";return ('+v+')')();return isFinite(r)?r:NaN}catch(e){return NaN}}
+const W=v=>{const r=ex(v);return isNaN(r)?0:r};
+const v=id=>{const e=document.getElementById(id);return e?e.value:''};
+function words(num){num=Math.round(num);if(!num)return 'Zero';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],b=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=x=>x<20?a[x]:b[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');
+ const three=x=>(x>99?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+ let o='';const cr=Math.floor(num/1e7);num%=1e7;const lk=Math.floor(num/1e5);num%=1e5;const th=Math.floor(num/1e3);num%=1e3;
+ if(cr)o+=three(cr)+' Crore ';if(lk)o+=two(lk)+' Lakh ';if(th)o+=two(th)+' Thousand ';if(num)o+=three(num);return o.trim()}
+function fresh(){return{v:1,settings:{firm:'Your Trading Company',addr:'',phone:'',gstin:'',licence:'',market:'',upi:'',billNote:'Goods once sold will not be taken back.',footer:'Thank you for your business',printSize:'A4',commPct:0,commPayer:'farmer',feePct:0,hamaliPerBag:0,tolaiPerBag:0,agingDays:45,creditDays:30,intPct:0,openingCash:0,pin:'',lastBackup:'',counters:{pur:1,sal:1,adat:1,rec:1,pay:1},logo:'',stamp:'',sign:'',qr:''},commodities:SEED.map(x=>({...x})),parties:[],purchases:[],sales:[],adats:[],payments:[],expenses:[],rates:[],wastage:[],cheques:[]}}
+function migrate(d){const f=fresh();d.settings=Object.assign(f.settings,d.settings||{});d.settings.counters=Object.assign(f.settings.counters,d.settings.counters||{});
+ ['commodities','parties','purchases','sales','adats','payments','expenses','rates','wastage','cheques'].forEach(k=>{if(!Array.isArray(d[k]))d[k]=f[k]});return d}
+function load(){try{const s=localStorage.getItem(KEY);if(s)return migrate(JSON.parse(s))}catch(e){console.error(e)}return fresh()}
+let db=load();
+function save(){bumpDb();try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('Could not save data (browser storage full or blocked). Please take a backup now: Settings > Backup.')}}
+const ui={view:'dash',q:{},from:{},to:{},lim:{},rep:{tab:'pl',from:'',to:'',day:''},stkAll:false};
+const Craw=id=>{const m=memo('cmap',()=>{const m=new Map();db.commodities.forEach(c=>m.set(c.id,c));return m});return m.get(id)||{...Craw0}};const Craw0={id:'',name:'?',mr:'',unit:'qtl',gst:0,hsn:''};
+const C=id=>{const c=Craw(id);return(db.settings.lang==='mr'&&c.mr)?{...c,name:c.mr}:c};
+const _PD={id:'',name:'(deleted)',village:'',phone:'',type:'both'};
+const P=id=>{const m=memo('pmap',()=>{const m=new Map();db.parties.forEach(p=>m.set(p.id,p));return m});return m.get(id)||(id===''?{..._PD,name:'Opening stock'}:{..._PD})};
+const byDate=(a,b)=>a.date===b.date?(b.at||0)-(a.at||0):a.date<b.date?1:-1;
+const sum=(arr,f)=>arr.reduce((s,x)=>s+n(f(x)),0);
+const peekNo=k=>{const p={pur:'P-',sal:'S-',adat:'A-',rec:'R-',pay:'V-'}[k];return p+String(db.settings.counters[k]).padStart(4,'0')};
+const takeNo=k=>{const x=peekNo(k);db.settings.counters[k]++;return x};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=tr(m);document.body.appendChild(t);setTimeout(()=>t.remove(),2300)}
+
+/* ================= calculations ================= */
+function calcPurchase(p){p.gross=n(p.gross);p.tare=n(p.tare);p.net=r2(Math.max(0,(p.gross-p.tare)*(1-n(p.dedPct)/100)));p.amount=r2(p.net/UF[p.unit]*n(p.rate));
+ p.ded=r2(n(p.hamali)+n(p.tolai)+n(p.otherDed));p.payable=r2(p.amount-p.ded);p.cost=r2(p.payable+n(p.freight));p.costKg=p.net?p.cost/p.net:0;return p}
+function calcSale(s){let sub=0,gst=0,cost=0;s.lines.forEach(l=>{l.qty=n(l.qty);l.amount=r2(l.qty/UF[l.unit]*n(l.rate));l.gstAmt=r2(l.amount*n(l.gst)/100);sub+=l.amount;gst+=l.gstAmt;cost+=l.qty*n(l.costKg)});
+ s.sub=r2(sub);s.gstAmt=r2(gst);s.charges=r2(n(s.freight)+n(s.hamali)+n(s.otherCh));const raw=s.sub+s.gstAmt+s.charges;s.total=Math.round(raw);s.roundOff=r2(s.total-raw);s.cost=r2(cost);s.profit=r2(s.sub-cost);return s}
+function calcAdat(a){a.gross=n(a.gross);a.tare=n(a.tare);a.net=r2(Math.max(0,(a.gross-a.tare)*(1-n(a.dedPct)/100)));a.amount=r2(a.net/UF[a.unit]*n(a.rate));
+ a.comm=r2(a.amount*n(a.commPct)/100);a.fee=r2(a.amount*n(a.feePct)/100);a.ded=r2(n(a.hamali)+n(a.tolai)+n(a.otherDed));
+ a.farmerNet=r2(a.amount-a.ded-(a.commPayer==='farmer'?a.comm:0));a.buyerTotal=r2(a.amount+(a.commPayer==='buyer'?a.comm:0)+a.fee);return a}
+let DBV=0,_mc={};const bumpDb=()=>{DBV++;_mc={}};
+function memo(k,fn){if(_mc.db!==db){_mc={db}}if(!(k in _mc))_mc[k]=fn();return _mc[k]}
+function LOTS(){return memo('lots',_LOTS)}
+function _LOTS(){const m={};db.purchases.forEach(p=>m[p.id]={p,sold:0,waste:0,rev:0,cost:0});
+ db.sales.forEach(s=>s.lines.forEach(l=>{const o=m[l.lotId];if(o){o.sold+=n(l.qty);o.rev+=n(l.amount);o.cost+=n(l.qty)*n(l.costKg)}}));
+ db.wastage.forEach(w=>{const o=m[w.lotId];if(o)o.waste+=n(w.kg)});
+ Object.values(m).forEach(o=>{o.rem=r2(o.p.net-o.sold-o.waste)});return m}
+function allRows(){return memo('rows',_allRows)}
+function _allRows(){const R=[];const add=(pid,date,at,ref,desc,dr,cr)=>{dr=dr||0;cr=cr||0;if(dr<0){cr-=dr;dr=0}if(cr<0){dr-=cr;cr=0}if(dr||cr)R.push({pid,date,at:at||0,ref,desc,dr:r2(dr||0),cr:r2(cr||0)})};
+ db.parties.forEach(p=>{const o=n(p.opening);if(o)add(p.id,'0000-00-00',0,'','Opening balance',o>0?o:0,o<0?-o:0)});
+ db.purchases.forEach(p=>{add(p.partyId,p.date,p.at,p.no,`Purchase ${C(p.commId).name} ${qtlS(p.net)} @ ${n2(p.rate)}${UN[p.unit]}`,0,p.payable);add(p.partyId,p.date,p.at+1,p.no,'Paid ('+p.mode+')',p.paid,0)});
+ db.sales.forEach(s=>{add(s.partyId,s.date,s.at,s.no,`${s.ret?'Sale return':'Sale'} ${s.lines.map(l=>C(l.commId).name+' '+qtlS(Math.abs(l.qty))+' @ '+n2(l.rate)+UN[l.unit]).join(', ')}`,s.total,0);add(s.partyId,s.date,s.at+1,s.no,'Received ('+s.mode+')',0,s.received)});
+ db.adats.forEach(a=>{add(a.farmerId,a.date,a.at,a.no,`Adat sale ${C(a.commId).name} ${qtlS(a.net)} @ ${n2(a.rate)}${UN[a.unit]}`,0,a.farmerNet);add(a.farmerId,a.date,a.at+1,a.no,'Paid ('+a.fMode+')',a.farmerPaid,0);
+  add(a.buyerId,a.date,a.at,a.no,`Adat purchase ${C(a.commId).name} ${qtlS(a.net)} @ ${n2(a.rate)}${UN[a.unit]}`,a.buyerTotal,0);add(a.buyerId,a.date,a.at+1,a.no,'Received ('+a.bMode+')',0,a.buyerRecv)});
+ {const pm=new Map(db.purchases.map(p=>[p.id,p]));db.wastage.forEach(w=>{if(w.ret&&w.amount){const p=pm.get(w.lotId);if(p)add(p.partyId,w.date,w.at,w.no||'RET','Goods returned to farmer - '+C(p.commId).name+' '+qtlS(w.kg),w.amount,0)}})}
+ db.payments.forEach(y=>add(y.partyId,y.date,y.at,y.no,(y.dir==='in'?'Received':'Paid')+' ('+y.mode+')'+(y.ref?' '+y.ref:'')+(y.note?' - '+y.note:''),y.dir==='out'?y.amount:0,y.dir==='in'?y.amount:0));
+ return R.sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:a.at-b.at)}
+function balances(){return memo('bal',_balances)}
+function _balances(){const m={};db.parties.forEach(p=>m[p.id]=0);allRows().forEach(r=>{m[r.pid]=r2((m[r.pid]||0)+r.dr-r.cr)});return m}
+function ledger(pid,from,to){const rows=allRows().filter(r=>r.pid===pid);let bal=0,out=[];
+ rows.forEach(r=>{if(from&&r.date<from&&r.date!=='0000-00-00'||(from&&r.date==='0000-00-00')){bal=r2(bal+r.dr-r.cr);return}
+  if(to&&r.date>to)return;bal=r2(bal+r.dr-r.cr);out.push({...r,bal})});
+ const opening=from?r2(rows.filter(r=>r.date<from||r.date==='0000-00-00').reduce((s,r)=>s+r.dr-r.cr,0)):0;
+ return{rows:out,opening,closing:out.length?out[out.length-1].bal:opening}}
+function flows(){const o=[];
+ db.purchases.forEach(p=>p.paid>0&&o.push({date:p.date,at:p.at,dir:'out',amt:p.paid,mode:p.mode,desc:`Purchase ${p.no} - ${P(p.partyId).name}`}));
+ db.sales.forEach(s=>s.received>0&&o.push({date:s.date,at:s.at,dir:'in',amt:s.received,mode:s.mode,desc:`Sale ${s.no} - ${P(s.partyId).name}`}));
+ db.adats.forEach(a=>{a.farmerPaid>0&&o.push({date:a.date,at:a.at,dir:'out',amt:a.farmerPaid,mode:a.fMode,desc:`Adat ${a.no} paid - ${P(a.farmerId).name}`});a.buyerRecv>0&&o.push({date:a.date,at:a.at,dir:'in',amt:a.buyerRecv,mode:a.bMode,desc:`Adat ${a.no} received - ${P(a.buyerId).name}`})});
+ db.payments.forEach(y=>y.mode!=='Discount'&&o.push({date:y.date,at:y.at,dir:y.dir,amt:y.amount,mode:y.mode,desc:`${y.dir==='in'?'Receipt':'Payment'} ${y.no} - ${P(y.partyId).name}`}));
+ db.expenses.forEach(e=>o.push({date:e.date,at:e.at,dir:'out',amt:e.amount,mode:e.mode,desc:`Expense - ${e.cat}${e.note?' ('+e.note+')':''}`}));
+ return o}
+function cashInHand(upto){let c=n(db.settings.openingCash);flows().forEach(f=>{if(f.mode==='Cash'&&(!upto||f.date<=upto))c+=f.dir==='in'?f.amt:-f.amt});return r2(c)}
+function plData(a,b){const inR=d=>(!a||d>=a)&&(!b||d<=b);const lots=LOTS();
+ const S=db.sales.filter(x=>inR(x.date)),A=db.adats.filter(x=>inR(x.date)),E=db.expenses.filter(x=>inR(x.date)),Wst=db.wastage.filter(x=>inR(x.date));
+ const sub=sum(S,x=>x.sub),cost=sum(S,x=>x.cost),ch=sum(S,x=>x.charges),comm=sum(A,x=>x.comm),exp=sum(E,x=>x.amount),wl=sum(Wst,w=>lots[w.lotId]?n(w.kg)*lots[w.lotId].p.costKg-(w.ret?n(w.amount):0):0),dsc=sum(db.payments.filter(y=>y.mode==='Discount'&&inR(y.date)),y=>y.dir==='in'?-y.amount:y.amount);
+ return{sub,cost,gp:sub-cost,ch,comm,wl,exp,net:sub-cost+ch+comm-wl-exp+dsc,dsc,S,A,E}}
+
+/* ================= UI helpers ================= */
+function modal(title,body,foot,wide){const o=document.createElement('div');o.className='ov';
+ o.innerHTML=`<div class="md${wide?' wide':''}"><div class="mh"><b>${title}</b><button class="x" onclick="closeModal(this)">✕</button></div><div class="mb">${body}</div><div class="mf">${foot||''}</div></div>`;
+ document.body.appendChild(o);return o}
+function askText(title,msg,def,type){return new Promise(res=>{let done=false;const fin=x=>{if(done)return;done=true;closeModal();res(x)};
+ modal(title,`<p style="margin-top:0">${esc(msg)}</p><input id="ask_v" ${type==='date'?'type="date" ':''}value="${esc(def||'')}">`,`<button class="btn" id="ask_c">Cancel</button><button class="btn p" id="ask_o">OK</button>`);
+ const o=$('#ask_o'),c=$('#ask_c'),i=$('#ask_v');o.onclick=()=>fin(i.value);c.onclick=()=>fin(null);i.onkeydown=e=>{if(e.key==='Enter')o.click()};i.focus()})}
+document.addEventListener('keydown',e=>{const ovs=document.querySelectorAll('.ov');if(!ovs.length)return;const top=ovs[ovs.length-1];
+ if(e.key==='Escape'){const c=top.querySelector('#ask_c');if(c)c.click();else closeModal();return}
+ if(e.key==='Enter'&&!e.shiftKey&&!top.querySelector('#ask_o')){const t=e.target;if(!t||t.tagName==='TEXTAREA'||t.tagName==='BUTTON'||!top.contains(t))return;const pb=top.querySelector('.mf .btn.p');
+  if(e.ctrlKey){if(pb){e.preventDefault();pb.click()}return}
+  if(t.tagName==='INPUT'&&/^(text|number|date|tel|search|)$/.test(t.type||'')||t.tagName==='SELECT'){const L=[...top.querySelectorAll('.mb input:not([type=checkbox]):not([type=hidden]):not([type=file]),.mb select,.mb textarea')].filter(x=>!x.disabled&&x.offsetParent);const i=L.indexOf(t);e.preventDefault();if(i>=0&&i<L.length-1)L[i+1].focus();else if(pb)pb.click()}}});
+function dateOk(d){if(!d)return true;const last=((db.settings.closes||[]).slice(-1)[0]||{}).date;
+ if(last&&d<=last){alert('The year up to '+dmy(last)+' is closed. Use a date after '+dmy(last)+'.');return false}
+ if(d>addDays(today(),1)&&!confirm('The date '+dmy(d)+' is in the future. Is the date correct?'))return false;
+ if(d<addDays(today(),-1830)&&!confirm('The date '+dmy(d)+' is more than 5 years old. Is the date correct?'))return false;return true}
+function closeModal(el){const o=el?el.closest('.ov'):[...document.querySelectorAll('.ov')].pop();if(o)o.remove()}
+const f=(l,h)=>`<div class="f"><span class="fl">${l}</span>${h}</div>`;
+const inp=(id,val,extra='')=>`<input id="${id}" value="${esc(val==null?'':val)}" ${extra}>`;
+const numI=(id,val,extra='')=>`<input id="${id}" type="number" step="any" min="0" value="${val===''||val==null?'':val}" ${extra}>`;
+const sel=(id,list,val,oc='')=>`<select id="${id}" onchange="${oc}">${list.map(x=>`<option${x===val?' selected':''}>${esc(x)}</option>`).join('')}</select>`;
+function selParty(id,types,val,oc=''){const L=db.parties.filter(p=>p.type==='both'||types.includes(p.type)).sort((a,b)=>a.name.localeCompare(b.name));
+ return `<select id="${id}" data-types="${types.join(',')}" data-oc="${esc(oc)}" onchange="${oc}"><option value="">- select -</option>${L.map(p=>`<option value="${p.id}"${p.id===val?' selected':''}>${esc(p.name)}${p.village?' - '+esc(p.village):''}</option>`).join('')}</select>`}
+function selComm(id,val,oc=''){return `<select id="${id}" onchange="${oc}"><option value="">- select -</option>${db.commodities.map(c=>`<option value="${c.id}"${c.id===val?' selected':''}>${db.settings.lang==='mr'&&c.mr?esc(c.mr):esc(c.name)+' '+esc(c.mr)}</option>`).join('')}</select>`}
+function gradeList(){const g=new Set();[...db.purchases,...db.adats].forEach(x=>x.grade&&g.add(x.grade));return `<datalist id="grades">${[...g].map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`}
+function quickParty(selId,type){partyForm(null,type,nid=>{const el=document.getElementById(selId);if(el)el.outerHTML=selParty(selId,el.dataset.types.split(','),nid,el.dataset.oc);const e2=document.getElementById(selId);if(e2&&e2.onchange)e2.onchange()})}
+function partyPick(id,types,val,oc=''){return `<div class="row">${selParty(id,types,val,oc)}<button class="btn sm" type="button" onclick="quickParty('${id}','${types[0]}')">+ New</button></div>`}
+function flt(view){const q=(ui.q[view]||'').toLowerCase(),a=ui.from[view]||'',b=ui.to[view]||'';return{ok:(d,txt)=>(!a||d>=a)&&(!b||d<=b)&&(!q||String(txt).toLowerCase().includes(q))}}
+function filterBar(view,extra=''){return `<div class="bar"><input style="max-width:260px" placeholder="Search..." value="${esc(ui.q[view]||'')}" oninput="ui.q['${view}']=this.value;relist()"><span class="sub">From</span><input type="date" style="width:auto" value="${ui.from[view]||''}" onchange="ui.from['${view}']=this.value;relist()"><span class="sub">To</span><input type="date" style="width:auto" value="${ui.to[view]||''}" onchange="ui.to['${view}']=this.value;relist()">${extra}</div>`}
+function tbl(heads,rows,view){const lim=ui.lim[view]||100;const shown=rows.slice(0,lim);
+ return `<div class="tw"><table><thead><tr>${heads.map(h=>`<th class="${h[1]||''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${shown.join('')||`<tr><td colspan="${heads.length}" class="sub" style="text-align:center;padding:24px">Nothing here yet</td></tr>`}</tbody></table></div>${rows.length>lim?`<div class="bar"><button class="btn" onclick="ui.lim['${view}']=${lim}+100;relist()">Show more (${rows.length-lim} left)</button></div>`:''}`}
+function relist(){const x=VIEWS[ui.view];if(x&&x.l&&$('#la'))$('#la').innerHTML=x.l()}
+const balTag=b=>b>0.004?`<span class="neg">${money(b)} <small>to receive</small></span>`:b<-0.004?`<span class="amb">${money(-b)} <small>to pay</small></span>`:'<span class="sub">nil</span>';
+function delPay(id){const y=db.payments.find(x=>x.id===id);if(!y)return;const c=y.chqId&&db.cheques.find(x=>x.id===y.chqId);
+ if(c){if(!confirm('This entry came from a cleared cheque. Deleting it sets the cheque back to Pending. Continue?'))return;db.payments=db.payments.filter(x=>x.id!==id);c.payId='';c.status='pending';save();render();return toast('Cheque set to Pending')}
+ delItem('payments',id)}
+function payEdit(id){const y=db.payments.find(x=>x.id===id);if(y&&y.chqId&&db.cheques.some(c=>c.id===y.chqId))return alert('This entry came from a cheque. Change it from the Cheque register.');payForm(id)}
+function delItem(coll,id,msg){if(!confirm(msg||'Delete this entry? This cannot be undone.'))return;db[coll]=db[coll].filter(x=>x.id!==id);save();render();toast('Deleted')}
+function go(k){ui.view=k;render();window.scrollTo(0,0)}
+function waNum(p){const d=nrm(p).replace(/\D/g,'');return d.length===10?'91'+d:d}
+function waOpen(phone,text){window.open('https://wa.me/'+waNum(phone)+'?text='+encodeURIComponent(text),'_blank')}
+function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime||'text/csv;charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)}
+const csv=rows=>rows.map(r=>r.map(c=>{c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\n');
+
+/* ================= views ================= */
+const VIEWS={
+ dash:{t:'Dashboard',m:'डॅशबोर्ड',f:v_dash},
+ pur:{t:'Purchase',m:'खरेदी',f:v_pur,l:l_pur},
+ sal:{t:'Sale',m:'विक्री',f:v_sal,l:l_sal},
+ adat:{t:'Adat / Commission',m:'अडत',f:v_adat,l:l_adat},
+ pay:{t:'Receipts & Payments',m:'जमा / नावे',f:v_pay,l:l_pay},
+ chq:{t:'Cheques',m:'धनादेश',f:v_chq,l:l_chq},
+ par:{t:'Parties',m:'पार्टी',f:v_par,l:l_par},
+ stk:{t:'Stock',m:'माल साठा',f:v_stk,l:l_stk},
+ rate:{t:'Market Rates',m:'बाजारभाव',f:v_rate,l:l_rate},
+ exp:{t:'Expenses',m:'खर्च',f:v_exp,l:l_exp},
+ rep:{t:'Reports',m:'रिपोर्ट',f:v_rep},
+ tool:{t:'Tools',m:'साधने',f:v_tool},
+ set:{t:'Settings',m:'सेटिंग्ज',f:v_set}
+};
+function render(){
+ if(ui.view==='set'&&document.getElementById('st_firm'))collectSettings();
+ $('#nav').innerHTML=Object.entries(VIEWS).filter(([k])=>!(role()==='operator'&&OPVIEWS.includes(k))).map(([k,x])=>`<a class="${k===ui.view?'on':''}" onclick="go('${k}')">${LANG()==='mr'?x.m:x.t+'<small>'+x.m+'</small>'}</a>`).join('');
+ $('#main').innerHTML=VIEWS[ui.view].f();
+ $('#sidefoot').innerHTML=esc(db.settings.firm)+(users().length?'<br>'+(CUR?esc(CUR.name)+' ('+CUR.role+')':'')+' - <a style="cursor:pointer;color:var(--acc)" onclick="lockNow()">Switch user</a>':db.settings.pin?'<br><a style="cursor:pointer;color:var(--acc)" onclick="lockNow()">Lock app</a>':'');
+ if(ui.after){const a=ui.after;ui.after=null;a()}
+}
+function head(title,mr,btns){const m=LANG()==='mr';return `<div class="bar" style="margin-top:0"><div><h1>${m?mr:title+' <span class="sub" style="font-weight:400;font-size:15px">'+mr+'</span>'}</h1></div><span class="sp"></span>${btns||''}<button class="btn" onclick="setLang('${m?'en':'mr'}')">${m?'English':'मराठी'}</button></div>`}
+
+/* ---- dashboard ---- */
+function v_dash(){const t=today(),m=t.slice(0,7),B=balances(),lots=LOTS();
+ const tp=sum(db.purchases.filter(x=>x.date===t),x=>x.payable),ts=sum(db.sales.filter(x=>x.date===t),x=>x.total),ta=sum(db.adats.filter(x=>x.date===t),x=>x.amount);
+ let rec=0,pay=0;Object.values(B).forEach(b=>b>0?rec+=b:pay+=-b);
+ const sv=Object.values(lots).reduce((s,o)=>s+Math.max(0,o.rem)*o.p.costKg,0);const mp=plData(m+'-01',m+'-31');
+ const old=Object.values(lots).filter(o=>o.rem>0.5&&daysBetween(o.p.date,t)>n(db.settings.agingDays)).sort((a,b)=>a.p.date.localeCompare(b.p.date));
+ const over=db.parties.filter(p=>n(p.limit)>0&&B[p.id]>n(p.limit));
+ const days=[...Array(7)].map((_,i)=>addDays(t,i-6));const dv=days.map(d=>({d,s:sum(db.sales.filter(x=>x.date===d),x=>x.total)+sum(db.adats.filter(x=>x.date===d),x=>x.amount),p:sum(db.purchases.filter(x=>x.date===d),x=>x.payable)}));
+ const mx=Math.max(1,...dv.map(x=>Math.max(x.s,x.p)));
+ const topR=db.parties.filter(p=>B[p.id]>0.5).sort((a,b)=>B[b.id]-B[a.id]).slice(0,5),topP=db.parties.filter(p=>B[p.id]<-0.5).sort((a,b)=>B[a.id]-B[b.id]).slice(0,5);
+ const lb=db.settings.lastBackup;const bkOld=!lb||daysBetween(lb,t)>7;
+ return head('Dashboard','डॅशबोर्ड',`<button class="btn p" onclick="purchaseForm()">+ Purchase</button><button class="btn p" onclick="saleForm()">+ Sale</button><button class="btn p" onclick="adatForm()">+ Adat</button><button class="btn" onclick="payForm(null,'in')">Receive money</button><button class="btn" onclick="payForm(null,'out')">Pay money</button>`)+
+ (bkOld?`<div class="alert">${lb?'Last backup was '+daysBetween(lb,t)+' days ago.':'No backup taken yet.'} Data lives only in this browser - <a style="cursor:pointer;text-decoration:underline" onclick="exportBackup()">download a backup now</a>.</div>`:'')+
+ (()=>{const dc=db.cheques.filter(c=>c.status==='pending'&&c.chqDate<=addDays(t,3));return dc.length?`<div class="alert">${dc.length} cheque(s) due within 3 days or overdue - <a style="cursor:pointer;text-decoration:underline" onclick="go('chq')">open cheque register</a>.</div>`:''})()+
+ (over.length?`<div class="alert r">Over credit limit: ${over.map(p=>esc(p.name)+' ('+money(B[p.id])+')').join(', ')}</div>`:'')+
+ `<div class="cards">
+ <div class="card"><div class="k">Today's purchase</div><div class="v">${money(tp)}</div></div>
+ <div class="card"><div class="k">Today's sales + adat</div><div class="v">${money(ts+ta)}</div></div>
+ <div class="card"><div class="k">To receive</div><div class="v neg">${money(rec)}</div></div>
+ <div class="card"><div class="k">To pay</div><div class="v amb">${money(pay)}</div></div>
+ <div class="card"><div class="k">Stock at cost</div><div class="v">${money(sv)}</div></div>
+ <div class="card"><div class="k">Cash in hand</div><div class="v">${money(cashInHand())}</div></div>
+ ${role()==='operator'?'':`<div class="card"><div class="k">Profit this month</div><div class="v ${mp.net>=0?'pos':'neg'}">${money(mp.net)}</div></div>`}</div>`+
+ (old.length?`<h2>Stock held too long (over ${db.settings.agingDays} days)</h2>`+tbl([['Lot'],['Item'],['Farmer'],['Days','r'],['Left','r'],['Cost','r']],old.slice(0,8).map(o=>`<tr><td>${esc(o.p.no)}</td><td>${esc(C(o.p.commId).name)}</td><td>${esc(P(o.p.partyId).name)}</td><td class="r amb">${daysBetween(o.p.date,t)}</td><td class="r">${qtlS(o.rem)}</td><td class="r">${money(o.rem*o.p.costKg)}</td></tr>`),'dold'):'')+
+ `<h2>Last 7 days</h2><div class="tw"><table><tbody>${dv.map(x=>`<tr><td>${dmy(x.d)}</td><td style="width:60%"><div class="mini" style="width:${x.s/mx*100}%"></div><div class="mini b" style="width:${x.p/mx*100}%;margin-top:3px"></div></td><td class="r">Sales ${money(x.s)}<br><span class="sub">Purchase ${money(x.p)}</span></td></tr>`).join('')}</tbody></table></div>`+
+ `<div class="gr" style="margin-top:6px"><div><h2>Top to receive</h2>${tbl([['Party'],['Amount','r'],['']],topR.map(p=>`<tr><td>${esc(p.name)}</td><td class="r neg">${money(B[p.id])}</td><td><button class="btn sm" onclick="remind('${p.id}')">WhatsApp</button></td></tr>`),'dr')}</div>
+ <div><h2>Top to pay</h2>${tbl([['Party'],['Amount','r']],topP.map(p=>`<tr><td>${esc(p.name)}</td><td class="r amb">${money(-B[p.id])}</td></tr>`),'dp')}</div></div>`+
+ (!db.parties.length&&!db.purchases.length?`<div class="card" style="margin-top:14px"><b>Getting started</b><ol><li>Settings: enter your firm name, address, phone, GSTIN and APMC licence number.</li><li>Parties: add farmers and buyers.</li><li>Record a Purchase, then a Sale from that lot.</li></ol><button class="btn" onclick="go('set')">Open Settings</button> <button class="btn" onclick="loadDemo()">Load demo data</button></div>`:'')}
+
+/* ---- parties ---- */
+function v_par(){return head('Parties','पार्टी',`<button class="btn p" onclick="partyForm()">+ Add party</button>`)+filterBar('par','')+`<div id="la">${l_par()}</div>`}
+function l_par(){const F=flt('par'),B=balances();const rows=db.parties.filter(p=>F.ok('',[p.name,p.village,p.phone].join(' '))).sort((a,b)=>a.name.localeCompare(b.name)).map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.village||'')}</td><td>${esc(p.phone||'')}</td><td><span class="tag">${{farmer:'Farmer',buyer:'Buyer',both:'Both'}[p.type]}</span></td><td class="r">${balTag(B[p.id])}</td><td class="r">${n(p.limit)?money(p.limit):'-'}</td><td><button class="btn sm" onclick="partyHistory('${p.id}')">History</button> <button class="btn sm" onclick="statement('${p.id}')">Statement</button> <button class="btn sm" onclick="payForm(null,'in','${p.id}')">Receive</button> <button class="btn sm" onclick="payForm(null,'out','${p.id}')">Pay</button> <button class="btn sm" onclick="partyForm('${p.id}')">Edit</button> <button class="btn sm d" onclick="delParty('${p.id}')">Del</button> <button class="btn sm" onclick="mergeForm('${p.id}')">Merge</button></td></tr>`);
+ return tbl([['Name'],['Village'],['Phone'],['Type'],['Balance','r'],['Credit limit','r'],['']],rows,'par')}
+function partyForm(id,type,cb){const p=id?P(id):{type:type||'farmer',opening:0};const o=n(p.opening);
+ const m=modal(id?'Edit party':'New party',`<div class="gr">${f('Name',inp('pt_name',p.name||''))}${f('Type',`<select id="pt_type">${[['farmer','Farmer / seller'],['buyer','Buyer'],['both','Both']].map(x=>`<option value="${x[0]}"${p.type===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select>`)}${f('Village / city',inp('pt_vil',p.village||''))}${f('Mobile (WhatsApp)',inp('pt_ph',p.phone||'','inputmode="tel"'))}${f('GSTIN (optional)',inp('pt_gst',p.gstin||''))}${f('Credit limit (buyers)',numI('pt_lim',p.limit||''))}${f('Opening balance',numI('pt_open',Math.abs(o)||''))}${f('Opening balance is',`<select id="pt_od"><option value="1"${o>=0?' selected':''}>To receive from party</option><option value="-1"${o<0?' selected':''}>To pay to party</option></select>`)}${f('Notes / UPI / bank info',inp('pt_note',p.note||''))}</div>`,
+ `<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveParty('${id||''}')">Save</button>`);
+ window._pcb=cb}
+function saveParty(id){const name=v('pt_name').trim();if(!name)return toast('Enter name');
+ const o={name,type:v('pt_type'),village:v('pt_vil').trim(),phone:nrm(v('pt_ph')).trim(),gstin:v('pt_gst').trim(),limit:n(v('pt_lim')),opening:n(v('pt_open'))*n(v('pt_od')),note:v('pt_note').trim()};
+ if(o.phone&&o.phone.replace(/\D/g,'').length<10)return toast('Phone number must have at least 10 digits');
+ if(db.parties.some(x=>x.id!==id&&x.name.trim().toLowerCase()===name.toLowerCase()&&(x.village||'').toLowerCase()===o.village.toLowerCase())&&!confirm('A party with the same name and village already exists. Save anyway?'))return;
+ let nid=id;if(id)Object.assign(db.parties.find(x=>x.id===id),o);else{nid=uid();db.parties.push({id:nid,at:Date.now(),...o})}
+ save();closeModal();if(window._pcb){window._pcb(nid);window._pcb=null}render();toast('Party saved')}
+function mergeForm(id){const p=P(id);modal('Merge duplicate party',`<p class="sub" style="margin-top:0">Move all entries of <b>${esc(p.name)}</b>${p.village?' ('+esc(p.village)+')':''} into the party you choose. This party is then removed. This cannot be undone, so a backup is advised first.</p>${f('Merge into (keep this one)',`<select id="mg_to">${db.parties.filter(x=>x.id!==id).sort((a,b)=>a.name.localeCompare(b.name)).map(x=>`<option value="${x.id}">${esc(x.name)}${x.village?' - '+esc(x.village):''}</option>`).join('')}</select>`)}`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="doMerge('${id}')">Merge</button>`)}
+function doMerge(from){const to=v('mg_to');if(!to||to===from)return toast('Select the party to keep');const a=P(from),b=P(to);
+ if(!confirm('Merge "'+a.name+'" into "'+b.name+'"? All entries move to "'+b.name+'" and "'+a.name+'" is removed.'))return;
+ const fix=(arr,keys)=>arr.forEach(x=>keys.forEach(k=>{if(x[k]===from)x[k]=to}));
+ fix(db.purchases,['partyId']);fix(db.sales,['partyId']);fix(db.adats,['farmerId','buyerId']);fix(db.payments,['partyId']);fix(db.cheques,['partyId']);
+ const keep=db.parties.find(x=>x.id===to);keep.opening=r2(n(keep.opening)+n(a.opening));if(!keep.phone&&a.phone)keep.phone=a.phone;if(!keep.village&&a.village)keep.village=a.village;if(!keep.gstin&&a.gstin)keep.gstin=a.gstin;
+ db.parties=db.parties.filter(x=>x.id!==from);save();closeModal();render();toast('Parties merged')}
+function delParty(id){const used=allRows().some(r=>r.pid===id&&r.date!=='0000-00-00');if(used)return alert('This party has transactions, so it cannot be deleted.');delItem('parties',id,'Delete this party?')}
+function statement(pid,from,to){from=from||'';to=to||'';const p=P(pid),L=ledger(pid,from,to);
+ const html=hdr('ACCOUNT STATEMENT / खाते उतारा')+`<div class="meta"><div><b>${esc(p.name)}</b><br>${esc(p.village||'')} ${esc(p.phone||'')}</div><div>Period: ${from?dmy(from):'Start'} to ${to?dmy(to):dmy(today())}</div></div><table><thead><tr><th>Date</th><th>Ref</th><th>Particulars</th><th class="r">Debit (they owe)</th><th class="r">Credit (we owe)</th><th class="r">Balance</th></tr></thead><tbody>${from?`<tr><td></td><td></td><td>Opening balance</td><td></td><td></td><td class="r">${balPlain(L.opening)}</td></tr>`:''}${L.rows.map(r=>`<tr><td>${r.date==='0000-00-00'?'':dmy(r.date)}</td><td>${esc(r.ref)}</td><td>${esc(r.desc)}</td><td class="r">${r.dr?n2(r.dr):''}</td><td class="r">${r.cr?n2(r.cr):''}</td><td class="r">${balPlain(r.bal)}</td></tr>`).join('')}</tbody></table><div class="meta"><b>Closing balance: ${balPlain(L.closing)}</b></div>`+ftr('',L.closing,'Dues');
+const text=waStat(p,L);
+ showDoc('Statement - '+esc(p.name),html,{phone:p.phone,text},`<span class="sub">From</span><input type="date" id="st_a" value="${from}" style="width:auto"><span class="sub">To</span><input type="date" id="st_b" value="${to}" style="width:auto"><button class="btn sm" onclick="closeModal(this);statement('${pid}',v('st_a'),v('st_b'))">Apply</button>`)}
+const balPlain=b=>b>0.004?n2(b)+' Dr':b<-0.004?n2(-b)+' Cr':'0.00';
+function remind(pid){const p=P(pid),b=balances()[pid]||0;waOpen(p.phone,waRemind(p,b))}
+
+/* ---- purchase ---- */
+function v_pur(){return head('Purchase from farmers','खरेदी',`<button class="btn p" onclick="purchaseForm()">+ New purchase</button>`)+filterBar('pur')+`<div id="la">${l_pur()}</div>`}
+function dueMap(){return memo('due',()=>{const B=balances(),m=new Map(),bills={};
+ const put=(pid,id,amt,date,at,kind)=>{if(amt>0.004)(bills[pid]=bills[pid]||[]).push({id,amt,date,at,kind})};
+ db.sales.forEach(x=>put(x.partyId,x.id,x.total,x.date,x.at,'b'));db.adats.forEach(a=>{put(a.buyerId,a.id+'b',a.buyerTotal,a.date,a.at,'b');put(a.farmerId,a.id+'f',a.farmerNet,a.date,a.at,'f')});db.purchases.forEach(p=>put(p.partyId,p.id,p.payable,p.date,p.at,'f'));
+ const spec={};db.payments.forEach(y=>{if(y.billId&&y.mode!=='Discount'||y.billId&&y.mode==='Discount')spec[y.billId]=(spec[y.billId]||0)+n(y.amount)});
+ Object.keys(bills).forEach(pid=>{const b=B[pid]||0;const L=bills[pid];const buyer=L.some(x=>x.kind==='b');const O=Math.max(0,buyer?b:-b);
+  const M=L.filter(x=>x.kind===(buyer?'b':'f')).sort((x,y)=>x.date<y.date?-1:x.date>y.date?1:x.at-y.at);M.forEach(x=>{x.res=r2(x.amt-Math.min(x.amt,spec[x.id]||0))});
+  let G=Math.max(0,r2(M.reduce((q,x)=>q+x.res,0)-O));M.forEach(x=>{const d=Math.min(x.res,G);G=r2(G-d);m.set(x.id,r2(x.res-d))})});return m})}
+let _settle=null;
+function settleBill(kind,id){const m=dueMap(),k=kind==='s'?id:kind==='p'?id:id;const due=m.get(k)||0;if(due<=0.004)return toast('Nothing is due on this bill');
+ let pid,no,dir;if(kind==='s'){const x=db.sales.find(z=>z.id===id);pid=x.partyId;no=x.no;dir='in'}else{const x=db.purchases.find(z=>z.id===id);pid=x.partyId;no=x.no;dir='out'}
+ _settle={billId:k,no,pid};payForm('',dir,pid);const set=(i,val)=>{const e=document.getElementById(i);if(e)e.value=val};set('y_amt',r2(due));set('y_note','Against '+no);set('y_ref','');payBal()}
+function l_pur(){const F=flt('pur');const L=db.purchases.filter(p=>F.ok(p.date,[p.no,P(p.partyId).name,C(p.commId).name,p.grade,p.vehicle,p.lot].join(' '))).sort(byDate);
+ const rows=L.map(p=>`<tr><td title="${esc(p.by?'Entered by '+p.by:'')}">${esc(p.no)}</td><td>${dmy(p.date)}</td><td>${esc(P(p.partyId).name)}</td><td>${esc(C(p.commId).name)}${p.grade?' <span class="sub">'+esc(p.grade)+'</span>':''}</td><td class="r">${qtlS(p.net)}</td><td class="r">${n2(p.rate)}${UN[p.unit]}</td><td class="r">${money(p.payable)}</td><td class="r">${money(p.paid)}</td><td class="r">${(dueMap().get(p.id)||0)>0.5?'<span class="amb">'+money(dueMap().get(p.id))+'</span>':'-'}</td><td>${(dueMap().get(p.id)||0)>0.5?`<button class="btn sm p" onclick="settleBill('p','${p.id}')">Pay</button> `:''}<button class="btn sm" onclick="docPur('${p.id}')">Slip</button> <button class="btn sm" onclick="purchaseForm('${p.id}')">Edit</button> <button class="btn sm d" onclick="delPur('${p.id}')">Del</button></td></tr>`);
+ return `<div class="sub" style="margin-bottom:6px">${L.length} entries - payable ${money(sum(L,x=>x.payable))} - ${qtlS(sum(L,x=>x.net))}</div>`+tbl([['No'],['Date'],['Farmer'],['Item'],['Net','r'],['Rate','r'],['Payable','r'],['Paid','r'],['Due','r'],['']],rows,'pur')}
+function delPur(id){if(LOTS()[id]&&(LOTS()[id].sold>0||LOTS()[id].waste>0))return alert('This lot already has sales or wastage entries. Remove those first.');delItem('purchases',id)}
+function purchaseForm(id){const old=id?db.purchases.find(x=>x.id===id):null;if(old&&(old.os||old.cf))return alert('This is carried-forward / opening stock. Delete it and add it again if a change is needed.');const p=old||{date:today(),mode:'Cash'};
+ const body=gradeList()+`<div class="gr">${f('Date',inp('p_date',p.date,'type="date"'))}${f('Farmer / seller',partyPick('p_party',['farmer'],p.partyId,'pCalc()'))}${f('Item',selComm('p_comm',p.commId,'pCalc()'))}${f('Grade / size',inp('p_grade',p.grade||'','list="grades" placeholder="e.g. 45-55 mm, Red"'))}${f('Vehicle no.',inp('p_veh',p.vehicle||''))}${f('Lot name / godown (optional)',inp('p_lot',p.lot||''))}${f('Bags',numI('p_bags',p.bags||'','oninput="autoHam()"'))}${f('Gross weight kg (can type 1250+1180)',inp('p_gross',p.gross||'','oninput="pCalc()" placeholder="kg"'))}${f('Tare / bag weight kg',inp('p_tare',p.tare||'','oninput="pCalc()"'))}${f('Quality / moisture cut %',numI('p_ded',p.dedPct||'','oninput="pCalc()"'))}${f('Net weight kg',inp('p_net','','readonly'))}${f('Rate <span id="p_rl"></span>',numI('p_rate',p.rate||'','oninput="pCalc()"'))}${f('Hamali (deducted)',numI('p_ham',p.hamali||'',`oninput="this.dataset.t=1;pCalc()" ${old?'data-t="1"':''}`))}${f('Tolai / weighing (deducted)',numI('p_tol',p.tolai||'',`oninput="this.dataset.t=1;pCalc()" ${old?'data-t="1"':''}`))}${f('Other deduction',numI('p_od',p.otherDed||'','oninput="pCalc()"'))}${f('Our freight (added to cost)',numI('p_fr',p.freight||'','oninput="pCalc()"'))}${f('Paid now',numI('p_paid',p.paid||'','oninput="pCalc()"'))}${f('Payment mode',sel('p_mode',MODES,p.mode))}</div>${f('Notes',inp('p_notes',p.notes||''))}<div class="sum" id="p_sum"${old?' data-edit="1"':''}></div>`;
+ modal(old?'Edit purchase '+esc(old.no):'New purchase '+peekNo('pur'),body,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="savePurchase('${id||''}')">Save</button>`,true);pCalc()}
+function autoHam(){const s=db.settings,b=n(v('p_bags'));const h=$('#p_ham'),t=$('#p_tol');if(h&&!h.dataset.t&&s.hamaliPerBag)h.value=r2(b*s.hamaliPerBag)||'';if(t&&!t.dataset.t&&s.tolaiPerBag)t.value=r2(b*s.tolaiPerBag)||'';pCalc()}
+function readP(){const c=C(v('p_comm'));const o={commId:v('p_comm'),unit:c.unit,gross:W(v('p_gross')),tare:W(v('p_tare')),dedPct:n(v('p_ded')),rate:n(v('p_rate')),hamali:n(v('p_ham')),tolai:n(v('p_tol')),otherDed:n(v('p_od')),freight:n(v('p_fr'))};return calcPurchase(o)}
+function pCalc(){if(!$('#p_sum'))return;const o=readP(),paid=n(v('p_paid'));$('#p_net').value=o.net;$('#p_rl').textContent=v('p_comm')?'('+UL[o.unit]+')':'';
+ $('#p_sum').innerHTML=`<div>Net qty<b>${qtlS(o.net)}</b></div><div>Amount<b>${money(o.amount)}</b></div><div>Deductions<b>${money(o.ded)}</b></div><div>Payable to farmer<b>${money(o.payable)}</b></div><div>Landed cost<b>${o.net?money(o.cost/o.net*100)+'/qtl':'-'}</b></div><div>Balance due<b>${money(o.payable-paid)}</b></div>`+advHint(o)}
+function advHint(o){if($('#p_sum').dataset.edit||!v('p_party'))return'';const adv=advOut(v('p_party'));return adv>0.5?`<div>Advance with farmer<b>${money(adv)}</b></div><div>Net after advance<b>${money(Math.max(0,o.payable-adv))}</b></div>`:''}
+function advOut(pid){const g=sum(db.payments.filter(y=>y.partyId===pid&&y.adv),y=>y.amount);if(!g)return 0;return Math.max(0,Math.min(balances()[pid]||0,g))}
+function advBefore(pid,at,payable){const prior=allRows().filter(r=>r.pid===pid&&r.at<at).reduce((q,r)=>q+r.dr-r.cr,0);return r2(Math.min(Math.max(0,prior),payable))}
+function savePurchase(id){if(!dateOk(v('p_date')))return;const o=readP();if(!v('p_party'))return toast('Select farmer');if(!o.commId)return toast('Select item');if(o.net<=0)return toast('Enter weight');if(o.rate<=0)return toast('Enter rate');if([v('p_ham'),v('p_tol'),v('p_od'),v('p_fr'),v('p_paid'),v('p_bags')].some(x=>n(x)<0))return toast('Charges cannot be negative');if(o.payable<=0)return alert('Deductions are more than the purchase amount. Please check hamali, tolai and other charges.');
+ Object.assign(o,{date:v('p_date')||today(),partyId:v('p_party'),grade:v('p_grade').trim(),vehicle:v('p_veh').trim(),lot:v('p_lot').trim(),bags:n(v('p_bags')),paid:n(v('p_paid')),mode:v('p_mode'),notes:v('p_notes').trim()});
+ if(o.payable>1e8&&!confirm('Bill amount is above ₹10 crore. Is this correct?'))return;
+ if(id){const L=LOTS()[id];if(L&&L.sold+L.waste>o.net+0.001)return alert('This lot already has '+qtlS(L.sold+L.waste)+' sold/wasted. Net weight cannot be less than that.');if(L&&L.sold>0&&L.p.commId!==o.commId)return alert('Item cannot be changed - this lot already has sales.')}
+ if(o.paid>o.payable+0.01&&!confirm('Paid amount is more than payable. Continue?'))return;
+ let rec;if(id){rec=db.purchases.find(x=>x.id===id);Object.assign(rec,o)}else{rec={id:uid(),at:Date.now(),no:takeNo('pur'),...o};db.purchases.push(rec)}
+ save();closeModal();render();toast('Purchase saved');if(!id)docPur(rec.id)}
+
+/* ---- sale ---- */
+let SL=[],SM={};
+function v_sal(){return head('Sale to buyers','विक्री',`<button class="btn" onclick="saleReturnForm()">Sale return</button> <button class="btn p" onclick="saleForm()">+ New sale</button>`)+filterBar('sal')+`<div id="la">${l_sal()}</div>`}
+function l_sal(){const F=flt('sal');const L=db.sales.filter(s=>F.ok(s.date,[s.no,P(s.partyId).name,s.vehicle,...s.lines.map(l=>C(l.commId).name)].join(' '))).sort(byDate);
+ const rows=L.map(s=>`<tr><td title="${esc(s.by?'Entered by '+s.by:'')}">${esc(s.no)}${s.ret?' <span class="tag a">Return</span>':''}</td><td>${dmy(s.date)}</td><td>${esc(P(s.partyId).name)}</td><td>${s.lines.map(l=>esc(C(l.commId).name)+' '+qtlS(l.qty)).join(', ')}</td><td class="r">${money(s.total)}</td><td class="r">${money(s.received)}</td><td class="r">${!s.ret&&(dueMap().get(s.id)||0)>0.5?'<span class="neg">'+money(dueMap().get(s.id))+'</span>':'-'}</td><td class="r ${s.profit>=0?'pos':'neg'}">${money(s.profit)}</td><td>${!s.ret&&(dueMap().get(s.id)||0)>0.5?`<button class="btn sm p" onclick="settleBill('s','${s.id}')">Receive</button> `:''}<button class="btn sm" onclick="docSaleId('${s.id}')">Bill</button> ${s.ret?'':`<button class="btn sm" onclick="saleForm('${s.id}')">Edit</button> `}<button class="btn sm d" onclick="delItem('sales','${s.id}')">Del</button></td></tr>`);
+ return `<div class="sub" style="margin-bottom:6px">${L.length} bills - total ${money(sum(L,x=>x.total))} - profit ${money(sum(L,x=>x.profit))}</div>`+tbl([['Bill'],['Date'],['Buyer'],['Items'],['Total','r'],['Received','r'],['Due','r'],['Profit','r'],['']],rows,'sal')}
+function lotPick(l,lotId){l.lotId=lotId;const o=LOTS()[lotId];if(o){l.commId=o.p.commId;l.unit=o.p.unit;l.costKg=o.p.costKg;l.gst=C(o.p.commId).gst;l.grade=o.p.grade||''}}
+function blankLine(lotId){const l={lotId:'',commId:'',unit:'qtl',qty:'',qtyTxt:'',rate:'',costKg:0,gst:0,bags:'',grade:''};if(lotId)lotPick(l,lotId);return l}
+function avail(lotId){const o=LOTS()[lotId];if(!o)return 0;let a=o.rem;if(SM.old)SM.old.lines.forEach(l=>{if(l.lotId===lotId)a+=n(l.qty)});return a}
+function saleForm(id,presetLot){const old=id?db.sales.find(x=>x.id===id):null;SM={old,id};const s=old||{date:today(),mode:'Cash',supply:'intra'};
+ SL=old?old.lines.map(l=>({...l,qtyTxt:String(l.qty)})):[blankLine(presetLot)];
+ const body=`<div class="gr">${f('Date',inp('s_date',s.date,'type="date"'))}${f('Buyer',partyPick('s_party',['buyer'],s.partyId,'sCalc()'))}${f('Vehicle no.',inp('s_veh',s.vehicle||''))}${f('Tax type (if GST applies)',`<select id="s_sup" onchange="sCalc()"><option value="intra"${s.supply!=='inter'?' selected':''}>Same state (CGST+SGST)</option><option value="inter"${s.supply==='inter'?' selected':''}>Other state (IGST)</option></select>`)}</div><h2>Items</h2><div id="s_lines"></div><button class="btn sm" onclick="slAdd()">+ Add item</button>
+ <div class="gr" style="margin-top:12px">${f('Freight charged to buyer',numI('s_fr',s.freight||'','oninput="sCalc()"'))}${f('Hamali charged',numI('s_ham',s.hamali||'','oninput="sCalc()"'))}${f('Other charges',numI('s_oc',s.otherCh||'','oninput="sCalc()"'))}${f('Received now',numI('s_rec',s.received||'','oninput="sCalc()"'))}${f('Payment mode',sel('s_mode',MODES,s.mode))}${f('Notes',inp('s_notes',s.notes||''))}</div><div class="sum" id="s_sum"></div>`;
+ modal(old?'Edit sale '+esc(old.no):'New sale '+peekNo('sal'),body,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveSale('${id||''}')">Save</button>`,true);slRender();sCalc()}
+function slRender(){const lots=Object.values(LOTS());$('#s_lines').innerHTML=SL.map((l,i)=>{
+ const opts=lots.filter(o=>o.rem>0.001||o.p.id===l.lotId||(SM.old&&SM.old.lines.some(x=>x.lotId===o.p.id))).sort((a,b)=>a.p.date.localeCompare(b.p.date)).map(o=>`<option value="${o.p.id}"${o.p.id===l.lotId?' selected':''}>${esc(o.p.no)} - ${esc(C(o.p.commId).name)}${o.p.grade?' '+esc(o.p.grade):''} - ${esc(P(o.p.partyId).name)} - ${qtlS(avail(o.p.id))} left</option>`).join('');
+ return `<div class="ln"><div class="gr">${f('Stock lot',`<select id="sl_lot${i}" onchange="slLot(${i})"><option value="">- no lot (enter cost) -</option>${opts}</select>`)}${f('Item',selComm('sl_comm'+i,l.commId,'sCalc()'))}${f('Qty kg (e.g. 1200+950)',inp('sl_qty'+i,l.qtyTxt,'oninput="sCalc()"'))}${f('Bags',numI('sl_bag'+i,l.bags,'oninput="sCalc()"'))}${f('Rate '+(l.commId?UN[C(l.commId).unit]:''),numI('sl_rate'+i,l.rate,'oninput="sCalc()"'))}${f('Cost per qtl',numI('sl_cost'+i,l.costKg?r2(l.costKg*100):'','oninput="sCalc()"'))}${f('GST %',numI('sl_gst'+i,l.gst||0,'oninput="sCalc()"'))}</div><div class="row" style="margin-top:6px"><span class="sub">Line amount: <b id="sl_amt${i}"></b> <span id="sl_av${i}" class="sub"></span></span><span class="sp" style="flex:1"></span>${SL.length>1?`<button class="btn sm d" onclick="slDel(${i})">Remove</button>`:''}</div></div>`}).join('')}
+function slSync(){SL.forEach((l,i)=>{if(!$('#sl_qty'+i))return;l.commId=v('sl_comm'+i);l.unit=C(l.commId).unit;l.qtyTxt=v('sl_qty'+i);l.qty=W(l.qtyTxt);l.bags=n(v('sl_bag'+i));l.rate=n(v('sl_rate'+i));l.costKg=n(v('sl_cost'+i))/100;l.gst=n(v('sl_gst'+i))})}
+function slAdd(){slSync();SL.push(blankLine());slRender();sCalc()}
+function slDel(i){slSync();SL.splice(i,1);slRender();sCalc()}
+function slLot(i){slSync();lotPick(SL[i],v('sl_lot'+i));if(!v('sl_lot'+i))SL[i].lotId='';slRender();sCalc()}
+function readS(){slSync();const o={lines:SL.map(l=>({...l,unit:C(l.commId).unit})),freight:n(v('s_fr')),hamali:n(v('s_ham')),otherCh:n(v('s_oc')),received:n(v('s_rec')),supply:v('s_sup')};return calcSale(o)}
+function sCalc(){if(!$('#s_sum'))return;const o=readS();o.lines.forEach((l,i)=>{const a=$('#sl_amt'+i);if(a)a.textContent=money(l.amount);const av=$('#sl_av'+i);if(av)av.textContent=l.lotId?(l.qty>avail(l.lotId)+0.001?'- more than stock!':'- stock after: '+kgS(avail(l.lotId)-l.qty)):''});
+ const bal=(v('s_party')?(balances()[v('s_party')]||0)-(SM.old&&SM.old.partyId===v('s_party')?(SM.old.total-SM.old.received):0):0);
+ $('#s_sum').innerHTML=`<div>Taxable<b>${money(o.sub)}</b></div><div>GST<b>${money(o.gstAmt)}</b></div><div>Charges<b>${money(o.charges)}</b></div><div>Bill total<b>${money(o.total)}</b></div><div>Balance on this bill<b>${money(o.total-o.received)}</b></div><div>Est. profit<b class="${o.profit>=0?'pos':'neg'}">${money(o.profit)}</b></div>${v('s_party')?`<div>Buyer's old balance<b>${money(bal)}</b></div>`:''}`}
+function saveSale(id){if(!dateOk(v('s_date')))return;const o=readS();if(!v('s_party'))return toast('Select buyer');const ok=o.lines.filter(l=>l.commId&&l.qty>0);if(!ok.length)return toast('Add an item with quantity');if(ok.some(l=>l.rate<=0))return toast('Enter rate for every item');if([v('s_fr'),v('s_ham'),v('s_oc'),v('s_rec')].some(x=>n(x)<0))return toast('Charges cannot be negative');if(o.total<=0)return alert('Bill total must be more than zero. Please check the charges.');
+ o.lines=ok;{const pt=P(v('s_party')),lim=n(pt.limit);if(lim>0){const nb=(balances()[v('s_party')]||0)-(SM.old&&SM.old.partyId===v('s_party')?SM.old.total-SM.old.received:0)+o.total-o.received;if(nb>lim&&!confirm(pt.name+' will owe '+money(nb)+', above the credit limit of '+money(lim)+'. Save anyway?'))return}}
+ const over=ok.find(l=>l.lotId&&l.qty>avail(l.lotId)+0.001);if(over&&!confirm('Quantity is more than the stock in the selected lot. Continue?'))return;
+ calcSale(o);Object.assign(o,{date:v('s_date')||today(),partyId:v('s_party'),vehicle:v('s_veh').trim(),mode:v('s_mode'),notes:v('s_notes').trim()});
+ if(o.received>o.total+0.01&&!confirm('Received is more than the bill total. Continue?'))return;
+ let rec;if(id){rec=db.sales.find(x=>x.id===id);Object.assign(rec,o)}else{rec={id:uid(),at:Date.now(),no:takeNo('sal'),...o};db.sales.push(rec)}
+ save();closeModal();render();toast('Sale saved');if(!id)docSaleId(rec.id)}
+
+/* ---- adat ---- */
+function v_adat(){return head('Adat / commission sales','अडत',`<button class="btn p" onclick="adatForm()">+ New adat deal</button>`)+`<p class="sub" style="margin-top:0">Use this when you sell a farmer's produce to a buyer for commission. It creates the farmer's patti and the buyer's bill together and does not touch your own stock.</p>`+filterBar('adat')+`<div id="la">${l_adat()}</div>`}
+function l_adat(){const F=flt('adat');const L=db.adats.filter(a=>F.ok(a.date,[a.no,P(a.farmerId).name,P(a.buyerId).name,C(a.commId).name,a.vehicle].join(' '))).sort(byDate);
+ const rows=L.map(a=>`<tr><td>${esc(a.no)}</td><td>${dmy(a.date)}</td><td>${esc(P(a.farmerId).name)}</td><td>${esc(P(a.buyerId).name)}</td><td>${esc(C(a.commId).name)} ${qtlS(a.net)}</td><td class="r">${money(a.amount)}</td><td class="r pos">${money(a.comm)}</td><td class="r">${money(a.farmerNet)}</td><td class="r">${money(a.buyerTotal)}</td><td><button class="btn sm" onclick="docAdat('${a.id}','f')">Farmer patti</button> <button class="btn sm" onclick="docAdat('${a.id}','b')">Buyer bill</button> <button class="btn sm" onclick="adatForm('${a.id}')">Edit</button> <button class="btn sm d" onclick="delItem('adats','${a.id}')">Del</button></td></tr>`);
+ return `<div class="sub" style="margin-bottom:6px">${L.length} deals - turnover ${money(sum(L,x=>x.amount))} - commission ${money(sum(L,x=>x.comm))}</div>`+tbl([['No'],['Date'],['Farmer'],['Buyer'],['Item'],['Value','r'],['Commission','r'],['Farmer gets','r'],['Buyer pays','r'],['']],rows,'adat')}
+function adatForm(id){const old=id?db.adats.find(x=>x.id===id):null;const s=db.settings;const a=old||{date:today(),fMode:'Cash',bMode:'Cash',commPct:s.commPct,commPayer:s.commPayer,feePct:s.feePct};
+ const body=gradeList()+`<div class="gr">${f('Date',inp('a_date',a.date,'type="date"'))}${f('Farmer',partyPick('a_f',['farmer'],a.farmerId))}${f('Buyer',partyPick('a_b',['buyer'],a.buyerId))}${f('Item',selComm('a_comm',a.commId,'aCalc()'))}${f('Grade',inp('a_grade',a.grade||'','list="grades"'))}${f('Vehicle no.',inp('a_veh',a.vehicle||''))}${f('Bags',numI('a_bags',a.bags||'','oninput="autoHamA()"'))}${f('Gross weight kg',inp('a_gross',a.gross||'','oninput="aCalc()" placeholder="e.g. 1250+1180"'))}${f('Tare kg',inp('a_tare',a.tare||'','oninput="aCalc()"'))}${f('Quality cut %',numI('a_ded',a.dedPct||'','oninput="aCalc()"'))}${f('Net kg',inp('a_net','','readonly'))}${f('Rate <span id="a_rl"></span>',numI('a_rate',a.rate||'','oninput="aCalc()"'))}${f('Commission %',numI('a_cp',a.commPct||'','oninput="aCalc()"'))}${f('Commission paid by',`<select id="a_cpay" onchange="aCalc()"><option value="farmer"${a.commPayer==='farmer'?' selected':''}>Farmer</option><option value="buyer"${a.commPayer==='buyer'?' selected':''}>Buyer</option></select>`)}${f('Market fee % (buyer pays, goes to APMC)',numI('a_fp',a.feePct||'','oninput="aCalc()"'))}${f('Hamali (farmer)',numI('a_ham',a.hamali||'',`oninput="this.dataset.t=1;aCalc()" ${old?'data-t="1"':''}`))}${f('Tolai (farmer)',numI('a_tol',a.tolai||'',`oninput="this.dataset.t=1;aCalc()" ${old?'data-t="1"':''}`))}${f('Other deduction (farmer)',numI('a_od',a.otherDed||'','oninput="aCalc()"'))}${f('Paid to farmer now',numI('a_fpaid',a.farmerPaid||'','oninput="aCalc()"'))}${f('Farmer payment mode',sel('a_fm',MODES,a.fMode))}${f('Received from buyer now',numI('a_brec',a.buyerRecv||'','oninput="aCalc()"'))}${f('Buyer payment mode',sel('a_bm',MODES,a.bMode))}</div><div class="sum" id="a_sum"></div>`;
+ modal(old?'Edit adat '+esc(old.no):'New adat deal '+peekNo('adat'),body,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveAdat('${id||''}')">Save</button>`,true);aCalc()}
+function autoHamA(){const s=db.settings,b=n(v('a_bags'));const h=$('#a_ham'),t=$('#a_tol');if(h&&!h.dataset.t&&s.hamaliPerBag)h.value=r2(b*s.hamaliPerBag)||'';if(t&&!t.dataset.t&&s.tolaiPerBag)t.value=r2(b*s.tolaiPerBag)||'';aCalc()}
+function readA(){const c=C(v('a_comm'));return calcAdat({commId:v('a_comm'),unit:c.unit,gross:W(v('a_gross')),tare:W(v('a_tare')),dedPct:n(v('a_ded')),rate:n(v('a_rate')),commPct:n(v('a_cp')),commPayer:v('a_cpay'),feePct:n(v('a_fp')),hamali:n(v('a_ham')),tolai:n(v('a_tol')),otherDed:n(v('a_od'))})}
+function aCalc(){if(!$('#a_sum'))return;const o=readA();$('#a_net').value=o.net;$('#a_rl').textContent=v('a_comm')?'('+UL[o.unit]+')':'';
+ $('#a_sum').innerHTML=`<div>Value<b>${money(o.amount)}</b></div><div>Your commission<b class="pos">${money(o.comm)}</b></div><div>Farmer gets<b>${money(o.farmerNet)}</b></div><div>Buyer pays<b>${money(o.buyerTotal)}</b></div><div>Market fee (to APMC)<b>${money(o.fee)}</b></div><div>Farmer balance<b>${money(o.farmerNet-n(v('a_fpaid')))}</b></div><div>Buyer balance<b>${money(o.buyerTotal-n(v('a_brec')))}</b></div>`}
+function saveAdat(id){if(!dateOk(v('a_date')))return;const o=readA();if(!v('a_f')||!v('a_b'))return toast('Select farmer and buyer');if(!o.commId||o.net<=0||o.rate<=0)return toast('Enter item, weight and rate');
+ if([n(v('a_cp')),n(v('a_fp')),n(v('a_ham')),n(v('a_tol')),n(v('a_od'))].some(x=>x<0)||n(v('a_cp'))>100||n(v('a_fp'))>100)return toast('Commission, fee and charges must be between 0 and 100% / not negative');
+ if(o.farmerNet<0)return alert('Deductions are more than the sale amount. Please check commission, hamali and other charges.');
+ Object.assign(o,{date:v('a_date')||today(),farmerId:v('a_f'),buyerId:v('a_b'),grade:v('a_grade').trim(),vehicle:v('a_veh').trim(),bags:n(v('a_bags')),farmerPaid:n(v('a_fpaid')),fMode:v('a_fm'),buyerRecv:n(v('a_brec')),bMode:v('a_bm')});
+ let rec;if(id){rec=db.adats.find(x=>x.id===id);Object.assign(rec,o)}else{rec={id:uid(),at:Date.now(),no:takeNo('adat'),...o};db.adats.push(rec)}
+ save();closeModal();render();toast('Adat deal saved');if(!id)docAdat(rec.id,'f')}
+
+/* ---- payments ---- */
+function v_pay(){return head('Receipts & Payments','जमा / नावे',`<button class="btn p" onclick="payForm(null,'in')">Receive money</button><button class="btn" onclick="payForm(null,'out')">Pay money</button>`)+`<p class="sub" style="margin-top:0">Money received from buyers, money paid to farmers, and advances. Advances to farmers show as 'to receive' on their account and get adjusted automatically against later purchases.</p>`+filterBar('pay')+`<div id="la">${l_pay()}</div>`}
+function l_pay(){const F=flt('pay');const L=db.payments.filter(y=>F.ok(y.date,[y.no,P(y.partyId).name,y.ref,y.note,y.mode].join(' '))).sort(byDate);
+ const rows=L.map(y=>`<tr><td title="${esc(y.by?'Entered by '+y.by:'')}">${esc(y.no)}</td><td>${dmy(y.date)}</td><td>${y.dir==='in'?'<span class="tag g">Received</span>':'<span class="tag a">Paid</span>'}${y.adv?' <span class="tag">Advance</span>':''}</td><td>${esc(P(y.partyId).name)}</td><td>${esc(y.mode)}</td><td>${esc(y.ref||'')} ${esc(y.note||'')}</td><td class="r">${money(y.amount)}</td><td><button class="btn sm" onclick="docPay('${y.id}')">Receipt</button> <button class="btn sm" onclick="payEdit('${y.id}')">Edit</button> <button class="btn sm d" onclick="delPay('${y.id}')">Del</button></td></tr>`);
+ return `<div class="sub" style="margin-bottom:6px">Received ${money(sum(L.filter(y=>y.dir==='in'),x=>x.amount))} - Paid ${money(sum(L.filter(y=>y.dir==='out'),x=>x.amount))}</div>`+tbl([['No'],['Date'],['Type'],['Party'],['Mode'],['Reference'],['Amount','r'],['']],rows,'pay')}
+function payForm(id,dir,pid){const old=id?db.payments.find(x=>x.id===id):null;const y=old||{date:today(),mode:'Cash',dir:dir||'in',partyId:pid||''};
+ modal(old?'Edit entry '+esc(old.no):(y.dir==='in'?'Receive money':'Pay money'),`<div class="gr">${f('Type',`<select id="y_dir" onchange="payBal()"><option value="in"${y.dir==='in'?' selected':''}>Received from party</option><option value="out"${y.dir==='out'?' selected':''}>Paid to party</option></select>`)}${f('Date',inp('y_date',y.date,'type="date"'))}${f('Party',partyPick('y_party',['farmer','buyer','both'],y.partyId,'payBal()'))}${f('Amount',numI('y_amt',y.amount||''))}${f('Mode',sel('y_mode',[...MODES,'Discount'],y.mode))}${f('Reference (UPI id / cheque no.)',inp('y_ref',y.ref||''))}</div>${f('Note',inp('y_note',y.note||''))}<label class="row" id="y_advw" style="margin-top:8px"><input type="checkbox" id="y_adv" ${y.adv?'checked':''}> Advance to farmer (adjust against future purchases)</label><div class="sum" id="y_bal"></div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="savePay('${id||''}')">Save</button>`);payBal()}
+function payBal(){const aw=$('#y_advw');if(aw)aw.style.display=v('y_dir')==='out'?'':'none';const el=$('#y_bal');if(!el)return;const pid=v('y_party');if(!pid){el.innerHTML='<div>Select a party to see the balance</div>';return}const b=balances()[pid]||0;el.innerHTML=`<div>Current balance<b>${b>0.004?money(b)+' to receive':b<-0.004?money(-b)+' to pay':'nil'}</b></div>`}
+function savePay(id){if(!dateOk(v('y_date')))return;const amt=n(v('y_amt'));if(!v('y_party'))return toast('Select party');if(amt<=0)return toast('Enter amount');if(amt>1e9)return toast('Amount too large');
+ const o={dir:v('y_dir'),date:v('y_date')||today(),partyId:v('y_party'),amount:amt,mode:v('y_mode'),ref:v('y_ref').trim(),note:v('y_note').trim(),adv:v('y_dir')==='out'&&$('#y_adv').checked};
+ let rec;if(id){rec=db.payments.find(x=>x.id===id);Object.assign(rec,o)}else{if(_settle&&_settle.pid===o.partyId)o.billId=_settle.billId;_settle=null;rec={id:uid(),at:Date.now(),no:takeNo(o.dir==='in'?'rec':'pay'),...o};db.payments.push(rec)}
+ save();closeModal();render();toast('Saved');if(!id)docPay(rec.id)}
+
+/* ---- stock ---- */
+function v_stk(){const lots=LOTS(),by={};Object.values(lots).forEach(o=>{if(o.rem<=0.001)return;const k=o.p.commId;by[k]=by[k]||{kg:0,val:0};by[k].kg+=o.rem;by[k].val+=o.rem*o.p.costKg});
+ return head('Stock','माल साठा',`<button class="btn" onclick="openStockForm()">Add opening stock</button> <button class="btn" onclick="wasteForm()">Wastage / return to farmer</button>`)+`<div class="cards">${Object.entries(by).map(([k,x])=>`<div class="card"><div class="k">${esc(C(k).name)} ${esc(C(k).mr)}</div><div class="v">${qtlS(x.kg)}</div><div class="sub">Avg cost ${money(x.val/x.kg*100)}/qtl - ${money(x.val)}</div></div>`).join('')||'<div class="sub">No stock in hand. Stock comes from Purchase entries.</div>'}</div>`+
+ `<div class="bar"><input style="max-width:260px" placeholder="Search..." value="${esc(ui.q.stk||'')}" oninput="ui.q.stk=this.value;relist()"><label class="row"><input type="checkbox" ${ui.stkAll?'checked':''} onchange="ui.stkAll=this.checked;relist()"> Show finished lots too</label></div><div id="la">${l_stk()}</div>`}
+function l_stk(){const F=flt('stk'),t=today();const L=Object.values(LOTS()).filter(o=>(ui.stkAll||o.rem>0.001)&&F.ok('',[o.p.no,C(o.p.commId).name,P(o.p.partyId).name,o.p.grade,o.p.lot].join(' '))).sort((a,b)=>a.p.date.localeCompare(b.p.date));
+ return tbl([['Lot'],['Bought'],['Item'],['Farmer'],['Grade / place'],['Bought','r'],['Sold','r'],['Wastage','r'],['Left','r'],['Cost/qtl','r'],['Value','r'],['Days','r'],['']],L.map(o=>{const d=daysBetween(o.p.date,t);return `<tr><td>${esc(o.p.no)}</td><td>${dmy(o.p.date)}</td><td>${esc(C(o.p.commId).name)}</td><td>${esc(P(o.p.partyId).name)}</td><td>${esc(o.p.grade||'')} ${esc(o.p.lot||'')}</td><td class="r">${qtlS(o.p.net)}</td><td class="r">${qtlS(o.sold)}</td><td class="r">${o.waste?qtlS(o.waste):'-'}</td><td class="r"><b class="${o.rem<-0.001?'neg':''}">${qtlS(o.rem)}</b></td><td class="r">${money(o.p.costKg*100)}</td><td class="r">${money(Math.max(0,o.rem)*o.p.costKg)}</td><td class="r ${o.rem>0.5&&d>n(db.settings.agingDays)?'amb':''}">${d}</td><td><button class="btn sm" onclick="lotTrace('${o.p.id}')">Trace</button> ${o.rem>0.001?`<button class="btn sm" onclick="saleForm(null,'${o.p.id}')">Sell</button> <button class="btn sm" onclick="wasteForm('${o.p.id}')">Wastage</button>`:''}</td></tr>`}),'stk')}
+
+/* ---- customer / farmer history and lot trace ---- */
+function histLines(pid,a,b){const inR=d=>(!a||d>=a)&&(!b||d<=b),L=[];
+ db.sales.filter(s=>s.partyId===pid&&inR(s.date)).forEach(s=>s.lines.forEach(l=>{const lot=db.purchases.find(x=>x.id===l.lotId);L.push({date:s.date,at:s.at,ref:s.no,kind:'Sold to',commId:l.commId,qty:n(l.qty),amount:n(l.amount),profit:n(l.amount)-n(l.qty)*n(l.costKg),rate:n(l.rate),unit:l.unit,lot:lot?lot.no:''})}));
+ db.purchases.filter(x=>x.partyId===pid&&inR(x.date)).forEach(x=>L.push({date:x.date,at:x.at,ref:x.no,kind:'Bought from',commId:x.commId,qty:n(x.net),amount:n(x.amount),profit:null,rate:n(x.rate),unit:x.unit,lot:x.no}));
+ db.adats.filter(x=>inR(x.date)).forEach(x=>{const base={date:x.date,at:x.at,ref:x.no,commId:x.commId,qty:n(x.net),amount:n(x.amount),profit:n(x.comm),rate:n(x.rate),unit:x.unit,lot:''};if(x.farmerId===pid)L.push({...base,kind:'Adat - sold for him'});if(x.buyerId===pid)L.push({...base,kind:'Adat - bought via us'})});
+ return L.sort((x,y)=>y.date.localeCompare(x.date)||y.at-x.at)}
+function partyHistory(pid,a,b){a=a||'';b=b||'';const p=P(pid),L=histLines(pid,a,b),B=balances()[pid]||0,inR=d=>(!a||d>=a)&&(!b||d<=b);
+ const pr=db.payments.filter(y=>y.partyId===pid&&inR(y.date));const recd=sum(pr.filter(y=>y.dir==='in'),y=>y.amount)+sum(db.sales.filter(x=>x.partyId===pid&&inR(x.date)),x=>x.received)+sum(db.adats.filter(x=>x.buyerId===pid&&inR(x.date)),x=>x.buyerRecv),paid=sum(pr.filter(y=>y.dir==='out'),y=>y.amount)+sum(db.purchases.filter(x=>x.partyId===pid&&inR(x.date)),x=>x.paid)+sum(db.adats.filter(x=>x.farmerId===pid&&inR(x.date)),x=>x.farmerPaid);
+ const sold=L.filter(x=>x.kind==='Sold to'),bought=L.filter(x=>x.kind==='Bought from');
+ const g={};L.forEach(x=>{const k=x.kind+'|'+x.commId;const o=g[k]=g[k]||{kind:x.kind,commId:x.commId,n:0,qty:0,amt:0,pf:0,last:'',hasPf:false};o.n++;o.qty+=x.qty;o.amt+=x.amount;if(x.profit!=null){o.pf+=x.profit;o.hasPf=true}if(x.date>o.last)o.last=x.date});
+ const avg=o=>o.qty?o.amt/o.qty*100:0;
+ const cards=`<div class="cards" style="margin-top:0"><div class="card"><div class="k">Current balance</div><div class="v">${balTag(B)}</div></div><div class="card"><div class="k">Sold to them</div><div class="v">${money(sum(sold,x=>x.amount))}</div><div class="sub">${qtlS(sum(sold,x=>x.qty))} - profit ${money(sum(sold,x=>x.profit))}</div></div><div class="card"><div class="k">Bought from them</div><div class="v">${money(sum(bought,x=>x.amount))}</div><div class="sub">${qtlS(sum(bought,x=>x.qty))}</div></div><div class="card"><div class="k">Money received / paid</div><div class="v" style="font-size:16px">${money(recd)} / ${money(paid)}</div></div><div class="card"><div class="k">Last transaction</div><div class="v" style="font-size:16px">${L.length?dmy(L[0].date):'-'}</div></div></div>`;
+ const itemTbl=tbl([['Type'],['Item'],['Times','r'],['Total qty','r'],['Avg rate /qtl','r'],['Value','r'],['Profit / commission','r'],['Last']],Object.values(g).sort((x,y)=>y.amt-x.amt).map(o=>`<tr><td><span class="tag">${o.kind}</span></td><td>${esc(C(o.commId).name)}</td><td class="r">${o.n}</td><td class="r">${qtlS(o.qty)}</td><td class="r">${n2(avg(o))}</td><td class="r">${money(o.amt)}</td><td class="r ${o.pf>=0?'pos':'neg'}">${o.hasPf?money(o.pf):'-'}</td><td>${dmy(o.last)}</td></tr>`),'hs1');
+ const txTbl=tbl([['Date'],['Ref'],['Type'],['Item'],['Lot'],['Qty','r'],['Rate','r'],['Amount','r'],['Profit','r']],L.map(x=>`<tr><td>${dmy(x.date)}</td><td>${esc(x.ref)}</td><td>${x.kind}</td><td>${esc(C(x.commId).name)}</td><td>${esc(x.lot)}</td><td class="r">${qtlS(x.qty)}</td><td class="r">${n2(x.rate)}${UN[x.unit]}</td><td class="r">${money(x.amount)}</td><td class="r">${x.profit==null?'-':money(x.profit)}</td></tr>`),'hs2');
+ window._hl=L;
+ modal('History - '+esc(p.name)+(p.village?' ('+esc(p.village)+')':''),cards+`<h2>Item-wise summary</h2>${itemTbl}<h2>All transactions</h2>${txTbl}`,`<span class="sub">From</span><input type="date" id="hs_a" value="${a}" style="width:auto"><span class="sub">To</span><input type="date" id="hs_b" value="${b}" style="width:auto"><button class="btn sm" onclick="closeModal(this);partyHistory('${pid}',v('hs_a'),v('hs_b'))">Apply</button><span style="flex:1"></span><button class="btn" onclick="histCsv('${esc(p.name).replace(/'/g,'')}')">Export CSV</button><button class="btn" onclick="statement('${pid}')">Statement</button><button class="btn" onclick="closeModal(this)">Close</button>`,true)}
+function histCsv(name){dl('History-'+name.replace(/\W+/g,'-')+'.csv','\ufeff'+csv([['Date','Ref','Type','Item','Lot','Qty kg','Rate','Unit','Amount','Profit / commission'],...window._hl.map(x=>[x.date,x.ref,x.kind,C(x.commId).name,x.lot,r2(x.qty),x.rate,UN[x.unit],r2(x.amount),x.profit==null?'':r2(x.profit)])]))}
+function lotTrace(id){const o=LOTS()[id];if(!o)return;const p=o.p,rows=[];
+ db.sales.forEach(s=>s.lines.forEach(l=>{if(l.lotId===id)rows.push({date:s.date,at:s.at,ref:s.no,who:P(s.partyId).name,qty:n(l.qty),rate:n(l.rate),unit:l.unit,amt:n(l.amount),pf:n(l.amount)-n(l.qty)*n(l.costKg)})}));rows.sort((x,y)=>x.date.localeCompare(y.date)||x.at-y.at);
+ const ws=db.wastage.filter(w=>w.lotId===id).sort((x,y)=>x.date.localeCompare(y.date));
+ const body=`<div class="cards" style="margin-top:0"><div class="card"><div class="k">Bought</div><div class="v">${qtlS(p.net)}</div><div class="sub">${dmy(p.date)} from ${esc(P(p.partyId).name)}</div></div><div class="card"><div class="k">Item</div><div class="v" style="font-size:16px">${esc(C(p.commId).name)}</div><div class="sub">${esc(p.grade||'')} ${esc(p.lot||'')}</div></div><div class="card"><div class="k">Cost</div><div class="v">${money(p.costKg*100)}/qtl</div><div class="sub">total ${money(p.cost)}</div></div><div class="card"><div class="k">Sold / wastage / left</div><div class="v" style="font-size:16px">${qtlS(o.sold)} / ${qtlS(o.waste)} / ${qtlS(o.rem)}</div></div><div class="card"><div class="k">Profit so far</div><div class="v ${o.rev-o.cost-o.waste*p.costKg>=0?'pos':'neg'}">${money(o.rev-o.cost-o.waste*p.costKg)}</div></div></div><h2>Sold to customers</h2>`+
+ tbl([['Date'],['Bill'],['Customer'],['Qty','r'],['Rate','r'],['Amount','r'],['Profit','r']],rows.map(x=>`<tr><td>${dmy(x.date)}</td><td>${esc(x.ref)}</td><td>${esc(x.who)}</td><td class="r">${qtlS(x.qty)}</td><td class="r">${n2(x.rate)}${UN[x.unit]}</td><td class="r">${money(x.amt)}</td><td class="r ${x.pf>=0?'pos':'neg'}">${money(x.pf)}</td></tr>`),'lt1')+
+ (ws.length?`<h2>Wastage</h2>`+tbl([['Date'],['Qty','r'],['Reason']],ws.map(w=>`<tr><td>${dmy(w.date)}</td><td class="r">${kgS(w.kg)}</td><td>${esc(w.why||'')}</td></tr>`),'lt2'):'');
+ modal('Lot trace - '+esc(p.no),body,`<button class="btn" onclick="closeModal(this)">Close</button>`,true)}
+
+/* ---- returns, opening stock ---- */
+function saleReturnForm(){const lots=Object.values(LOTS()).filter(o=>o.sold>0).sort((a,b)=>b.p.date.localeCompare(a.p.date));
+ modal('Sale return (credit note)',`<p class="sub" style="margin-top:0">Buyer sends goods back. The buyer's account is credited and the goods come back into stock. Pay a refund separately with "Pay money".</p><div class="gr">${f('Date',inp('sr_date',today(),'type="date"'))}${f('Buyer',partyPick('sr_party',['buyer'],''))}${f('Lot (goods returned from)',`<select id="sr_lot">${lots.map(o=>`<option value="${o.p.id}">${esc(o.p.no)} - ${esc(C(o.p.commId).name)} - ${esc(P(o.p.partyId).name)}</option>`).join('')}</select>`)}${f('Quantity returned (kg)',inp('sr_qty','','placeholder="kg"'))}${f('Rate (per unit of the item, as sold)',numI('sr_rate',''))}${f('Reason',inp('sr_why','','placeholder="quality, short weight"'))}</div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveSaleReturn()">Save</button>`)}
+function saveSaleReturn(){if(!dateOk(v('sr_date')))return;const lotId=v('sr_lot'),o=LOTS()[lotId],qty=W(v('sr_qty')),rate=n(v('sr_rate'));
+ if(!v('sr_party'))return toast('Select buyer');if(!o)return toast('Select lot');if(qty<=0)return toast('Enter quantity');if(rate<=0)return toast('Enter rate');
+ if(qty>o.sold-0.001&&!confirm('Returned quantity is more than was sold from this lot. Continue?'))return;
+ const ln={lotId,commId:o.p.commId,unit:o.p.unit,qty:-qty,rate,costKg:o.p.costKg,gst:C(o.p.commId).gst,bags:0,grade:o.p.grade||''};
+ const sl=calcSale({lines:[ln],freight:0,hamali:0,otherCh:0,received:0,supply:'intra'});
+ const c=db.settings.counters;c.sret=(c.sret||0)+1;
+ db.sales.push({id:uid(),at:Date.now(),no:'SR-'+String(c.sret).padStart(4,'0'),date:v('sr_date')||today(),partyId:v('sr_party'),mode:'Cash',vehicle:'',notes:v('sr_why').trim(),ret:true,...sl,received:0});
+ save();closeModal();render();toast('Sale return saved')}
+function openStockForm(){modal('Add opening stock',`<p class="sub" style="margin-top:0">For stock you already hold when you start using the app. No farmer account is affected.</p><div class="gr">${f('Date',inp('os_date',today(),'type="date"'))}${f('Item',`<select id="os_comm">${db.commodities.map(c=>`<option value="${c.id}">${esc(c.name)} ${esc(c.mr||'')}</option>`).join('')}</select>`)}${f('Grade / place',inp('os_grade',''))}${f('Weight in stock (kg)',inp('os_kg','','placeholder="kg"'))}${f('Your cost rate (per unit of the item)',numI('os_rate',''))}</div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveOpenStock()">Save</button>`)}
+function saveOpenStock(){const c=C(v('os_comm')),kg=W(v('os_kg')),rate=n(v('os_rate'));if(kg<=0)return toast('Enter weight');if(rate<=0)return toast('Enter cost rate');
+ const o=calcPurchase({commId:c.id,unit:c.unit,gross:kg,tare:0,dedPct:0,rate,hamali:0,tolai:0,otherDed:0,freight:0});
+ db.purchases.push({id:uid(),at:Date.now(),no:'OS-'+String(db.purchases.filter(x=>x.cf||x.os).length+1).padStart(4,'0'),date:v('os_date')||today(),partyId:'',grade:v('os_grade').trim(),vehicle:'',lot:'',bags:0,paid:0,mode:'Cash',notes:'Opening stock',os:true,...o,payable:0,amount:0});
+ save();closeModal();render();toast('Opening stock added')}
+function returnWasteToggle(){const r=$('#w_type')&&v('w_type')==='ret';const e=$('#w_ratew');if(e)e.style.display=r?'':'none'}
+function wasteForm(lotId){const lots=Object.values(LOTS()).filter(o=>o.rem>0.001||o.p.id===lotId);
+ modal('Record wastage / shrinkage',`<div class="gr">${f('Date',inp('w_date',today(),'type="date"'))}${f('Lot',`<select id="w_lot">${lots.map(o=>`<option value="${o.p.id}"${o.p.id===lotId?' selected':''}>${esc(o.p.no)} - ${esc(C(o.p.commId).name)} - ${esc(P(o.p.partyId).name)} - ${qtlS(o.rem)} left</option>`).join('')}</select>`)}${f('Type',`<select id="w_type" onchange="returnWasteToggle()"><option value="loss">Wastage / shrinkage (loss)</option><option value="ret">Returned to farmer (credit from farmer)</option></select>`)}${f('Quantity (kg)',inp('w_kg','','placeholder="kg"'))}<span id="w_ratew" style="display:none">${f('Credit rate (per unit of the item)',numI('w_rate',''))}</span>${f('Reason',inp('w_why','','placeholder="rotting, drying, quality, returned"'))}</div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveWaste()">Save</button>`)}
+function saveWaste(){if(!dateOk(v('w_date')))return;const kg=W(v('w_kg'));if(!v('w_lot')||kg<=0)return toast('Select lot and enter kg');const lot=LOTS()[v('w_lot')];const ret=v('w_type')==='ret';let amount=0;
+ if(ret){const rt=n(v('w_rate'));if(rt<=0)return toast('Enter credit rate');if(!lot||!lot.p.partyId)return alert('This lot has no farmer account to credit.');amount=r2(kg/UF[lot.p.unit]*rt)}
+ if(lot&&kg>lot.rem+0.001&&!confirm('Quantity is more than the stock left in this lot. Continue?'))return;
+ db.wastage.push({id:uid(),at:Date.now(),date:v('w_date')||today(),lotId:v('w_lot'),kg,why:v('w_why').trim()||(ret?'Returned to farmer':''),...(ret?{ret:true,amount,no:'PR-'+String(Date.now()).slice(-6)}:{})});save();closeModal();render();toast('Wastage recorded')}
+
+/* ---- rates ---- */
+function v_rate(){const cid=ui.rateC||(db.rates[0]&&db.rates[0].commId)||'onion';
+ return head('Market rates','बाजारभाव',`<button class="btn p" onclick="rateForm()">+ Add rate</button>`)+`<p class="sub" style="margin-top:0">Note the daily mandi rate here (per quintal unless the item uses another unit). The chart shows the average modal price per day.</p><div class="bar"><span class="sub">Chart for</span><select style="width:auto" onchange="ui.rateC=this.value;render()">${db.commodities.map(c=>`<option value="${c.id}"${c.id===cid?' selected':''}>${esc(C(c.id).name)}</option>`).join('')}</select></div><div class="card">${rateChart(cid)}</div><div style="height:10px"></div>${filterBar('rate')}<div id="la">${l_rate()}</div>`}
+function rateChart(cid){const m={};db.rates.filter(r=>r.commId===cid).forEach(r=>{(m[r.date]=m[r.date]||[]).push(n(r.modal)||(n(r.min)+n(r.max))/2)});const d=Object.keys(m).sort().slice(-30);
+ if(d.length<2)return '<span class="sub">Add rates on at least two different days to see the trend.</span>';const vals=d.map(k=>m[k].reduce((a,b)=>a+b,0)/m[k].length);const lo=Math.min(...vals),hi=Math.max(...vals),sp=(hi-lo)||1;const Wd=700,H=170;
+ const pts=vals.map((x,i)=>[40+i*(Wd-60)/(vals.length-1),H-25-(x-lo)/sp*(H-55)]);
+ return `<svg viewBox="0 0 ${Wd} ${H}" style="width:100%;height:auto"><polyline fill="none" stroke="#1f6f43" stroke-width="2" points="${pts.map(p=>p.join(',')).join(' ')}"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#1f6f43"/>${i%Math.ceil(pts.length/8)===0||i===pts.length-1?`<text x="${p[0]}" y="${H-6}" font-size="10" text-anchor="middle" fill="#66726b">${dmy(d[i]).slice(0,5)}</text><text x="${p[0]}" y="${p[1]-8}" font-size="10" text-anchor="middle" fill="#1c2420">${Math.round(vals[i])}</text>`:''}`).join('')}</svg>`}
+function l_rate(){const F=flt('rate');const L=db.rates.filter(r=>F.ok(r.date,[C(r.commId).name,r.market,r.grade].join(' '))).sort(byDate);
+ return tbl([['Date'],['Market'],['Item'],['Grade'],['Min','r'],['Max','r'],['Modal','r'],['']],L.map(r=>`<tr><td>${dmy(r.date)}</td><td>${esc(r.market||'')}</td><td>${esc(C(r.commId).name)}</td><td>${esc(r.grade||'')}</td><td class="r">${n2(r.min)}</td><td class="r">${n2(r.max)}</td><td class="r"><b>${n2(r.modal)}</b></td><td><button class="btn sm" onclick="rateForm('${r.id}')">Edit</button> <button class="btn sm d" onclick="delItem('rates','${r.id}')">Del</button></td></tr>`),'rate')}
+function rateForm(id){const r=id?db.rates.find(x=>x.id===id):{date:today(),market:db.settings.market,commId:ui.rateC||'onion'};
+ modal(id?'Edit rate':'Add market rate',gradeList()+`<div class="gr">${f('Date',inp('r_date',r.date,'type="date"'))}${f('Market',inp('r_mkt',r.market||'','placeholder="e.g. Lasalgaon"'))}${f('Item',selComm('r_comm',r.commId))}${f('Grade',inp('r_grade',r.grade||'','list="grades"'))}${f('Min',numI('r_min',r.min||''))}${f('Max',numI('r_max',r.max||''))}${f('Modal (most common)',numI('r_mod',r.modal||''))}</div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveRate('${id||''}')">Save</button>`)}
+function saveRate(id){if(!v('r_comm'))return toast('Select item');const o={date:v('r_date')||today(),market:v('r_mkt').trim(),commId:v('r_comm'),grade:v('r_grade').trim(),min:n(v('r_min')),max:n(v('r_max')),modal:n(v('r_mod'))};if(!o.modal&&!o.max)return toast('Enter a rate');if(!o.modal)o.modal=r2((o.min+o.max)/2);
+ if(id)Object.assign(db.rates.find(x=>x.id===id),o);else db.rates.push({id:uid(),at:Date.now(),...o});ui.rateC=o.commId;save();closeModal();render();toast('Saved')}
+
+/* ---- expenses ---- */
+function v_exp(){return head('Expenses','खर्च',`<button class="btn p" onclick="expForm()">+ Add expense</button>`)+`<p class="sub" style="margin-top:0">Freight you pay on a purchase goes in the purchase entry itself (as 'Our freight'), not here, so it is not counted twice.</p>`+filterBar('exp')+`<div id="la">${l_exp()}</div>`}
+function l_exp(){const F=flt('exp');const L=db.expenses.filter(e=>F.ok(e.date,[e.cat,e.note,e.mode].join(' '))).sort(byDate);
+ return `<div class="sub" style="margin-bottom:6px">Total ${money(sum(L,x=>x.amount))}</div>`+tbl([['Date'],['Category'],['Note'],['Mode'],['Amount','r'],['']],L.map(e=>`<tr><td>${dmy(e.date)}</td><td>${esc(e.cat)}</td><td>${esc(e.note||'')}</td><td>${esc(e.mode)}</td><td class="r">${money(e.amount)}</td><td><button class="btn sm" onclick="expForm('${e.id}')">Edit</button> <button class="btn sm d" onclick="delItem('expenses','${e.id}')">Del</button></td></tr>`),'exp')}
+function expForm(id){const e=id?db.expenses.find(x=>x.id===id):{date:today(),mode:'Cash'};
+ modal(id?'Edit expense':'Add expense',`<div class="gr">${f('Date',inp('e_date',e.date,'type="date"'))}${f('Category',`<input id="e_cat" list="cats" value="${esc(e.cat||'')}"><datalist id="cats">${CATS.map(c=>`<option>${c}</option>`).join('')}</datalist>`)}${f('Amount',numI('e_amt',e.amount||''))}${f('Mode',sel('e_mode',MODES,e.mode))}</div>${f('Note',inp('e_note',e.note||''))}`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveExp('${id||''}')">Save</button>`)}
+function saveExp(id){if(!dateOk(v('e_date')))return;const o={date:v('e_date')||today(),cat:v('e_cat').trim()||'Other',amount:n(v('e_amt')),mode:v('e_mode'),note:v('e_note').trim()};if(o.amount<=0)return toast('Enter amount');
+ if(id)Object.assign(db.expenses.find(x=>x.id===id),o);else db.expenses.push({id:uid(),at:Date.now(),...o});save();closeModal();render();toast('Saved')}
+
+/* ---- reports ---- */
+function fyStart(){const d=new Date();const y=d.getMonth()>=3?d.getFullYear():d.getFullYear()-1;return y+'-04-01'}
+function v_rep(){const R=ui.rep;if(!R.day)R.day=today();const tabs=[['pl','Profit & loss'],['item','Item-wise'],['lot','Lot-wise'],['out','Outstanding'],['age','Ageing'],['day','Day book'],['gst','GST summary'],['gstinv','GST invoices'],['adv','Farmer advances'],['wst','Wastage']];
+ return head('Reports','रिपोर्ट','')+`<div class="tabs">${tabs.map(t=>`<a class="${R.tab===t[0]?'on':''}" onclick="ui.rep.tab='${t[0]}';render()">${t[1]}</a>`).join('')}</div>
+ <div class="bar">${R.tab==='day'?`<span class="sub">Date</span><input type="date" style="width:auto" value="${R.day}" onchange="ui.rep.day=this.value;render()">`:`<span class="sub">From</span><input type="date" style="width:auto" value="${R.from}" onchange="ui.rep.from=this.value;render()"><span class="sub">To</span><input type="date" style="width:auto" value="${R.to}" onchange="ui.rep.to=this.value;render()"><button class="btn sm" onclick="repRange('t')">Today</button><button class="btn sm" onclick="repRange('m')">This month</button><button class="btn sm" onclick="repRange('f')">This financial year</button><button class="btn sm" onclick="repRange('a')">All</button>`}<span class="sp"></span><button class="btn" onclick="repPrint()">Print</button><button class="btn" onclick="repCsv()">Export CSV</button></div><div id="repbox">${repHtml()}</div>`}
+function repRange(k){const t=today(),R=ui.rep;if(k==='t'){R.from=t;R.to=t}else if(k==='m'){R.from=t.slice(0,7)+'-01';R.to=t.slice(0,7)+'-31'}else if(k==='f'){R.from=fyStart();R.to=''}else{R.from='';R.to=''}render()}
+function repData(){const R=ui.rep,a=R.from,b=R.to,inR=d=>(!a||d>=a)&&(!b||d<=b);const t=today();
+ if(R.tab==='pl'){const p=plData(a,b),E=p.E;const cats={};E.forEach(e=>cats[e.cat]=(cats[e.cat]||0)+n(e.amount));
+  const rows=[['Sales (taxable value)',p.sub],['Less: cost of goods sold',-p.cost],['Trading profit',p.gp],['Add: charges recovered from buyers',p.ch],['Add: adat commission earned',p.comm],['Less: wastage / shrinkage loss',-p.wl],['Discount given (-) / received (+)',p.dsc],['Less: expenses',-p.exp],['NET PROFIT',p.net],['',''],['Memo: purchases made (payable to farmers)',sum(db.purchases.filter(x=>inR(x.date)),x=>x.payable)],['Memo: GST collected on sales',sum(p.S,x=>x.gstAmt)],['Memo: market fee collected for APMC (adat)',sum(p.A,x=>x.fee)],['',''],...Object.entries(cats).map(([k,x])=>['Expense - '+k,x])];
+  return{title:'Profit & loss',cols:[['Particular','t'],['Amount','m']],rows}}
+ if(R.tab==='item'){const lots=LOTS();const rows=db.commodities.map(c=>{const P_=db.purchases.filter(x=>x.commId===c.id&&inR(x.date)),S_=db.sales.flatMap(s=>inR(s.date)?s.lines.filter(l=>l.commId===c.id):[]);const bk=sum(P_,x=>x.net),bv=sum(P_,x=>x.payable),sk=sum(S_,l=>l.qty),sv=sum(S_,l=>l.amount),sc=sum(S_,l=>n(l.qty)*n(l.costKg));
+   const wst=sum(db.wastage.filter(w=>inR(w.date)&&lots[w.lotId]&&lots[w.lotId].p.commId===c.id),w=>w.kg);const stock=Object.values(lots).filter(o=>o.p.commId===c.id).reduce((s,o)=>s+Math.max(0,o.rem),0);
+   return[C(c.id).name,r2(bk/100),bk?r2(bv/bk*100):0,r2(sk/100),sk?r2(sv/sk*100):0,r2(sv-sc),r2(wst/100),r2(stock/100)]}).filter(r=>r[1]||r[3]||r[7]);
+  return{title:'Item-wise',cols:[['Item','t'],['Bought (qtl)','q'],['Avg buy /qtl','m'],['Sold (qtl)','q'],['Avg sell /qtl','m'],['Trading profit','m'],['Wastage (qtl)','q'],['In stock (qtl)','q']],rows}}
+ if(R.tab==='lot'){const rows=Object.values(LOTS()).filter(o=>inR(o.p.date)).sort((x,y)=>y.p.date.localeCompare(x.p.date)).map(o=>[o.p.no,dmy(o.p.date),P(o.p.partyId).name,C(o.p.commId).name+(o.p.grade?' '+o.p.grade:''),r2(o.p.net/100),r2(o.p.costKg*100),r2(o.sold/100),o.sold?r2(o.rev/o.sold*100):0,r2(o.waste/100),r2(o.rem/100),r2(o.rev-o.cost-o.waste*o.p.costKg),o.rem>0.5?daysBetween(o.p.date,t):'']);
+  return{title:'Lot-wise',cols:[['Lot','t'],['Date','t'],['Farmer','t'],['Item','t'],['Bought (qtl)','q'],['Cost /qtl','m'],['Sold (qtl)','q'],['Avg sell /qtl','m'],['Wastage (qtl)','q'],['Left (qtl)','q'],['Profit so far','m'],['Days held','t']],rows}}
+ if(R.tab==='out'){const B=balances();const rows=db.parties.filter(p=>Math.abs(B[p.id])>0.5).sort((x,y)=>B[y.id]-B[x.id]).map(p=>[p.name,p.village||'',p.phone||'',B[p.id]>0?'To receive':'To pay',r2(Math.abs(B[p.id]))]);return{title:'Outstanding',cols:[['Party','t'],['Village','t'],['Phone','t'],['Status','t'],['Amount','m']],rows}}
+ if(R.tab==='adv'){const B=balances();const rows=db.parties.filter(p=>db.payments.some(y=>y.partyId===p.id&&y.adv)).map(p=>{const ad=db.payments.filter(y=>y.partyId===p.id&&y.adv);const given=sum(ad,y=>y.amount),last=ad.map(y=>y.date).sort().pop(),out=Math.max(0,Math.min(B[p.id]||0,given));return[p.name,p.village||'',r2(given),r2(given-out),r2(out),dmy(last),out>0.5?daysBetween(last,t):'']}).sort((x,y)=>y[4]-x[4]);
+  return{title:'Farmer advances',cols:[['Farmer','t'],['Village','t'],['Advance given','m'],['Adjusted','m'],['Outstanding','m'],['Last advance','t'],['Days outstanding','t']],rows,note:'Advances are adjusted automatically against the farmer\'s later purchases and patti in his account. Outstanding is what the farmer still owes us as advance.'}}
+
+ if(R.tab==='age'){const {rows,wa,ip}=ageing();ui.waList=wa;const tot=[0,0,0,0,0];rows.forEach(r=>{for(let i=0;i<5;i++)tot[i]+=r[2+i]});
+  const body=rows.map(r=>r.slice(0,ip?9:8));const tr_=['TOTAL','',...tot.map(r2),'',...(ip?[r2(sum(rows,r=>r[8]))]:[])];
+  return{title:'Ageing of dues',cols:[['Party','t'],['Phone','t'],['0-30 days','m'],['31-60 days','m'],['61-90 days','m'],['Over 90 days','m'],['Total due','m'],['Oldest (days)','t'],...(ip?[['Interest','m']]:[])],rows:rows.length?[...body,tr_]:[],wa,note:'Payments received are applied to the oldest bills first. '+(ip?'Interest is calculated on amounts older than your credit period.':'To see interest, set a rate in Settings > Defaults > Credit and interest.')}}
+ if(R.tab==='gstinv'){const rows=[];db.sales.filter(x=>inR(x.date)).sort((x,y)=>x.date.localeCompare(y.date)||x.at-y.at).forEach(sl=>{const g={};sl.lines.forEach(l=>{const k=n(l.gst);g[k]=g[k]||{t:0,x:0};g[k].t+=n(l.amount);g[k].x+=n(l.gstAmt)});const pt=P(sl.partyId);let first=true;
+   Object.keys(g).sort((x,y)=>x-y).forEach(k=>{const inter=sl.supply==='inter';rows.push([dmy(sl.date),sl.no,pt.name,pt.gstin||'',inter?'Inter-state':'Same state',k+'%',r2(g[k].t),inter?0:r2(g[k].x/2),inter?0:r2(r2(g[k].x)-r2(g[k].x/2)),inter?r2(g[k].x):0,first?sl.total:'']);first=false})});
+  const T=(i)=>r2(sum(rows,r=>n(r[i])));if(rows.length)rows.push(['TOTAL','','','','','',T(6),T(7),T(8),T(9),T(10)]);
+  return{title:'GST invoices (sales)',cols:[['Date','t'],['Invoice','t'],['Party','t'],['Party GSTIN','t'],['Supply','t'],['GST rate','t'],['Taxable value','m'],['CGST','m'],['SGST','m'],['IGST','m'],['Invoice total','m']],rows,note:'One row per invoice per tax rate. Adat commission and market fee bills are not included; ask your CA how to treat them. Verify figures with your CA before filing.'}}
+ if(R.tab==='wst'){const lots=LOTS();const L=db.wastage.filter(w=>inR(w.date)).sort((x,y)=>x.date.localeCompare(y.date));const rows=L.map(w=>{const o=lots[w.lotId];return[dmy(w.date),o?o.p.no:'',o?P(o.p.partyId).name:'',o?C(o.p.commId).name:'',r2(n(w.kg)),o&&o.p.net?r2(n(w.kg)/o.p.net*100):'',w.why||'',o?r2(n(w.kg)*o.p.costKg):0]});
+  if(rows.length)rows.push(['TOTAL','','','',r2(sum(L,w=>n(w.kg))),'','',r2(sum(rows,r=>n(r[7])))]);
+  return{title:'Wastage / shrinkage',cols:[['Date','t'],['Lot','t'],['Farmer','t'],['Item','t'],['Lost (kg)','q'],['% of lot','t'],['Reason','t'],['Loss value','m']],rows}}
+ if(R.tab==='day'){const d=R.day,fl=flows().filter(x=>x.date===d).sort((x,y)=>x.at-y.at);const rows=fl.map(x=>[x.desc,x.mode,x.dir==='in'?x.amt:'',x.dir==='out'?x.amt:'']);
+  const ti=sum(fl.filter(x=>x.dir==='in'),x=>x.amt),to=sum(fl.filter(x=>x.dir==='out'),x=>x.amt);const open=cashInHand(addDays(d,-1)),close=cashInHand(d);
+  rows.unshift(['Opening cash in hand','Cash','','']);rows[0][2]=open;rows.push(['TOTAL','',r2(ti),r2(to)]);rows.push(['Closing cash in hand','Cash',r2(close),'']);
+  return{title:'Day book '+dmy(d),cols:[['Particulars','t'],['Mode','t'],['Receipt','m'],['Payment','m']],rows}}
+ if(R.tab==='gst'){const S=db.sales.filter(s=>inR(s.date)),m={};S.forEach(s=>s.lines.forEach(l=>{const k=n(l.gst);m[k]=m[k]||{t:0,g:0};m[k].t+=n(l.amount);m[k].g+=n(l.gstAmt)}));
+  const rows=Object.keys(m).sort((x,y)=>x-y).map(k=>[k+'%',r2(m[k].t),r2(m[k].g),r2(m[k].g/2),r2(r2(m[k].g)-r2(m[k].g/2))]);return{title:'GST summary (sales)',cols:[['GST rate','t'],['Taxable value','m'],['Total tax','m'],['CGST / half','m'],['SGST / half','m']],rows,note:'For inter-state bills the whole tax is IGST. Check filing figures with your CA.'}}}
+function ageing(){const t=today(),st=db.settings,cd=n(st.creditDays),ip=n(st.intPct);const R=allRows(),by={};R.forEach(r=>(by[r.pid]=by[r.pid]||[]).push(r));const rows=[],wa=[];
+ db.parties.forEach(p=>{const L=by[p.id]||[];const bal=r2(sum(L,r=>r.dr)-sum(L,r=>r.cr));if(bal<=0.5)return;let pool=sum(L,r=>r.cr);const b=[0,0,0,0];let oldest=0,intr=0;
+  L.filter(r=>r.dr>0).forEach(r=>{const take=Math.min(pool,r.dr);pool-=take;const rem=r.dr-take;if(rem<=0.004)return;const op=r.date==='0000-00-00';const age=op?999:daysBetween(r.date,t);b[age<=30?0:age<=60?1:age<=90?2:3]+=rem;oldest=Math.max(oldest,age);if(!op&&ip>0&&age>cd)intr+=rem*ip/100*(age-cd)/30});
+  rows.push([p.name,p.phone||'',r2(b[0]),r2(b[1]),r2(b[2]),r2(b[3]),bal,oldest>=999?'Opening':oldest,r2(intr)]);
+  const msg=waRemind(p,bal)+(intr>0.5?(LANG()==='mr'?'\nविलंब व्याज: '+money(intr):'\nInterest on overdue amount: '+money(intr)):'');wa.push({name:p.name,phone:p.phone||'',amt:bal,text:msg})});
+ const o=rows.map((r,i)=>[r,wa[i]]).sort((x,y)=>y[0][6]-x[0][6]);return{rows:o.map(x=>x[0]),wa:o.map(x=>x[1]),ip}}
+function repPrint(){const d=repData(),R=ui.rep;const per=R.tab==='day'?dmy(R.day):((R.from?dmy(R.from):'Start')+' to '+(R.to?dmy(R.to):dmy(today())));
+ const cell=(c,t)=>t==='m'?(c===''?'':n2(c)):t==='q'?(c===''?'':r2(c).toLocaleString('en-IN')):esc(c);
+ const html=hdr(R.tab==='day'?'DAY BOOK / ROJMEL / रोजमेळ':d.title)+`<div class="meta"><div>${R.tab==='day'?'Date':'Period'}: ${per}</div></div><table><thead><tr>${d.cols.map(c=>`<th class="${c[1]==='t'?'':'r'}">${c[0]}</th>`).join('')}</tr></thead><tbody>${d.rows.map(r=>`<tr${/NET PROFIT|TOTAL|Closing/.test(r[0])?' style="font-weight:700"':''}>${r.map((c,i)=>`<td class="${d.cols[i][1]==='t'?'':'r'}">${cell(c,d.cols[i][1])}</td>`).join('')}</tr>`).join('')}</tbody></table>${d.note?`<div class="note">${d.note}</div>`:''}`+ftr();
+ showDoc(d.title,html,null)}
+function repHtml(){const d=repData();const cell=(c,t)=>t==='m'?(c===''?'':n2(c)):t==='q'?(c===''?'':r2(c).toLocaleString('en-IN')):esc(c);
+ return `<div class="tw"><table><thead><tr>${d.cols.map(c=>`<th class="${c[1]==='t'?'':'r'}">${c[0]}</th>`).join('')}</tr></thead><tbody>${d.rows.map(r=>`<tr${/NET PROFIT|TOTAL|Closing/.test(r[0])?' style="font-weight:700;background:#fafbfa"':''}>${r.map((c,i)=>`<td class="${d.cols[i][1]==='t'?'':'r'}">${cell(c,d.cols[i][1])}</td>`).join('')}</tr>`).join('')||`<tr><td colspan="${d.cols.length}" class="sub" style="text-align:center;padding:24px">No data for this period</td></tr>`}</tbody></table></div>${d.note?`<p class="sub">${d.note}</p>`:''}${d.wa&&d.wa.length?`<div class="card" style="margin-top:12px"><b>Send reminders on WhatsApp</b><div style="margin-top:6px">${d.wa.map((w,i)=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)"><span style="flex:1">${esc(w.name)} - ${money(w.amt)}</span>${w.phone?`<button class="btn sm" onclick="waOpen(ui.waList[${i}].phone,ui.waList[${i}].text)">WhatsApp</button>`:'<span class="sub">no phone</span>'}</div>`).join('')}</div></div>`:''}`}
+function repCsv(){const d=repData();dl('Agrotrades-'+d.title.replace(/\W+/g,'-')+'.csv','\ufeff'+csv([d.cols.map(c=>tr(c[0])),...d.rows.map(r=>r.map(c=>typeof c==='string'?tr(c):c))]))}
+
+
+/* ---- cheque register ---- */
+function v_chq(){return head('Cheques','धनादेश',`<button class="btn p" onclick="chqForm()">+ Add cheque</button>`)+`<p class="sub" style="margin-top:0">Track cheques received and issued, including post-dated ones. A cheque affects the party's account only when you mark it Cleared.</p>`+filterBar('chq')+`<div id="la">${l_chq()}</div>`}
+function l_chq(){const F=flt('chq'),t=today();const all=db.cheques;const pend=all.filter(c=>c.status==='pending');
+ const L=all.filter(c=>F.ok(c.chqDate,[c.chqNo,c.bank,P(c.partyId).name,c.status,c.note].join(' '))).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.chqDate.localeCompare(b.chqDate));
+ const st={pending:'<span class="tag a">Pending</span>',cleared:'<span class="tag g">Cleared</span>',bounced:'<span class="tag r">Bounced</span>'};
+ const rows=L.map(c=>{const late=c.status==='pending'&&c.chqDate<=t;return `<tr><td>${dmy(c.chqDate)}${late?' <span class="tag r">Due</span>':''}</td><td>${c.dir==='in'?'Received':'Issued'}</td><td>${esc(P(c.partyId).name)}</td><td>${esc(c.chqNo)}</td><td>${esc(c.bank||'')}</td><td class="r">${money(c.amount)}</td><td>${st[c.status]}</td><td>${c.status==='pending'?`<button class="btn sm" onclick="chqSet('${c.id}','cleared')">Cleared</button> <button class="btn sm d" onclick="chqSet('${c.id}','bounced')">Bounced</button>`:`<button class="btn sm" onclick="chqSet('${c.id}','pending')">Undo</button>`} <button class="btn sm" onclick="chqForm('${c.id}')">Edit</button> <button class="btn sm d" onclick="chqDel('${c.id}')">Del</button></td></tr>`});
+ return `<div class="sub" style="margin-bottom:6px">Pending to receive ${money(sum(pend.filter(c=>c.dir==='in'),c=>c.amount))} - Pending to pay ${money(sum(pend.filter(c=>c.dir==='out'),c=>c.amount))} - Due today or earlier: ${pend.filter(c=>c.chqDate<=t).length}</div>`+tbl([['Cheque date'],['Type'],['Party'],['Cheque no.'],['Bank'],['Amount','r'],['Status'],['']],rows,'chq')}
+function chqForm(id){const o=id?db.cheques.find(x=>x.id===id):null;const c=o||{dir:'in',chqDate:today()};if(o&&o.status!=='pending')return toast('Undo the status first, then edit');
+ modal(o?'Edit cheque':'Add cheque',`<div class="gr">${f('Type',`<select id="c_dir"><option value="in"${c.dir==='in'?' selected':''}>Received from party</option><option value="out"${c.dir==='out'?' selected':''}>Issued to party</option></select>`)}${f('Party',partyPick('c_party',['farmer','buyer','both'],c.partyId))}${f('Cheque no.',inp('c_no',c.chqNo||''))}${f('Bank',inp('c_bank',c.bank||''))}${f('Amount',numI('c_amt',c.amount||''))}${f('Cheque date (post-dated allowed)',inp('c_date',c.chqDate,'type="date"'))}</div>${f('Note',inp('c_note',c.note||''))}`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="chqSave('${id||''}')">Save</button>`)}
+function chqSave(id){const amt=n(v('c_amt'));if(!v('c_party'))return toast('Select party');if(amt<=0)return toast('Enter amount');if(!v('c_no').trim())return toast('Enter cheque number');
+ const o={dir:v('c_dir'),partyId:v('c_party'),chqNo:v('c_no').trim(),bank:v('c_bank').trim(),amount:amt,chqDate:v('c_date')||today(),note:v('c_note').trim()};
+ if(id)Object.assign(db.cheques.find(x=>x.id===id),o);else db.cheques.push({id:uid(),at:Date.now(),status:'pending',...o});save();closeModal();render();toast('Saved')}
+function chqUnpost(c){if(c.payId){db.payments=db.payments.filter(y=>y.id!==c.payId);c.payId=''}}
+async function chqSet(id,to){const c=db.cheques.find(x=>x.id===id);if(!c)return;
+ if(to==='cleared'){const d=await askText('Cheque cleared','Date the cheque cleared',today(),'date');if(!d)return;if(!/^\d{4}-\d{2}-\d{2}$/.test(d.trim()))return toast('Use date format YYYY-MM-DD');chqUnpost(c);
+  const y={id:uid(),at:Date.now(),no:takeNo(c.dir==='in'?'rec':'pay'),dir:c.dir,date:d.trim(),partyId:c.partyId,amount:c.amount,mode:'Cheque',ref:'Chq '+c.chqNo+(c.bank?' '+c.bank:''),note:'Cheque cleared',chqId:c.id};db.payments.push(y);c.payId=y.id;c.status='cleared'}
+ else{chqUnpost(c);c.status=to}
+ save();render();toast('Updated')}
+function chqDel(id){const c=db.cheques.find(x=>x.id===id);if(!c)return;if(!confirm(c.payId?'This cheque is already cleared. Deleting it also removes its receipt/payment entry from the party account. Continue?':'Delete this cheque entry?'))return;chqUnpost(c);db.cheques=db.cheques.filter(x=>x.id!==id);save();render();toast('Deleted')}
+
+/* ---- tools ---- */
+function v_tool(){return head('Tools','साधने','')+`<div class="gr">
+ <div class="card"><b>Hold or sell? (storage calculator)</b><p class="sub" style="margin:2px 0 8px">Find the rate you need to break even if you store stock, such as rabi onion in a kanda chaal.</p><div class="gr">${f('Buy rate per qtl',numI('h_buy','','oninput="holdCalc()"'))}${f('Quantity (qtl)',numI('h_qty','','oninput="holdCalc()"'))}${f('Months to hold',numI('h_mon','','oninput="holdCalc()"'))}${f('Expected shrinkage % (total)',numI('h_shr','','oninput="holdCalc()"'))}${f('Storage cost per qtl per month',numI('h_sto','','oninput="holdCalc()"'))}${f('Interest % per year',numI('h_int','','oninput="holdCalc()"'))}${f('Selling expense per qtl',numI('h_oth','','oninput="holdCalc()"'))}${f('Expected sell rate per qtl',numI('h_sell','','oninput="holdCalc()"'))}</div><div class="sum" id="h_out"></div></div>
+ <div class="card"><b>Amount calculator and unit converter</b><div class="gr" style="margin-top:8px">${f('Quantity',inp('c_q','','oninput="convCalc()" placeholder="e.g. 1250+980"'))}${f('Unit',`<select id="c_u" onchange="convCalc()"><option value="kg">kg</option><option value="qtl">quintal</option><option value="candy">candy</option><option value="ton">tonne</option></select>`)}${f('Rate',numI('c_r','','oninput="convCalc()"'))}${f('Rate is',`<select id="c_ru" onchange="convCalc()">${Object.keys(UL).map(k=>`<option value="${k}"${k==='qtl'?' selected':''}>${UL[k]}</option>`).join('')}</select>`)}</div><div class="sum" id="c_out"></div></div></div>`}
+function holdCalc(){const b=n(v('h_buy')),q=n(v('h_qty')),m=n(v('h_mon')),sh=Math.min(99,n(v('h_shr'))),st=n(v('h_sto')),it=n(v('h_int')),ot=n(v('h_oth')),sl=n(v('h_sell'));
+ const cost=b+st*m+b*it/100*m/12+ot,be=cost/(1-sh/100);const el=$('#h_out');if(!b){el.innerHTML='<div>Enter buy rate to start</div>';return}
+ el.innerHTML=`<div>Total cost per qtl bought<b>${money(cost)}</b></div><div>Break-even sell rate<b>${money(be)}</b></div><div>For 5% profit<b>${money(be*1.05)}</b></div><div>For 10% profit<b>${money(be*1.10)}</b></div>`+(sl?`<div>Profit per qtl bought<b class="${sl*(1-sh/100)-cost>=0?'pos':'neg'}">${money(sl*(1-sh/100)-cost)}</b></div>${q?`<div>Total profit<b class="${sl*(1-sh/100)-cost>=0?'pos':'neg'}">${money((sl*(1-sh/100)-cost)*q)}</b></div>`:''}<div>Return on money<b>${r2((sl*(1-sh/100)-cost)/b*100)}%</b></div>`:'')}
+function convCalc(){const q=W(v('c_q')),u=v('c_u'),r=n(v('c_r')),ru=v('c_ru');const kg=q*UF[u];$('#c_out').innerHTML=`<div>In kg<b>${r2(kg)}</b></div><div>In quintal<b>${r2(kg/100)}</b></div><div>In candy<b>${r2(kg/UF.candy)}</b></div><div>In tonne<b>${r2(kg/1000)}</b></div>${r?`<div>Amount<b>${money(kg/UF[ru]*r)}</b></div>`:''}`}
+
+/* ---- settings ---- */
+function v_set(){const s=db.settings,T=ui.setTab||'biz';
+ const st=(k,l,extra='')=>f(l,inp('st_'+k,s[k],extra));const nm=(k,l)=>f(l,numI('st_'+k,s[k]));
+ const img=(k,l)=>`<div class="card">${f(l,s[k]?`<img src="${s[k]}" style="max-height:70px;max-width:100%;display:block;margin-bottom:6px">`:'<span class="sub">none</span>')}<input type="file" accept="image/*" onchange="imgPick('${k}',this)">${s[k]?`<button class="btn sm d" style="margin-top:6px" onclick="db.settings.${k}='';save();render()">Remove</button>`:''}</div>`;
+ const tabs=[['biz','Business'],['bill','Bills & printing'],['def','Defaults'],['items','Items'],['data','Security & data']];
+ const checks=[['Firm name',!!s.firm&&s.firm!=='Your Trading Company'],['Address',!!s.addr],['Phone',!!s.phone],['APMC licence',!!s.licence],['UPI ID',!!s.upi],['Logo',!!s.logo],['First party added',db.parties.length>0]];
+ const done=checks.filter(c=>c[1]).length;
+ const P_=(k,html)=>`<div class="spn" data-t="${k}" style="${T===k?'':'display:none'}">${html}</div>`;
+ const cardH=(t,h)=>`<div class="card" style="margin-bottom:12px"><b>${t}</b><div style="margin-top:10px">${h}</div></div>`;
+ return head('Settings','सेटिंग्ज',`<button class="btn p" onclick="saveSettings()">Save settings</button>`)+
+ `<div class="card" style="margin-bottom:12px"><div class="row" style="flex-wrap:wrap"><b>Setup ${done}/${checks.length}</b><div class="bar" style="margin:0">${checks.map(c=>`<span class="tag ${c[1]?'g':''}">${c[1]?'✓ ':'○ '}<span>${c[0]}</span></span>`).join('')}</div></div></div>`+
+ `<div class="tabs" id="settabs">${tabs.map(t=>`<a data-t="${t[0]}" class="${T===t[0]?'on':''}" onclick="setTab('${t[0]}')">${t[1]}</a>`).join('')}</div>`+
+ P_('biz',cardH('Firm details',`<div class="gr">${st('firm','Firm name')}${st('addr','Address')}${st('phone','Phone')}${st('gstin','GSTIN (leave blank if not registered)')}${st('licence','APMC licence no.')}${st('market','Default market name (for rates)')}</div>`)+cardH('Language',`<div class="row"><button class="btn ${LANG()==='en'?'p':''}" onclick="setLang('en')">English</button><button class="btn ${LANG()==='mr'?'p':''}" onclick="setLang('mr')">मराठी</button></div><p class="sub" style="margin-bottom:0">Applies to screens, bills, WhatsApp messages and reports.</p>`))+
+ P_('bill',cardH('Bill text',`<div class="gr">${st('upi','UPI ID (printed on bills)')}${st('billNote','Bill terms')}${st('footer','Bill footer line')}${f('Default print size',`<select id="st_printSize"><option${s.printSize==='A4'?' selected':''}>A4</option><option value="80mm"${s.printSize==='80mm'?' selected':''}>80mm thermal</option></select>`)}</div>`)+`<div class="card" style="margin-bottom:12px"><b>Branding</b><p class="sub" style="margin:4px 0 0">If a UPI ID is set above, bills print a live QR with the exact balance amount. The uploaded QR image is used only when no UPI ID is set.</p><div class="gr" style="margin-top:10px">${img('logo','Logo')}${img('stamp','Company stamp')}${img('sign','Signature')}${img('qr','Your UPI QR image')}</div></div>`)+
+ P_('def',cardH('Adat and market fee',`<div class="gr">${nm('commPct','Adat commission %')}${f('Commission paid by',`<select id="st_commPayer"><option value="farmer"${s.commPayer==='farmer'?' selected':''}>Farmer</option><option value="buyer"${s.commPayer==='buyer'?' selected':''}>Buyer</option></select>`)}${nm('feePct','Market fee % (adat)')}</div><p class="sub" style="margin-bottom:0">Adat commission, market fee and who pays them differ by market and crop. Set these according to your APMC rules.</p>`)+cardH('Purchase defaults',`<div class="gr">${nm('hamaliPerBag','Hamali per bag')}${nm('tolaiPerBag','Tolai per bag')}</div>`)+cardH('Credit and interest',`<div class="gr">${nm('creditDays','Credit period (days) before a bill is overdue')}${nm('intPct','Interest on overdue dues (% per month, 0 = no interest)')}</div><p class="sub" style="margin-bottom:0">Used in the Ageing report. Interest is only shown, never added to a ledger by itself.</p>`)+cardH('Stock and cash',`<div class="gr">${nm('agingDays','Warn if stock held more than (days)')}${nm('openingCash','Opening cash in hand')}</div>`))+
+ P_('items',`<div class="bar" style="margin-top:0"><button class="btn" onclick="commForm()">+ Add item</button></div>${tbl([['Item'],['Marathi'],['Rate unit'],['GST %','r'],['HSN'],['']],db.commodities.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.mr)}</td><td>${UL[c.unit]}</td><td class="r">${c.gst}</td><td>${esc(c.hsn||'')}</td><td><button class="btn sm" onclick="commForm('${c.id}')">Edit</button> <button class="btn sm d" onclick="delComm('${c.id}')">Del</button></td></tr>`),'comm')}<p class="sub">GST defaults are starting points only. Confirm the rate for each item with your CA before issuing tax invoices.</p>`)+
+ P_('data',cardH('App lock',`<div class="bar" style="margin:0"><input id="st_pin" type="password" placeholder="${s.pin?'PIN is set - enter new PIN to change':'Set a PIN'}" style="max-width:240px" inputmode="numeric"><button class="btn" onclick="setPin()">${s.pin?'Change PIN':'Set PIN'}</button>${s.pin?'<button class="btn d" onclick="clearPin()">Remove PIN</button>':''}</div><p class="sub" style="margin-bottom:0">This is a simple screen lock to keep casual viewers out. It does not encrypt your data.</p>`)+cardH('Backup and restore',`<div class="bar" style="margin:0"><button class="btn p" onclick="exportBackup()">Download backup</button><label class="btn">Restore from backup<input type="file" accept=".json,application/json" style="display:none" onchange="restoreFile(this)"></label></div><p class="sub" style="margin-bottom:0">Last backup: ${s.lastBackup?dmy(s.lastBackup):'never'}. Your data is stored in this browser only. Download a backup every week and keep a copy on a pen drive or Google Drive.</p>`)+closeYearCard(cardH)+usersCard(cardH)+cardH('Danger zone',`<div class="bar" style="margin:0"><button class="btn" onclick="loadDemo()">Load demo data</button><button class="btn d" onclick="wipe()">Erase all data</button></div>`))+
+ `<div class="savebar"><span class="sub">Changes are saved only when you press Save settings.</span><button class="btn p" onclick="saveSettings()">Save settings</button></div>`}
+function setTab(k){ui.setTab=k;document.querySelectorAll('.spn').forEach(e=>e.style.display=e.dataset.t===k?'':'none');document.querySelectorAll('#settabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===k))}
+function collectSettings(){const s=db.settings;['firm','addr','phone','gstin','licence','market','upi','billNote','footer'].forEach(k=>{if(document.getElementById('st_'+k))s[k]=v('st_'+k).trim()});
+ if(document.getElementById('st_printSize'))s.printSize=v('st_printSize');if(document.getElementById('st_commPayer'))s.commPayer=v('st_commPayer');
+ ['commPct','feePct','hamaliPerBag','tolaiPerBag','agingDays','creditDays','intPct','openingCash'].forEach(k=>{if(document.getElementById('st_'+k))s[k]=n(v('st_'+k))})}
+function saveSettings(){collectSettings();save();render();toast('Settings saved')}
+
+function imgPick(k,inp){const fl=inp.files[0];if(!fl)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,500/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);db.settings[k]=c.toDataURL('image/png');save();render();toast('Image saved')};im.src=fr.result};fr.readAsDataURL(fl)}
+function commForm(id){const c=id?Craw(id):{unit:'qtl',gst:0};modal(id?'Edit item':'Add item',`<div class="gr">${f('Name',inp('cm_n',c.name||''))}${f('Marathi name',inp('cm_m',c.mr||''))}${f('Rate unit',`<select id="cm_u">${Object.keys(UL).map(k=>`<option value="${k}"${k===c.unit?' selected':''}>${UL[k]}</option>`).join('')}</select>`)}${f('GST %',numI('cm_g',c.gst))}${f('HSN code',inp('cm_h',c.hsn||''))}</div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveComm('${id||''}')">Save</button>`)}
+function saveComm(id){const o={name:v('cm_n').trim(),mr:v('cm_m').trim(),unit:v('cm_u'),gst:n(v('cm_g')),hsn:v('cm_h').trim()};if(!o.name)return toast('Enter name');if(id)Object.assign(db.commodities.find(x=>x.id===id),o);else db.commodities.push({id:'c'+uid(),...o});save();closeModal();render()}
+function delComm(id){const used=[...db.purchases,...db.adats].some(x=>x.commId===id)||db.sales.some(s=>s.lines.some(l=>l.commId===id));if(used)return alert('This item is used in entries and cannot be deleted.');delItem('commodities',id,'Delete this item?')}
+const hashPin=s=>{let h=5381;for(const ch of s+'|mb')h=((h<<5)+h+ch.charCodeAt(0))>>>0;return h.toString(36)};
+function closeYearCard(cardH){const s=db.settings,last=(s.closes||[]).slice(-1)[0];return cardH('Close financial year',`<p class="sub" style="margin-top:0">Every few years, move old records out so the app stays fast. A full backup file is saved first. Party balances, unsold stock, cash and pending cheques are carried forward, and the app keeps working normally. Old bills and reports stay in the backup file.</p><div class="bar" style="margin:0"><button class="btn" onclick="closeYear()">Close year...</button></div><p class="sub" style="margin-bottom:0">${last?'Last closed up to '+dmy(last.date)+' ('+last.removed+' records archived).':'Never closed.'}</p>`)}
+async function closeYear(){
+ const t=today(),y=+t.slice(0,4),def=(t.slice(5)>'03-31'?y:y-1)+'-03-31';
+ const c=(await askText('Close financial year','Archive everything dated up to and including this date (YYYY-MM-DD). Keep at least the current year.',def,'text')||'').trim();if(!c)return;
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(c)||isNaN(new Date(c)))return alert('Enter the date like 2026-03-31.');
+ if(c>=t.slice(0,4)+'-01-01'&&c>=addDays(t,-60))return alert('Choose an earlier date. At least the last 60 days must stay in the app.');
+ const cnt=[db.purchases,db.sales,db.adats,db.payments,db.expenses,db.rates,db.wastage].reduce((q,a)=>q+a.filter(x=>x.date<=c).length,0);
+ if(!cnt)return alert('There are no records up to '+dmy(c)+'.');
+ if(!confirm(cnt+' records dated up to '+dmy(c)+' will be archived. A backup file is saved first. Continue?'))return;
+ try{if(window.agrotradesBackupNow)await window.agrotradesBackupNow();else await exportBackup()}catch(e){return alert('Backup failed, so nothing was changed.')}
+ const B0=balances(),L0=LOTS();
+ const bal={};db.parties.forEach(p=>{bal[p.id]=0});allRows().forEach(r=>{if(r.date<=c)bal[r.pid]=r2((bal[r.pid]||0)+r.dr-r.cr)});
+ const cash=cashInHand(c);
+ const adv={};db.parties.forEach(p=>{const g=sum(db.payments.filter(y=>y.partyId===p.id&&y.adv&&y.date<=c),y=>y.amount);if(g>0)adv[p.id]=Math.max(0,Math.min(bal[p.id]||0,g))});
+ const keepLots=[];Object.values(L0).forEach(o=>{let sold=0,w=0;db.sales.forEach(s=>{if(s.date<=c)s.lines.forEach(l=>{if(l.lotId===o.p.id)sold+=n(l.qty)})});db.wastage.forEach(x=>{if(x.lotId===o.p.id&&x.date<=c)w+=n(x.kg)});
+  const rem=o.p.date<=c?r2(o.p.net-sold-w):0;if(o.p.date<=c&&rem>0.001)keepLots.push({...o.p,net:rem,gross:rem,tare:0,dedPct:0,dedKg:0,bags:0,date:c,amount:0,payable:0,paid:0,hamali:0,tolai:0,otherDed:0,freight:0,cf:true,notes:'Carried forward from '+dmy(o.p.date)+(o.p.notes?' - '+o.p.notes:'')})});
+ const pays=db.payments.filter(y=>y.date<=c),keepPayIds=new Set(db.payments.filter(y=>y.date>c).map(y=>y.id));
+ let removed=cnt;
+ db.purchases=db.purchases.filter(p=>p.date>c).concat(keepLots);
+ db.sales=db.sales.filter(x=>x.date>c);db.adats=db.adats.filter(x=>x.date>c);db.payments=db.payments.filter(x=>x.date>c);
+ db.expenses=db.expenses.filter(x=>x.date>c);db.rates=db.rates.filter(x=>x.date>c);db.wastage=db.wastage.filter(x=>x.date>c);
+ db.cheques=db.cheques.filter(q=>q.status==='pending'||(q.payId&&keepPayIds.has(q.payId))||(!q.payId&&q.chqDate>c));
+ db.parties.forEach(p=>{let o=bal[p.id]||0;const a=adv[p.id]||0;if(a>0){db.payments.push({id:uid(),at:1,no:'V-CF',dir:'out',date:addDays(c,1),partyId:p.id,amount:a,mode:'Carried fwd',ref:'',note:'Advance carried forward',adv:true,cf:true});o=r2(o-a)}p.opening=o});
+ db.settings.openingCash=cash;(db.settings.closes=db.settings.closes||[]).push({date:c,at:Date.now(),removed});
+ save();render();toast('Year closed up to '+dmy(c))}
+
+/* ---- users & roles ---- */
+const ROLES={owner:'Owner - everything',accountant:'Accountant - everything except users, backup restore, close year, wipe',operator:'Operator - add entries only (no edit, delete, reports or settings)'};
+let CUR=null;
+const users=()=>db.settings.users||[];
+const role=()=>users().length?(CUR?CUR.role:'none'):'owner';
+const can=a=>{const r=role();if(r==='owner')return true;if(r==='none')return false;if(r==='accountant')return !['admin'].includes(a);return ['add'].includes(a)};
+const deny=()=>{toast('Not allowed for your login');return undefined};
+const OPVIEWS=['rep','set','tool'];
+function wrapPerm(names,act,onlyWithArg){names.forEach(nm=>{const orig=window[nm];if(typeof orig!=='function'||orig._w)return;const w=function(...a){if(onlyWithArg&&!a[0])return orig.apply(this,a);if(!can(act))return deny();return orig.apply(this,a)};w._w=1;window[nm]=w})}
+function stampBy(fn,names){names.forEach(nm=>{const orig=window[nm];if(typeof orig!=='function'||orig._s)return;const w=function(...a){const A=['purchases','sales','adats','payments','expenses','wastage','cheques'],L=A.map(k=>db[k].length);const r=orig.apply(this,a);if(CUR){let ch=0;A.forEach((k,i)=>{for(let j=L[i];j<db[k].length;j++){if(!db[k][j].by){db[k][j].by=CUR.name;ch=1}}});if(ch)save()}return r};w._s=1;window[nm]=w})}
+function initPerms(){
+ wrapPerm(['delItem','delPur','delParty','delPay','chqDel','chqUnpost','chqSet','delComm'],'del');
+ wrapPerm(['purchaseForm','saleForm','adatForm','payEdit','partyForm','expForm','rateForm','commForm','chqForm'],'edit',true);
+ wrapPerm(['mergeForm','doMerge','closeYear','wipe','restoreFile','setPin','clearPin','userForm','saveUser','delUser','openSnap','restoreSnap'],'admin');
+ wrapPerm(['saveSettings','saveRate','saveComm'],'edit');
+ stampBy(0,['savePurchase','saveSale','saveAdat','savePay','saveExp','saveWaste','saveSaleReturn','chqSave']);
+ if(window.go._w)return;const g=window.go;window.go=function(k){if(role()==='operator'&&OPVIEWS.includes(k))return deny();return g(k)};window.go._w=1}
+function usersCard(cardH){const U=users();return cardH('Users and roles',`<p class="sub" style="margin-top:0">Give each staff member their own login. When at least one user exists, the app asks who is using it. The first user must be an Owner.</p>${U.length?`<table class="tbl"><thead><tr><th>Name</th><th>Role</th><th></th></tr></thead><tbody>${U.map(u=>`<tr><td>${esc(u.name)}</td><td>${esc(u.role)}</td><td><button class="btn sm" onclick="userForm('${u.id}')">Edit</button> <button class="btn sm d" onclick="delUser('${u.id}')">Del</button></td></tr>`).join('')}</tbody></table>`:'<p class="sub">No users yet. The app opens without a login.</p>'}<div class="bar" style="margin:8px 0 0"><button class="btn" onclick="userForm()">+ Add user</button></div>`)}
+function userForm(id){const u=id?users().find(x=>x.id===id):{name:'',role:users().length?'operator':'owner'};
+ modal(id?'Edit user':'New user',`<div class="gr">${f('Name',inp('us_name',u.name))}${f('Role',`<select id="us_role">${Object.entries(ROLES).map(([k,t])=>`<option value="${k}"${u.role===k?' selected':''}>${t}</option>`).join('')}</select>`)}${f(id?'New PIN (leave blank to keep)':'PIN (4 or more digits)',`<input id="us_pin" type="password" inputmode="numeric">`)}</div>`,`<button class="btn" onclick="closeModal(this)">Cancel</button><button class="btn p" onclick="saveUser('${id||''}')">Save</button>`)}
+function saveUser(id){const name=v('us_name').trim(),rl=v('us_role'),pin=v('us_pin');if(!name)return toast('Enter name');if(!id&&pin.length<4||pin&&pin.length<4)return alert('Use at least 4 digits.');
+ const U=users();if(U.some(x=>x.id!==id&&x.name.toLowerCase()===name.toLowerCase()))return alert('This name is already used.');
+ if(!U.length&&rl!=='owner')return alert('The first user must be an Owner.');
+ if(id&&U.find(x=>x.id===id).role==='owner'&&rl!=='owner'&&U.filter(x=>x.role==='owner').length<2)return alert('There must be at least one Owner.');
+ const first=!U.length;db.settings.users=U;if(id){const x=U.find(z=>z.id===id);x.name=name;x.role=rl;if(pin)x.pin=hashPin(pin)}else U.push({id:uid(),name,role:rl,pin:hashPin(pin)});
+ if(first){CUR={...U[0]};db.settings.pin=''}save();closeModal();render();toast('User saved')}
+function delUser(id){const U=users(),x=U.find(z=>z.id===id);if(!x)return;if(x.role==='owner'&&U.filter(z=>z.role==='owner').length<2)return alert('There must be at least one Owner.');if(CUR&&CUR.id===id)return alert('You cannot delete the user you are logged in as.');
+ if(!confirm('Delete user "'+x.name+'"? Entries made by this user stay in the books.'))return;db.settings.users=U.filter(z=>z.id!==id);save();render()}
+function setPin(){const p=v('st_pin');if(p.length<4)return alert('Use at least 4 digits.');db.settings.pin=hashPin(p);save();render();toast('PIN set')}
+function clearPin(){db.settings.pin='';save();render()}
+function lockNow(){showLock()}
+function showLock(){if(users().length)return showLogin();if(!db.settings.pin)return;const o=document.createElement('div');o.className='lock';o.innerHTML=`<div class="card"><b style="font-size:17px">Agrotrades</b><p class="sub">Enter PIN to open</p><input id="lk" type="password" inputmode="numeric" style="text-align:center" onkeydown="if(event.key==='Enter')unlock()"><p id="lkm" class="neg"></p><button class="btn p" onclick="unlock()">Open</button></div>`;document.body.appendChild(o);setTimeout(()=>{const e=$('#lk');e&&e.focus()},50)}
+function showLogin(){CUR=null;document.querySelectorAll('.lock').forEach(e=>e.remove());const o=document.createElement('div');o.className='lock';o.innerHTML=`<div class="card"><b style="font-size:17px">${esc(db.settings.firm||'Agrotrades')}</b><p class="sub">Who is using the app?</p><select id="lg_u" style="margin-bottom:8px">${users().map(u=>`<option value="${u.id}">${esc(u.name)} (${u.role})</option>`).join('')}</select><input id="lk" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center" onkeydown="if(event.key==='Enter')doLogin()"><p id="lkm" class="neg"></p><button class="btn p" onclick="doLogin()">Open</button></div>`;document.body.appendChild(o);setTimeout(()=>{const e=$('#lk');e&&e.focus()},50)}
+function doLogin(){const u=users().find(x=>x.id===v('lg_u'));if(u&&hashPin(v('lk'))===u.pin){CUR={id:u.id,name:u.name,role:u.role};document.querySelector('.lock').remove();if(role()==='operator'&&OPVIEWS.includes(ui.view))ui.view='dash';render()}else{$('#lkm').textContent='Wrong PIN';$('#lk').value=''}}
+function unlock(){if(hashPin(v('lk'))===db.settings.pin)document.querySelector('.lock').remove();else{$('#lkm').textContent='Wrong PIN';$('#lk').value=''}}
+function exportBackup(){db.settings.lastBackup=today();save();dl('Manokshmi-Agrotrades-backup-'+today()+'.json',JSON.stringify(db),'application/json');render();toast('Backup downloaded')}
+function restoreFile(inp){const fl=inp.files[0];if(!fl)return;const fr=new FileReader();fr.onload=()=>{try{const d=JSON.parse(fr.result);if(!d.settings||!Array.isArray(d.parties)||!Array.isArray(d.purchases))throw 0;if(!confirm('This will REPLACE all current data with the backup. Continue?'))return;db=migrate(d);save();render();toast('Backup restored')}catch(e){alert('This file is not a valid Agrotrades backup.')}};fr.readAsText(fl)}
+async function wipe(){if((await askText('Erase all data','This erases ALL data in this browser. Type DELETE to confirm.',''))!=='DELETE')return;const s=db.settings;db=fresh();db.settings.firm=s.firm;save();render();toast('All data erased')}
+
+/* ================= documents ================= */
+/* ---- offline QR encoder (byte mode, EC level M, versions 1-9) ---- */
+const QR=(()=>{
+const EXP=new Array(512),LOG=new Array(256);let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=285}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];
+const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+const rsGen=d=>{let g=[1];for(let i=0;i<d;i++){const q=new Array(g.length+1).fill(0);for(let j=0;j<g.length;j++){q[j]^=g[j];q[j+1]^=mul(g[j],EXP[i])}g=q}return g};
+const rsEnc=(data,d)=>{const g=rsGen(d),res=new Array(d).fill(0);for(const b of data){const f=b^res.shift();res.push(0);for(let i=0;i<d;i++)res[i]^=mul(g[i+1],f)}return res};
+/* [ec codewords per block, [[blocks, data codewords per block],...]] for level M */
+const T=[0,[10,[[1,16]]],[16,[[1,28]]],[26,[[1,44]]],[18,[[2,32]]],[24,[[2,43]]],[16,[[4,27]]],[18,[[4,31]]],[22,[[2,38],[2,39]]],[22,[[3,36],[2,37]]]];
+const AL=[0,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46]];
+const dcw=v=>T[v][1].reduce((s,b)=>s+b[0]*b[1],0);
+function make(text){
+ const bytes=Array.from(new TextEncoder().encode(text));let v=1;while(v<=9&&bytes.length>dcw(v)-2)v++;if(v>9)return null;
+ const D=dcw(v),bits=[];const put=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>>i)&1)};
+ put(4,4);put(bytes.length,8);bytes.forEach(b=>put(b,8));for(let i=0;i<4&&bits.length<D*8;i++)bits.push(0);while(bits.length%8)bits.push(0);
+ const cw=[];for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b*2+bits[i+j];cw.push(b)}
+ for(let p=0xEC;cw.length<D;p^=0xEC^0x11)cw.push(p);
+ const ec=T[v][0],blocks=[];let pos=0;T[v][1].forEach(([c,l])=>{for(let i=0;i<c;i++){const d=cw.slice(pos,pos+l);pos+=l;blocks.push({d,e:rsEnc(d,ec)})}});
+ const out=[];const mx=Math.max(...blocks.map(b=>b.d.length));for(let i=0;i<mx;i++)blocks.forEach(b=>{if(i<b.d.length)out.push(b.d[i])});for(let i=0;i<ec;i++)blocks.forEach(b=>out.push(b.e[i]));
+ const size=17+4*v,M=[],F=[];for(let i=0;i<size;i++){M.push(new Array(size).fill(false));F.push(new Array(size).fill(false))}
+ const setF=(x,y,d)=>{if(x>=0&&y>=0&&x<size&&y<size){M[y][x]=d;F[y][x]=true}};
+ for(let i=0;i<size;i++){setF(6,i,i%2===0);setF(i,6,i%2===0)}
+ [[3,3],[size-4,3],[3,size-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy));setF(cx+dx,cy+dy,d!==2&&d!==4)}});
+ const ap=AL[v],L=ap.length;for(let i=0;i<L;i++)for(let j=0;j<L;j++){if((i===0&&j===0)||(i===0&&j===L-1)||(i===L-1&&j===0))continue;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)setF(ap[i]+dx,ap[j]+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}
+ const bt=(n,i)=>((n>>>i)&1)!==0;
+ const fmt=m=>{const data=m;let r=data;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=((data<<10)|r)^0x5412;
+  for(let i=0;i<=5;i++)setF(8,i,bt(b,i));setF(8,7,bt(b,6));setF(8,8,bt(b,7));setF(7,8,bt(b,8));for(let i=9;i<15;i++)setF(14-i,8,bt(b,i));
+  for(let i=0;i<8;i++)setF(size-1-i,8,bt(b,i));for(let i=8;i<15;i++)setF(8,size-15+i,bt(b,i));setF(8,size-8,true)};
+ fmt(0);
+ if(v>=7){let r=v;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=(v<<12)|r;for(let i=0;i<18;i++){const c=bt(b,i),a=size-11+i%3,q=Math.floor(i/3);setF(a,q,c);setF(q,a,c)}}
+ let k=0;for(let right=size-1;right>=1;right-=2){if(right===6)right=5;for(let vert=0;vert<size;vert++)for(let j=0;j<2;j++){const xx=right-j,up=((right+1)&2)===0,yy=up?size-1-vert:vert;if(!F[yy][xx]&&k<out.length*8){M[yy][xx]=bt(out[k>>>3],7-(k&7));k++}}}
+ const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,(x,y)=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ const pen=G=>{let p=0;for(let a=0;a<2;a++){for(let i=0;i<size;i++){let run=1;for(let j=1;j<size;j++){const c=a?G[j][i]:G[i][j],pr=a?G[j-1][i]:G[i][j-1];if(c===pr){run++;if(run===5)p+=3;else if(run>5)p++}else run=1}}}
+  for(let y=0;y<size-1;y++)for(let xx=0;xx<size-1;xx++){const c=G[y][xx];if(c===G[y][xx+1]&&c===G[y+1][xx]&&c===G[y+1][xx+1])p+=3}
+  let d=0;G.forEach(r=>r.forEach(c=>{if(c)d++}));p+=Math.floor(Math.abs(d*20-size*size*10)/(size*size))*10;return p};
+ let best=null,bm=0,bp=1e9;for(let m=0;m<8;m++){const G=M.map((r,y)=>r.map((c,xx)=>F[y][xx]?c:c!==MK[m](xx,y)));const p=pen(G);if(p<bp){bp=p;best=G;bm=m}}
+ /* redraw format bits for chosen mask on the masked grid */
+ const keep=M.map(r=>r.slice());for(let y=0;y<size;y++)for(let xx=0;xx<size;xx++)M[y][xx]=best[y][xx];fmt(bm);return{size,M}}
+function svg(text,px,fg){const q=make(text);if(!q)return '';const s=q.size+8;let d='';q.M.forEach((r,y)=>r.forEach((c,xx)=>{if(c)d+=`M${xx+4} ${y+4}h1v1h-1z`}));
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="0 0 ${s} ${s}" shape-rendering="crispEdges"><rect width="${s}" height="${s}" fill="#fff"/><path d="${d}" fill="${fg||'#000'}"/></svg>`}
+return{make,svg}})();
+const upiLink=(amt,ref)=>{const s=db.settings;if(!s.upi)return'';return 'upi://pay?pa='+encodeURIComponent(s.upi.trim()).replace(/%40/g,'@')+'&pn='+encodeURIComponent(s.firm.slice(0,24))+(amt>0?'&am='+r2(amt).toFixed(2):'')+'&cu=INR&tn='+encodeURIComponent(String(ref||'').slice(0,30))};
+const upiQr=(amt,ref,px)=>{const u=upiLink(amt,ref);return u?QR.svg(u,px||110):''};
+
+function hdr(title){const s=db.settings;return `<div class="ph">${s.logo?`<img class="plogo" src="${s.logo}">`:''}<div><div class="pf">${esc(s.firm)}</div>${s.addr?`<div>${esc(s.addr)}</div>`:''}<div>${[s.phone?'Ph: '+esc(s.phone):'',s.gstin?'GSTIN: '+esc(s.gstin):'',s.licence?'APMC Lic: '+esc(s.licence):''].filter(Boolean).join(' - ')}</div></div></div><div class="pt">${LANG()==='mr'?title.split(' / ').pop():title}</div>`}
+function ftr(extra,qa,qref){const s=db.settings;const dyn=qa>0.5&&s.upi?upiQr(qa,qref,132):'';return `${extra||''}<div class="sig"><div>${dyn?`${dyn}<div class="note">Scan to pay ${money(qa)}</div>`:s.qr?`<img src="${s.qr}" style="max-height:80px;margin:0 0 2px">`:''}${s.upi?`<div>UPI: ${esc(s.upi)}</div>`:''}<div class="note">${esc(s.billNote||'')}</div></div><div style="text-align:center">${s.stamp?`<img src="${s.stamp}">`:''}${s.sign?`<img src="${s.sign}">`:''}<div>For ${esc(s.firm)}<br>Authorised signatory</div></div></div>${s.footer?`<div class="note" style="text-align:center;margin-top:6px">${esc(s.footer)}</div>`:''}`}
+let curDoc='',curWA=null;
+function showDoc(title,html,wa,extraFoot){html=trHtml(html);curDoc=html;curWA=wa||null;const sz=db.settings.printSize;
+ modal(title,`<div id="docbox" class="doc ${sz==='A4'?'':'t80'}" style="border:1px solid var(--line)">${html}</div>`,`${extraFoot||''}<span style="flex:1"></span><select id="docsz" style="width:auto" onchange="$('#docbox').className='doc '+(this.value==='A4'?'':'t80')"><option value="A4"${sz==='A4'?' selected':''}>A4</option><option value="80mm"${sz!=='A4'?' selected':''}>80mm thermal</option></select><button class="btn p" onclick="doPrint()">Print / Save PDF</button>${wa?`<button class="btn" onclick="curWA&&waOpen(curWA.phone,curWA.text)">WhatsApp</button>`:''}<button class="btn" onclick="closeModal(this)">Close</button>`,true)}
+function doPrint(){const sz=v('docsz');db.settings.printSize=sz;save();$('#pgs').textContent=sz==='A4'?'@page{size:A4;margin:10mm}':'@page{size:80mm auto;margin:3mm}';$('#printArea').innerHTML=`<div class="doc ${sz==='A4'?'':'t80'}">${curDoc}</div>`;setTimeout(()=>window.print(),60)}
+const dline=(l,vv)=>vv?`<tr><td colspan="2">${l}</td><td class="r">${n2(vv)}</td></tr>`:'';
+function docPur(id){const p=db.purchases.find(x=>x.id===id);if(!p)return;const pt=P(p.partyId);const advA=advBefore(p.partyId,p.at,p.payable);
+ const html=hdr('PURCHASE SLIP / खरेदी पावती')+`<div class="meta"><div>Slip no: <b>${esc(p.no)}</b><br>Date: ${dmy(p.date)}${p.vehicle?'<br>Vehicle: '+esc(p.vehicle):''}</div><div style="text-align:right">Farmer: <b>${esc(pt.name)}</b><br>${esc(pt.village||'')} ${esc(pt.phone||'')}</div></div>
+ <table><tr><th>Item</th><th class="r">Bags</th><th class="r">Gross kg</th><th class="r">Tare kg</th><th class="r">Cut %</th><th class="r">Net kg</th><th class="r">Rate</th><th class="r">Amount</th></tr><tr><td>${esc(C(p.commId).name)}${p.grade?'<br>'+esc(p.grade):''}</td><td class="r">${p.bags||''}</td><td class="r">${r2(p.gross)}</td><td class="r">${r2(p.tare)||''}</td><td class="r">${p.dedPct||''}</td><td class="r">${r2(p.net)}<br>(${qtlS(p.net)})</td><td class="r">${n2(p.rate)}${UN[p.unit]}</td><td class="r">${n2(p.amount)}</td></tr></table>
+ <table><tbody>${dline('Less: hamali',p.hamali)}${dline('Less: tolai / weighing',p.tolai)}${dline('Less: other deduction',p.otherDed)}<tr><td colspan="2"><b>Net payable to farmer</b></td><td class="r"><b>${n2(p.payable)}</b></td></tr>${advA?dline('Less: advance adjusted (earlier advance)',advA):''}${dline('Paid now ('+esc(p.mode)+')',p.paid)}<tr><td colspan="2"><b>Balance</b></td><td class="r"><b>${n2(p.payable-advA-p.paid)}</b></td></tr></tbody></table><div class="note">${rsw(p.payable)}</div>`+ftr(`<div style="margin-top:22px">Farmer's signature / thumb: ____________________</div>`);
+const text=waPur(p,pt);
+ showDoc('Purchase slip '+esc(p.no),html,{phone:pt.phone,text})}
+function docSaleId(id){const s=db.sales.find(x=>x.id===id);if(s)docSale(s)}
+function docSale(s){if(s.ret){const N=x=>-n(x);s={...s,lines:s.lines.map(l=>({...l,qty:N(l.qty),amount:N(l.amount),gstAmt:N(l.gstAmt)})),sub:N(s.sub),gstAmt:N(s.gstAmt),charges:0,total:N(s.total),received:0,roundOff:N(s.roundOff),cost:0,profit:0,_ret:1}}
+ const pt=P(s.partyId),st=db.settings;const gstOn=s.lines.some(l=>n(l.gst)>0);
+ const title=s._ret?'CREDIT NOTE / क्रेडिट नोट':!st.gstin?'BILL / बिल':(gstOn?'TAX INVOICE / कर बीजक':'BILL OF SUPPLY / पुरवठा देयक');
+ const g={};s.lines.forEach(l=>{if(n(l.gst)>0){g[l.gst]=(g[l.gst]||0)+n(l.gstAmt)}});
+ const taxRows=Object.keys(g).map(k=>s.supply==='inter'?`<tr><td colspan="${gstOn?5:4}" class="r">IGST @ ${k}%</td><td class="r">${n2(g[k])}</td></tr>`:`<tr><td colspan="${gstOn?5:4}" class="r">CGST @ ${k/2}%</td><td class="r">${n2(g[k]/2)}</td></tr><tr><td colspan="${gstOn?5:4}" class="r">SGST @ ${k/2}%</td><td class="r">${n2(r2(g[k])-r2(g[k]/2))}</td></tr>`).join('');
+ const cs=gstOn?5:4;const bal=balances()[s.partyId]||0;
+ const html=hdr(title)+`<div class="meta"><div>Bill no: <b>${esc(s.no)}</b><br>Date: ${dmy(s.date)}${s.vehicle?'<br>Vehicle: '+esc(s.vehicle):''}</div><div style="text-align:right">Billed to: <b>${esc(pt.name)}</b><br>${esc(pt.village||'')} ${esc(pt.phone||'')}${pt.gstin?'<br>GSTIN: '+esc(pt.gstin):''}</div></div>
+ <table><thead><tr><th>#</th><th>Item</th><th class="r">Qty</th><th class="r">Rate</th>${gstOn?'<th class="r">GST</th>':''}<th class="r">Amount</th></tr></thead><tbody>${s.lines.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(C(l.commId).name)}${C(l.commId).hsn?' (HSN '+esc(C(l.commId).hsn)+')':''}${l.grade?'<br>'+esc(l.grade):''}${l.bags?'<br>'+l.bags+' bags':''}</td><td class="r">${r2(l.qty)} kg<br>(${qtlS(l.qty)})</td><td class="r">${n2(l.rate)}${UN[l.unit]}</td>${gstOn?`<td class="r">${l.gst}%</td>`:''}<td class="r">${n2(l.amount)}</td></tr>`).join('')}
+ <tr><td colspan="${cs}" class="r">Taxable value</td><td class="r">${n2(s.sub)}</td></tr>${taxRows}${s.charges?`<tr><td colspan="${cs}" class="r">Freight / hamali / other</td><td class="r">${n2(s.charges)}</td></tr>`:''}${s.roundOff?`<tr><td colspan="${cs}" class="r">Round off</td><td class="r">${n2(s.roundOff)}</td></tr>`:''}<tr><td colspan="${cs}" class="r"><b>TOTAL</b></td><td class="r"><b>${n2(s.total)}</b></td></tr>${s.received?`<tr><td colspan="${cs}" class="r">Received (${esc(s.mode)})</td><td class="r">${n2(s.received)}</td></tr><tr><td colspan="${cs}" class="r"><b>Balance on this bill</b></td><td class="r"><b>${n2(s.total-s.received)}</b></td></tr>`:''}</tbody></table><div class="note">${rsw(s.total)}</div>${bal>0.5?`<div class="note"><b>Total outstanding in your account: ${money(bal)}</b></div>`:''}`+ftr('',s.total-s.received,s.no);
+const text=waSale(s,pt,bal,gstOn);
+ showDoc('Bill '+esc(s.no),html,{phone:pt.phone,text})}
+function docAdat(id,side){const a=db.adats.find(x=>x.id===id);if(!a)return;const fm=side==='f';const pt=P(fm?a.farmerId:a.buyerId);const advF=fm?advBefore(a.farmerId,a.at,a.farmerNet):0;
+ const html=hdr(fm?'FARMER SETTLEMENT / ADAT PATTI / अडत पट्टी':'ADAT BILL TO BUYER / खरेदीदार बिल')+`<div class="meta"><div>No: <b>${esc(a.no)}</b><br>Date: ${dmy(a.date)}${a.vehicle?'<br>Vehicle: '+esc(a.vehicle):''}</div><div style="text-align:right">${fm?'Farmer':'Buyer'}: <b>${esc(pt.name)}</b><br>${esc(pt.village||'')} ${esc(pt.phone||'')}${fm?'<br>Buyer: '+esc(P(a.buyerId).name):''}</div></div>
+ <table><tr><th>Item</th><th class="r">Bags</th><th class="r">Net kg</th><th class="r">Rate</th><th class="r">Amount</th></tr><tr><td>${esc(C(a.commId).name)}${a.grade?'<br>'+esc(a.grade):''}</td><td class="r">${a.bags||''}</td><td class="r">${r2(a.net)}<br>(${qtlS(a.net)})</td><td class="r">${n2(a.rate)}${UN[a.unit]}</td><td class="r">${n2(a.amount)}</td></tr></table>
+ <table><tbody>${fm?`${a.commPayer==='farmer'?dline(`Less: commission @ ${a.commPct}%`,a.comm):''}${dline('Less: hamali',a.hamali)}${dline('Less: tolai',a.tolai)}${dline('Less: other',a.otherDed)}<tr><td colspan="2"><b>Net payable to farmer</b></td><td class="r"><b>${n2(a.farmerNet)}</b></td></tr>${advF?dline('Less: advance adjusted (earlier advance)',advF):''}${dline('Paid now ('+esc(a.fMode)+')',a.farmerPaid)}<tr><td colspan="2"><b>Balance</b></td><td class="r"><b>${n2(a.farmerNet-advF-a.farmerPaid)}</b></td></tr>`:`${a.commPayer==='buyer'?dline(`Add: commission @ ${a.commPct}%`,a.comm):''}${dline(`Add: market fee @ ${a.feePct}%`,a.fee)}<tr><td colspan="2"><b>Total payable by buyer</b></td><td class="r"><b>${n2(a.buyerTotal)}</b></td></tr>${dline('Received ('+esc(a.bMode)+')',a.buyerRecv)}<tr><td colspan="2"><b>Balance</b></td><td class="r"><b>${n2(a.buyerTotal-a.buyerRecv)}</b></td></tr>`}</tbody></table><div class="note">${rsw(fm?a.farmerNet:a.buyerTotal)}</div>`+ftr(fm?`<div style="margin-top:22px">Farmer's signature / thumb: ____________________</div>`:'',fm?0:a.buyerTotal-a.buyerRecv,a.no);
+const text=waAdat(a,fm,pt);
+ showDoc((fm?'Farmer patti ':'Buyer bill ')+esc(a.no),html,{phone:pt.phone,text},`<button class="btn" onclick="closeModal(this);docAdat('${id}','${fm?'b':'f'}')">Show ${fm?'buyer bill':'farmer patti'}</button>`)}
+function docPay(id){const y=db.payments.find(x=>x.id===id);if(!y)return;const pt=P(y.partyId),inn=y.dir==='in';const b=balances()[y.partyId]||0;
+ const html=hdr(inn?'RECEIPT / पावती':'PAYMENT VOUCHER / भरणा पावती')+`<div class="meta"><div>No: <b>${esc(y.no)}</b><br>Date: ${dmy(y.date)}</div><div style="text-align:right">${inn?'Received from':'Paid to'}: <b>${esc(pt.name)}</b><br>${esc(pt.village||'')}</div></div><table><tr><td>Amount</td><td class="r"><b>${n2(y.amount)}</b></td></tr><tr><td>Mode</td><td class="r">${esc(y.mode)} ${esc(y.ref||'')}</td></tr>${y.note?`<tr><td>Note</td><td class="r">${esc(y.note)}</td></tr>`:''}<tr><td>Account balance now</td><td class="r">${balPlain(b)}</td></tr></table><div class="note">${rsw(y.amount)}</div>`+ftr(inn?'':`<div style="margin-top:22px">Receiver's signature: ____________________</div>`);
+const text=waPay(y,pt,inn,b);
+ showDoc((inn?'Receipt ':'Voucher ')+esc(y.no),html,{phone:pt.phone,text})}
+
+/* ================= demo data ================= */
+function loadDemo(){if(db.purchases.length||db.sales.length||db.adats.length){return alert('Demo data can only be loaded when there are no entries yet. Take a backup and use "Erase all data" first if you want to try it.')}
+ if(!confirm('Load sample farmers, buyers and entries so you can try the app?'))return;const t=today(),dd=k=>addDays(t,-k);let at=Date.now();
+ const mp=(name,type,vil,ph,extra)=>{const p={id:uid(),at:at++,name,type,village:vil,phone:ph,opening:0,limit:0,...extra};db.parties.push(p);return p.id};
+ const f1=mp('Ramesh Patil','farmer','Pimpalgaon','9800000001'),f2=mp('Suresh Jadhav','farmer','Niphad','9800000002'),f3=mp('Dnyaneshwar Shinde','farmer','Yeola','9800000003');
+ const b1=mp('Sai Onion Exporters','buyer','Nashik','9800000011',{limit:300000}),b2=mp('Balaji Spinning Mills','buyer','Jalgaon','9800000012',{limit:500000}),b3=mp('Shree Traders','buyer','Pune','9800000013');
+ db.settings.firm='Demo Agro Traders';db.settings.addr='Market Yard, Lasalgaon, Dist. Nashik';db.settings.phone='9800000000';db.settings.market='Lasalgaon';db.settings.commPct=5;db.settings.openingCash=500000;db.settings.gstin='27ABCDE1234F1Z5';
+ const pu=(d,pid,cid,grade,bags,gross,tare,ded,rate,ham,fr,paid)=>{const o=calcPurchase({commId:cid,unit:C(cid).unit,gross,tare,dedPct:ded,rate,hamali:ham,tolai:0,otherDed:0,freight:fr});Object.assign(o,{id:uid(),at:at++,no:takeNo('pur'),date:d,partyId:pid,grade,vehicle:'MH15 AB 1234',lot:'',bags,paid,mode:'Cash',notes:''});db.purchases.push(o);return o};
+ const p1=pu(dd(40),f1,'onion','45-55 mm',160,8200,80,2,1450,320,4000,60000),p2=pu(dd(25),f2,'onion','40-50 mm',200,10400,100,3,1380,400,5000,100000),p3=pu(dd(12),f3,'kapas','Medium staple',120,6000,0,0,7400,240,0,44000);
+ const sl=(d,pid,lines,fr,rec)=>{const o=calcSale({lines:lines.map(([lot,q,rate])=>{const L=db.purchases.find(x=>x.id===lot);return{lotId:lot,commId:L.commId,unit:L.unit,qty:q,qtyTxt:String(q),rate,costKg:L.costKg,gst:C(L.commId).gst,bags:0,grade:L.grade}}),freight:fr,hamali:0,otherCh:0,supply:'intra'});Object.assign(o,{id:uid(),at:at++,no:takeNo('sal'),date:d,partyId:pid,vehicle:'',received:rec,mode:'UPI',notes:''});calcSale(o);db.sales.push(o)};
+ sl(dd(20),b1,[[p1.id,4000,2150]],1500,70000);sl(dd(8),b3,[[p2.id,5000,1980]],0,60000);sl(dd(3),b1,[[p1.id,3000,2250]],1000,0);
+ const a=calcAdat({commId:'soy',unit:'qtl',gross:3000,tare:0,dedPct:0,rate:4600,commPct:5,commPayer:'farmer',feePct:1,hamali:120,tolai:0,otherDed:0});Object.assign(a,{id:uid(),at:at++,no:takeNo('adat'),date:dd(5),farmerId:f2,buyerId:b2,grade:'Yellow',vehicle:'',bags:60,farmerPaid:100000,fMode:'Cash',buyerRecv:50000,bMode:'Bank transfer'});db.adats.push(a);
+ db.payments.push({id:uid(),at:at++,no:takeNo('rec'),date:dd(2),dir:'in',partyId:b3,amount:20000,mode:'UPI',ref:'',note:''},{id:uid(),at:at++,no:takeNo('pay'),date:dd(10),dir:'out',partyId:f3,amount:10000,mode:'Cash',ref:'',note:'advance'});
+ db.expenses.push({id:uid(),at:at++,date:dd(6),cat:'Godown rent',amount:8000,mode:'Cash',note:''},{id:uid(),at:at++,date:dd(4),cat:'Salary',amount:12000,mode:'Cash',note:'munim'});
+ db.wastage.push({id:uid(),at:at++,date:dd(7),lotId:p2.id,kg:150,why:'rotting'});
+ for(let i=9;i>=0;i--){db.rates.push({id:uid(),at:at++,date:dd(i),market:'Lasalgaon',commId:'onion',grade:'',min:900+i*8,max:2000-i*10,modal:1500+Math.round(Math.sin(i)*120)+(9-i)*15})}
+ save();render();toast('Demo data loaded')}
+
+/* ================= Marathi / English ================= */
+const LANG=()=>db.settings.lang==='mr'?'mr':'en';
+const MR99=['शून्य','एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ','दहा','अकरा','बारा','तेरा','चौदा','पंधरा','सोळा','सतरा','अठरा','एकोणीस','वीस','एकवीस','बावीस','तेवीस','चोवीस','पंचवीस','सव्वीस','सत्तावीस','अठ्ठावीस','एकोणतीस','तीस','एकतीस','बत्तीस','तेहतीस','चौतीस','पस्तीस','छत्तीस','सदतीस','अडतीस','एकोणचाळीस','चाळीस','एक्केचाळीस','बेचाळीस','त्रेचाळीस','चव्वेचाळीस','पंचेचाळीस','सेहेचाळीस','सत्तेचाळीस','अठ्ठेचाळीस','एकोणपन्नास','पन्नास','एक्कावन्न','बावन्न','त्रेपन्न','चोपन्न','पंचावन्न','छप्पन्न','सत्तावन्न','अठ्ठावन्न','एकोणसाठ','साठ','एकसष्ट','बासष्ट','त्रेसष्ट','चौसष्ट','पासष्ट','सहासष्ट','सदुसष्ट','अडुसष्ट','एकोणसत्तर','सत्तर','एक्काहत्तर','बाहत्तर','त्र्याहत्तर','चौऱ्याहत्तर','पंच्याहत्तर','शहात्तर','सत्त्याहत्तर','अठ्ठ्याहत्तर','एकोणऐंशी','ऐंशी','एक्क्याऐंशी','ब्याऐंशी','त्र्याऐंशी','चौऱ्याऐंशी','पंच्याऐंशी','शहाऐंशी','सत्त्याऐंशी','अठ्ठ्याऐंशी','एकोणनव्वद','नव्वद','एक्क्याण्णव','ब्याण्णव','त्र्याण्णव','चौऱ्याण्णव','पंच्याण्णव','शहाण्णव','सत्त्याण्णव','अठ्ठ्याण्णव','नव्व्याण्णव'];
+function wordsMr(num){num=Math.round(num);if(!num)return 'शून्य';const H=['','एक','दोन','तीन','चार','पाच','सहा','सात','आठ','नऊ'];
+ const h3=x=>{let o='';const h=Math.floor(x/100),r=x%100;if(h)o=h===1?(r?'एकशे':'शंभर'):H[h]+'शे';if(r)o+=(o?' ':'')+MR99[r];return o};
+ const cr=Math.floor(num/1e7);num%=1e7;const lk=Math.floor(num/1e5);num%=1e5;const th=Math.floor(num/1e3);num%=1e3;const p=[];
+ if(cr)p.push(h3(cr)+' कोटी');if(lk)p.push(MR99[lk]+' लाख');if(th)p.push(MR99[th]+' हजार');if(num)p.push(h3(num));return p.join(' ')}
+const rsw=x=>LANG()==='mr'?'रुपये '+wordsMr(x)+' फक्त':'Rupees '+words(x)+' only';
+
+const MRD={
+/* general */
+'Search...':'शोधा...','From':'पासून','To':'पर्यंत','Show more':'अधिक दाखवा','Nothing here yet':'अजून काही नोंद नाही','to receive':'येणे','to pay':'देणे','nil':'शून्य',
+'Save':'जतन करा','Cancel':'रद्द करा','Close':'बंद करा','Edit':'बदल करा','Del':'काढा','Delete':'काढा','View':'पहा','Apply':'लागू करा','Remove':'काढून टाका','Open':'उघडा','Yes':'होय','No':'क्र.',
+'+ New':'+ नवीन','Export CSV':'CSV एक्सपोर्ट','Print / Save PDF':'प्रिंट / PDF जतन करा','WhatsApp':'व्हॉट्सअ‍ॅप','Today':'आज','This month':'या महिन्यात','This financial year':'हे आर्थिक वर्ष','All':'सर्व',
+'- select -':'- निवडा -',
+/* dashboard */
+'+ Purchase':'+ खरेदी','+ Sale':'+ विक्री','+ Adat':'+ अडत','Receive money':'पैसे घ्या (जमा)','Pay money':'पैसे द्या (नावे)',
+"Today's purchase":'आजची खरेदी',"Today's sales + adat":'आजची विक्री + अडत','To receive':'येणे (मिळायचे)','To pay':'देणे (द्यायचे)','Stock at cost':'साठा (खरेदी किमतीत)','Cash in hand':'हातातील रोख','Profit this month':'या महिन्याचा नफा',
+'Last 7 days':'गेले 7 दिवस','Top to receive':'सर्वाधिक येणे','Top to pay':'सर्वाधिक देणे','Party':'पार्टी','Amount':'रक्कम','Lot':'लॉट','Item':'माल','Farmer':'शेतकरी','Days':'दिवस','Left':'शिल्लक','Cost':'खर्च',
+'No backup taken yet. Data lives only in this browser -':'अजून बॅकअप घेतलेला नाही. डेटा फक्त याच ब्राउझरमध्ये आहे -','download a backup now':'आत्ताच बॅकअप डाउनलोड करा',
+'Getting started':'सुरुवात कशी करावी','Settings: enter your firm name, address, phone, GSTIN and APMC licence number.':'सेटिंग्ज: तुमच्या फर्मचे नाव, पत्ता, फोन, GSTIN आणि APMC परवाना क्रमांक भरा.','Parties: add farmers and buyers.':'पार्टी: शेतकरी आणि खरेदीदार जोडा.','Record a Purchase, then a Sale from that lot.':'आधी खरेदी नोंदवा, मग त्या लॉटमधून विक्री नोंदवा.','Open Settings':'सेटिंग्ज उघडा','Load demo data':'डेमो डेटा भरा',
+/* purchase */
+'No':'क्र.','Date':'तारीख','Net':'निव्वळ','Rate':'दर','Payable':'देय','Paid':'दिले','Due':'बाकी','Slip':'पावती','Bill':'बिल','Edit':'बदल करा',
+'+ New purchase':'+ नवी खरेदी','Farmer / seller':'शेतकरी / विक्रेता','Grade / size':'प्रत / आकार','Vehicle no.':'गाडी क्र.','Lot name / godown (optional)':'लॉट नाव / गोदाम (ऐच्छिक)','Bags':'पोती','Gross weight kg (can type 1250+1180)':'एकूण वजन किलो (1250+1180 असे टाइप करता येते)','Tare / bag weight kg':'पोत्याचे वजन (किलो)','Quality / moisture cut %':'प्रत / ओलावा कपात %','Net weight kg':'निव्वळ वजन (किलो)',
+'Hamali (deducted)':'हमाली (कपात)','Tolai / weighing (deducted)':'तोलाई (कपात)','Other deduction':'इतर कपात','Our freight (added to cost)':'आमचे भाडे (खर्चात धरले)','Paid now':'आता दिले','Payment mode':'पेमेंट पद्धत','Notes':'टीप','Note':'टीप',
+'e.g. 45-55 mm, Red':'उदा. 45-55 मिमी, लाल','e.g. 45-55 mm, Red, Long staple':'उदा. 45-55 मिमी, लाल','kg':'किलो','e.g. 1250+1180':'उदा. 1250+1180',
+'Net qty':'निव्वळ प्रमाण','Deductions':'कपात','Payable to farmer':'शेतकऱ्याला देय','Landed cost':'एकूण खर्च','Balance due':'बाकी रक्कम',
+'Cash':'रोख','UPI':'UPI','Bank transfer':'बँक ट्रान्सफर','Cheque':'चेक',
+/* sale */
+'+ New sale':'+ नवी विक्री','Buyer':'खरेदीदार','Items':'माल','Total':'एकूण','Received':'मिळाले','Profit':'नफा','Tax type (if GST applies)':'कर प्रकार (GST लागू असल्यास)','Same state (CGST+SGST)':'राज्यांतर्गत (CGST+SGST)','Other state (IGST)':'इतर राज्य (IGST)',
+'Stock lot':'साठा लॉट','- no lot (enter cost) -':'- लॉट नाही (खर्च टाका) -','Qty kg (e.g. 1200+950)':'प्रमाण किलो (उदा. 1200+950)','Cost per qtl':'खर्च प्रति क्विंटल','GST %':'GST %','Line amount:':'या ओळीची रक्कम:','- more than stock!':'- साठ्यापेक्षा जास्त!','+ Add item':'+ माल जोडा',
+'Freight charged to buyer':'खरेदीदाराकडून भाडे','Hamali charged':'आकारलेली हमाली','Other charges':'इतर आकार','Received now':'आता मिळाले',
+'Taxable':'करपात्र','GST':'GST','Charges':'आकार','Bill total':'बिल एकूण','Balance on this bill':'या बिलावरील बाकी','Est. profit':'अंदाजे नफा',"Buyer's old balance":'खरेदीदाराची जुनी बाकी',
+/* adat */
+'+ New adat deal':'+ नवा अडत व्यवहार','Farmer patti':'शेतकरी पट्टी','Buyer bill':'खरेदीदार बिल','Value':'किंमत','Commission':'कमिशन','Farmer gets':'शेतकऱ्याला मिळेल','Buyer pays':'खरेदीदार देईल',
+"Use this when you sell a farmer's produce to a buyer for commission. It creates the farmer's patti and the buyer's bill together and does not touch your own stock.":'शेतकऱ्याचा माल कमिशनवर खरेदीदाराला विकताना हे वापरा. यात शेतकऱ्याची पट्टी आणि खरेदीदाराचे बिल एकत्र तयार होते आणि तुमच्या स्वतःच्या साठ्यावर परिणाम होत नाही.',
+'Gross weight kg':'एकूण वजन (किलो)','Tare kg':'पोत्याचे वजन (किलो)','Quality cut %':'प्रत कपात %','Net kg':'निव्वळ किलो','Commission %':'कमिशन %','Commission paid by':'कमिशन कोण देतो','Market fee % (buyer pays, goes to APMC)':'बाजार शुल्क % (खरेदीदार देतो, APMC ला जाते)',
+'Hamali (farmer)':'हमाली (शेतकरी)','Tolai (farmer)':'तोलाई (शेतकरी)','Other deduction (farmer)':'इतर कपात (शेतकरी)','Paid to farmer now':'शेतकऱ्याला आता दिले','Farmer payment mode':'शेतकऱ्याला पेमेंट पद्धत','Received from buyer now':'खरेदीदाराकडून आता मिळाले','Buyer payment mode':'खरेदीदाराकडून पेमेंट पद्धत',
+'Your commission':'तुमचे कमिशन','Market fee (to APMC)':'बाजार शुल्क (APMC ला)','Farmer balance':'शेतकऱ्याची बाकी','Buyer balance':'खरेदीदाराची बाकी',
+/* payments */
+'Receipts & Payments':'जमा / नावे','Received from party':'पार्टीकडून मिळाले','Paid to party':'पार्टीला दिले','Type':'प्रकार','Mode':'पद्धत','Reference':'संदर्भ','Reference (UPI id / cheque no.)':'संदर्भ (UPI आयडी / चेक क्र.)','Receipt':'पावती','Current balance':'सध्याची शिल्लक','Select a party to see the balance':'शिल्लक पाहण्यासाठी पार्टी निवडा',
+"Money received from buyers, money paid to farmers, and advances. Advances to farmers show as 'to receive' on their account and get adjusted automatically against later purchases.":"खरेदीदारांकडून मिळालेले पैसे, शेतकऱ्यांना दिलेले पैसे आणि आगाऊ रक्कम. शेतकऱ्यांना दिलेली आगाऊ रक्कम त्यांच्या खात्यावर 'येणे' म्हणून दिसते आणि पुढील खरेदीत आपोआप वजा होते.",
+/* parties */
+'+ Add party':'+ पार्टी जोडा','Name':'नाव','Village':'गाव','Phone':'फोन','Balance':'शिल्लक','Credit limit':'क्रेडिट मर्यादा','Statement':'खाते उतारा','History':'इतिहास','Receive':'जमा','Pay':'नावे','Both':'दोन्ही',
+'Village / city':'गाव / शहर','Mobile (WhatsApp)':'मोबाईल (व्हॉट्सअ‍ॅप)','GSTIN (optional)':'GSTIN (ऐच्छिक)','Credit limit (buyers)':'क्रेडिट मर्यादा (खरेदीदार)','Opening balance':'सुरुवातीची शिल्लक','Opening balance is':'सुरुवातीची शिल्लक आहे','To receive from party':'पार्टीकडून येणे','To pay to party':'पार्टीला देणे','Notes / UPI / bank info':'टीप / UPI / बँक माहिती',
+/* history + trace */
+'Sold to them':'त्यांना विकले','Bought from them':'त्यांच्याकडून खरेदी','Money received / paid':'मिळालेले / दिलेले पैसे','Last transaction':'शेवटचा व्यवहार','Item-wise summary':'मालनिहाय सारांश','All transactions':'सर्व व्यवहार',
+'Sold to':'विक्री','Bought from':'खरेदी','Adat - sold for him':'अडत - त्याच्यासाठी विकले','Adat - bought via us':'अडत - आमच्यामार्फत खरेदी','Times':'वेळा','Total qty':'एकूण प्रमाण','Avg rate /qtl':'सरासरी दर /क्विं','Profit / commission':'नफा / कमिशन','Last':'शेवटचा','Ref':'संदर्भ','Qty':'प्रमाण','Rate':'दर',
+'Bought':'खरेदी केले','Sold / wastage / left':'विकले / घट / शिल्लक','Profit so far':'आतापर्यंतचा नफा','Sold to customers':'कोणाला विकले','Customer':'ग्राहक','Wastage':'घट','Reason':'कारण','Trace':'मागोवा','Sell':'विक्री करा',
+/* stock */
+'Record wastage / shrinkage':'घट / वजनातील तूट नोंदवा','No stock in hand. Stock comes from Purchase entries.':'साठा नाही. साठा खरेदीच्या नोंदींमधून येतो.','Show finished lots too':'संपलेले लॉटही दाखवा','Sold':'विकले','Grade / place':'प्रत / ठिकाण','Cost/qtl':'खर्च/क्विं','Quantity lost (kg)':'कमी झालेले प्रमाण (किलो)','rotting, drying, sprouting, spillage':'सडणे, वाळणे, कोंब फुटणे, सांडणे','Lot name / godown':'लॉट नाव / गोदाम',
+/* rates */
+'Chart for':'आलेख','Market':'बाजार','Grade':'प्रत','Min':'किमान','Max':'कमाल','Modal':'सर्वसाधारण','Modal (most common)':'सर्वसाधारण (सर्वाधिक)','Add market rate':'बाजारभाव नोंदवा','Edit rate':'भाव बदला','e.g. Lasalgaon':'उदा. लासलगाव','+ Add rate':'+ भाव नोंदवा',
+'Note the daily mandi rate here (per quintal unless the item uses another unit). The chart shows the average modal price per day.':'रोजचा मंडी भाव येथे नोंदवा (माल दुसऱ्या एककात नसल्यास प्रति क्विंटल). आलेख दररोजचा सरासरी सर्वसाधारण भाव दाखवतो.','Add rates on at least two different days to see the trend.':'कल पाहण्यासाठी किमान दोन वेगवेगळ्या दिवसांचे भाव नोंदवा.',
+/* expenses */
+'+ Add expense':'+ खर्च नोंदवा','Add expense':'खर्च नोंदवा','Edit expense':'खर्च बदला','Category':'वर्ग',"Freight you pay on a purchase goes in the purchase entry itself (as 'Our freight'), not here, so it is not counted twice.":"खरेदीवर तुम्ही दिलेले भाडे खरेदीच्या नोंदीतच ('आमचे भाडे') टाका, येथे नको, म्हणजे ते दोनदा मोजले जात नाही.",
+'Transport':'वाहतूक','Labour / Hamali':'मजुरी / हमाली','Godown rent':'गोदाम भाडे','Electricity':'वीज','Salary':'पगार','Interest':'व्याज','Packing':'पॅकिंग','Market fee':'बाजार शुल्क','Commission paid':'दिलेले कमिशन','Phone / Office':'फोन / कार्यालय','Other':'इतर',
+/* reports */
+'Profit & loss':'नफा-तोटा','Item-wise':'मालनिहाय','Lot-wise':'लॉटनिहाय','Outstanding':'थकबाकी','Day book':'रोजमेळ','GST summary':'GST सारांश',
+'Particular':'तपशील','Sales (taxable value)':'विक्री (करपात्र रक्कम)','Less: cost of goods sold':'वजा: विकलेल्या मालाची किंमत','Trading profit':'व्यापार नफा','Add: charges recovered from buyers':'अधिक: खरेदीदाराकडून वसूल केलेले आकार','Add: adat commission earned':'अधिक: मिळालेले अडत कमिशन','Less: wastage / shrinkage loss':'वजा: घट / तुटीचे नुकसान','Less: expenses':'वजा: खर्च','NET PROFIT':'निव्वळ नफा',
+'Memo: purchases made (payable to farmers)':'नोंद: केलेली खरेदी (शेतकऱ्यांना देय)','Memo: GST collected on sales':'नोंद: विक्रीवर गोळा केलेला GST','Memo: market fee collected for APMC (adat)':'नोंद: APMC साठी गोळा केलेले बाजार शुल्क (अडत)',
+'Bought (qtl)':'खरेदी (क्विं)','Avg buy /qtl':'सरासरी खरेदी /क्विं','Sold (qtl)':'विक्री (क्विं)','Avg sell /qtl':'सरासरी विक्री /क्विं','Wastage (qtl)':'घट (क्विं)','In stock (qtl)':'साठ्यात (क्विं)','Cost /qtl':'खर्च /क्विं','Left (qtl)':'शिल्लक (क्विं)','Profit so far':'आतापर्यंतचा नफा','Days held':'दिवस ठेवले',
+'Status':'स्थिती','Opening cash in hand':'सुरुवातीची हातातील रोख','TOTAL':'एकूण','Closing cash in hand':'शेवटची हातातील रोख','Particulars':'तपशील','Payment':'भरणा','GST rate':'GST दर','Taxable value':'करपात्र रक्कम','Total tax':'एकूण कर','CGST / half':'CGST / निम्मा','SGST / half':'SGST / निम्मा',
+'For inter-state bills the whole tax is IGST. Check filing figures with your CA.':'आंतरराज्य बिलांवर संपूर्ण कर IGST असतो. रिटर्न भरताना आकडे तुमच्या CA कडून तपासा.','No data for this period':'या कालावधीसाठी माहिती नाही','Reports':'रिपोर्ट',
+/* tools */
+'Hold or sell? (storage calculator)':'ठेवायचे की विकायचे? (साठवण कॅल्क्युलेटर)','Find the rate you need to break even if you store stock, such as rabi onion in a kanda chaal.':'कांदा चाळीत रब्बी कांदा यासारखा माल साठवल्यास तोटा न होण्यासाठी किती दर हवा ते शोधा.',
+'Buy rate per qtl':'खरेदी दर प्रति क्विंटल','Quantity (qtl)':'प्रमाण (क्विंटल)','Months to hold':'किती महिने ठेवणार','Expected shrinkage % (total)':'अपेक्षित घट % (एकूण)','Storage cost per qtl per month':'साठवण खर्च प्रति क्विंटल प्रति महिना','Interest % per year':'व्याज % प्रति वर्ष','Selling expense per qtl':'विक्री खर्च प्रति क्विंटल','Expected sell rate per qtl':'अपेक्षित विक्री दर प्रति क्विंटल',
+'Total cost per qtl bought':'खरेदी केलेल्या प्रति क्विंटलचा एकूण खर्च','Break-even sell rate':'तोटा न होणारा विक्री दर','For 5% profit':'5% नफ्यासाठी','For 10% profit':'10% नफ्यासाठी','Profit per qtl bought':'प्रति क्विंटल नफा','Total profit':'एकूण नफा','Return on money':'गुंतवणुकीवर परतावा','Enter buy rate to start':'सुरू करण्यासाठी खरेदी दर टाका',
+'Amount calculator and unit converter':'रक्कम कॅल्क्युलेटर आणि एकक बदल','Quantity':'प्रमाण','Unit':'एकक','Rate is':'दर आहे','quintal':'क्विंटल','candy':'कँडी','tonne':'टन','In kg':'किलोमध्ये','In quintal':'क्विंटलमध्ये','In candy':'कँडीमध्ये','In tonne':'टनमध्ये',
+'per quintal (100 kg)':'प्रति क्विंटल (100 किलो)','per kg':'प्रति किलो','per 10 kg':'प्रति 10 किलो','per 20 kg':'प्रति 20 किलो','per candy (about 356 kg)':'प्रति कँडी (सुमारे 356 किलो)','per tonne':'प्रति टन',
+/* settings */
+'Save settings':'सेटिंग्ज जतन करा','Firm details (printed on every bill)':'फर्मचा तपशील (प्रत्येक बिलावर छापला जातो)','Firm name':'फर्मचे नाव','Address':'पत्ता','GSTIN (leave blank if not registered)':'GSTIN (नोंदणी नसल्यास रिकामे ठेवा)','APMC licence no.':'APMC परवाना क्र.','Default market name (for rates)':'डिफॉल्ट बाजाराचे नाव (भावांसाठी)','UPI ID (printed on bills)':'UPI आयडी (बिलावर छापला जातो)','Bill terms':'बिलाच्या अटी','Bill footer line':'बिलाची शेवटची ओळ','Default print size':'डिफॉल्ट प्रिंट आकार','A4':'A4','80mm thermal':'80mm थर्मल',
+'Defaults for new entries':'नवीन नोंदींसाठी डिफॉल्ट','Adat commission %':'अडत कमिशन %','Commission paid by':'कमिशन कोण देतो','Market fee % (adat)':'बाजार शुल्क % (अडत)','Hamali per bag':'हमाली प्रति पोते','Tolai per bag':'तोलाई प्रति पोते','Warn if stock held more than (days)':'माल इतक्या दिवसांपेक्षा जास्त ठेवल्यास इशारा (दिवस)','Opening cash in hand':'सुरुवातीची हातातील रोख',
+'Adat commission, market fee and who pays them differ by market and crop. Set these according to your APMC rules.':'अडत कमिशन, बाजार शुल्क आणि ते कोण देतो हे बाजार व पिकानुसार वेगळे असते. तुमच्या APMC नियमांनुसार ठेवा.',
+'Logo, stamp, signature and payment QR':'लोगो, शिक्का, सही आणि पेमेंट QR','Logo':'लोगो','Company stamp':'कंपनीचा शिक्का','Signature':'सही','Your UPI QR image':'तुमचा UPI QR फोटो','none':'नाही','Items':'माल','Marathi':'मराठी','Rate unit':'दराचे एकक','HSN':'HSN',
+'GST defaults are starting points only. Confirm the rate for each item with your CA before issuing tax invoices.':'GST चे डिफॉल्ट दर फक्त सुरुवातीसाठी आहेत. कर बीजक देण्यापूर्वी प्रत्येक मालाचा दर तुमच्या CA कडून तपासा.',
+'App lock':'अ‍ॅप लॉक','Set a PIN':'PIN ठेवा','PIN is set - enter new PIN to change':'PIN ठेवला आहे - बदलण्यासाठी नवा PIN टाका','Change PIN':'PIN बदला','Remove PIN':'PIN काढा','Lock app':'अ‍ॅप लॉक करा','This is a simple screen lock to keep casual viewers out. It does not encrypt your data.':'हे फक्त सामान्य स्क्रीन लॉक आहे. यामुळे डेटा एन्क्रिप्ट होत नाही.',
+'Backup and restore':'बॅकअप आणि पुनर्संचयन','Download backup':'बॅकअप डाउनलोड करा','Restore from backup':'बॅकअपमधून परत आणा','Erase all data':'सर्व डेटा पुसून टाका','Add item':'माल जोडा','Edit item':'माल बदला','Marathi name':'मराठी नाव','HSN code':'HSN कोड','+ Add item':'+ माल जोडा',
+'New party':'नवी पार्टी','Edit party':'पार्टी बदला','Set PIN':'PIN लावा','Goods once sold will not be taken back.':'विकलेला माल परत घेतला जाणार नाही.','Thank you for your business':'आपल्या व्यवसायाबद्दल धन्यवाद','Business':'व्यवसाय','Bills & printing':'बिले व प्रिंटिंग','Defaults':'डिफॉल्ट','Security & data':'सुरक्षा व डेटा','APMC licence':'APMC परवाना','UPI ID':'UPI आयडी','First party added':'पहिली पार्टी जोडली','Firm details':'फर्मचा तपशील','Language':'भाषा','Applies to screens, bills, WhatsApp messages and reports.':'स्क्रीन, बिले, व्हॉट्सअ‍ॅप संदेश आणि रिपोर्टसाठी लागू.','Bill text':'बिलावरील मजकूर','Branding':'ब्रँडिंग','Adat and market fee':'अडत व बाजार शुल्क','Purchase defaults':'खरेदी डिफॉल्ट','Stock and cash':'साठा व रोख','Danger zone':'धोक्याचा विभाग','Changes are saved only when you press Save settings.':'सेटिंग्ज जतन करा दाबल्यावरच बदल जतन होतात.','English':'English','% of lot':'लॉटचा %','+ Add cheque':'+ धनादेश जोडा','Add cheque':'धनादेश जोडा','Edit cheque':'धनादेश बदला','0-30 days':'0-30 दिवस','31-60 days':'31-60 दिवस','61-90 days':'61-90 दिवस','Over 90 days':'90 दिवसांवर','Adjusted':'समायोजित','Advance given':'दिलेली उचल','Advance':'उचल','Farmer advances':'शेतकरी उचल','Days outstanding':'थकीत दिवस','Last advance':'शेवटची उचल','Advance to farmer (adjust against future purchases)':'शेतकऱ्याला उचल (पुढील खरेदीतून वजा होईल)','Advances are adjusted automatically against the farmer\'s later purchases and patti in his account. Outstanding is what the farmer still owes us as advance.':'उचल शेतकऱ्याच्या पुढील खरेदी व पट्टीतून खात्यात आपोआप वजा होते. थकीत म्हणजे शेतकऱ्याकडे अजून शिल्लक असलेली उचल.','Ageing':'थकबाकी वयोमान','Ageing of dues':'थकबाकीचे वयोमान','Oldest (days)':'सर्वात जुने (दिवस)','Opening':'सुरुवात','Total due':'एकूण थकबाकी','Interest':'व्याज','Bank':'बँक','Bounced':'बाउन्स','Cleared':'वटला','Pending':'प्रलंबित','Issued':'दिलेला','Issued to party':'पार्टीला दिलेला','Cheque date':'धनादेश तारीख','Cheque date (post-dated allowed)':'धनादेश तारीख (पुढील तारीख चालेल)','Cheque no.':'धनादेश क्र.','Cheques':'धनादेश','open cheque register':'धनादेश नोंदवही उघडा','Track cheques received and issued, including post-dated ones. A cheque affects the party\'s account only when you mark it Cleared.':'मिळालेले व दिलेले धनादेश (पुढील तारखेचे सुद्धा) नोंदवा. धनादेश \'वटला\' म्हणून चिन्हांकित केल्यावरच पार्टीच्या खात्यात परिणाम होतो.','Credit and interest':'उधारी व व्याज','Credit period (days) before a bill is overdue':'बिल थकीत होण्यापूर्वीचा उधारी कालावधी (दिवस)','Interest on overdue dues (% per month, 0 = no interest)':'थकबाकीवर व्याज (दरमहा %, 0 = व्याज नाही)','Used in the Ageing report. Interest is only shown, never added to a ledger by itself.':'थकबाकी वयोमान रिपोर्टमध्ये वापरले जाते. व्याज फक्त दाखवले जाते, खात्यात आपोआप जोडले जात नाही.','If a UPI ID is set above, bills print a live QR with the exact balance amount. The uploaded QR image is used only when no UPI ID is set.':'वर UPI आयडी दिला असल्यास बिलावर अचूक शिल्लक रकमेचा थेट QR छापला जातो. UPI आयडी नसेल तरच अपलोड केलेली QR प्रतिमा वापरली जाते.','GST invoices':'GST बीजके','GST invoices (sales)':'GST बीजके (विक्री)','Invoice':'बीजक','Invoice total':'बीजक एकूण','Party GSTIN':'पार्टी GSTIN','Supply':'पुरवठा','Same state':'राज्यांतर्गत','Inter-state':'आंतरराज्य','One row per invoice per tax rate. Adat commission and market fee bills are not included; ask your CA how to treat them. Verify figures with your CA before filing.':'प्रत्येक बीजक व कर दरासाठी एक ओळ. अडत कमिशन व बाजार शुल्क बिले यात नाहीत; त्यावरील कराबाबत CA ला विचारा. रिटर्न भरण्यापूर्वी आकडे CA कडून तपासा.','Loss value':'तोट्याची किंमत','Lost (kg)':'नुकसान (किलो)','Wastage / shrinkage':'घट / नुकसान','Payments received are applied to the oldest bills first. Interest is calculated on amounts older than your credit period.':'मिळालेली रक्कम सर्वात जुन्या बिलांतून आधी वजा होते. उधारी कालावधीपेक्षा जुन्या रकमेवर व्याज मोजले जाते.','Payments received are applied to the oldest bills first. To see interest, set a rate in Settings > Defaults > Credit and interest.':'मिळालेली रक्कम सर्वात जुन्या बिलांतून आधी वजा होते. व्याज पाहण्यासाठी सेटिंग्ज > डिफॉल्ट > उधारी व व्याज मध्ये दर भरा.','Print':'प्रिंट','Send reminders on WhatsApp':'व्हॉट्सअ‍ॅपवर आठवण पाठवा','Less: advance adjusted (earlier advance)':'वजा: आधीची उचल समायोजित','Advance with farmer':'शेतकऱ्याकडील उचल','Net after advance':'उचल वजा करून निव्वळ','Cheque cleared':'धनादेश वटला','Date the cheque cleared':'धनादेश वटल्याची तारीख','This erases ALL data on this computer. A safety backup is saved first. Type DELETE to confirm.':'यामुळे या संगणकावरील सर्व डेटा पुसला जाईल. आधी सुरक्षा बॅकअप जतन केला जातो. खात्रीसाठी DELETE टाइप करा.','Use date format YYYY-MM-DD':'तारीख YYYY-MM-DD स्वरूपात टाका','Enter PIN to open':'उघडण्यासाठी PIN टाका','Wrong PIN':'चुकीचा PIN',
+/* toasts / dialogs */
+'Party saved':'पार्टी जतन केली','This entry came from a cleared cheque. Deleting it sets the cheque back to Pending. Continue?':'ही नोंद वटवलेल्या चेकमधून आली आहे. ती हटवल्यास चेक पुन्हा प्रलंबित होईल. सुरू ठेवायचे?','Cheque set to Pending':'चेक प्रलंबित केला','This entry came from a cheque. Change it from the Cheque register.':'ही नोंद चेकमधून आली आहे. चेक रजिस्टरमधून बदला.','Close financial year':'आर्थिक वर्ष बंद करा','Every few years, move old records out so the app stays fast. A full backup file is saved first. Party balances, unsold stock, cash and pending cheques are carried forward, and the app keeps working normally. Old bills and reports stay in the backup file.':'दर काही वर्षांनी जुन्या नोंदी बाजूला करा, म्हणजे अ‍ॅप वेगवान राहील. आधी पूर्ण बॅकअप जतन होतो. पार्टी शिल्लक, न विकलेला माल, रोख व प्रलंबित चेक पुढे नेले जातात. जुनी बिले व रिपोर्ट बॅकअप फाइलमध्ये राहतात.','Close year...':'वर्ष बंद करा...','Never closed.':'अजून बंद केले नाही.','Archive everything dated up to and including this date (YYYY-MM-DD). Keep at least the current year.':'या तारखेपर्यंतच्या (YYYY-MM-DD) सर्व नोंदी संग्रहित करा. किमान चालू वर्ष ठेवा.','Enter the date like 2026-03-31.':'तारीख 2026-03-31 अशी लिहा.','Choose an earlier date. At least the last 60 days must stay in the app.':'आधीची तारीख निवडा. किमान शेवटचे ६० दिवस अ‍ॅपमध्ये राहिले पाहिजेत.','Backup failed, so nothing was changed.':'बॅकअप अयशस्वी, म्हणून काहीही बदलले नाही.','Commission, fee and charges must be between 0 and 100% / not negative':'कमिशन, शुल्क व खर्च ० ते १००% दरम्यान हवेत / उणे नको','Deductions are more than the sale amount. Please check commission, hamali and other charges.':'कपाती विक्री रकमेपेक्षा जास्त आहेत. कमिशन, हमाली व इतर खर्च तपासा.','Deductions are more than the purchase amount. Please check hamali, tolai and other charges.':'कपाती खरेदी रकमेपेक्षा जास्त आहेत. हमाली, तोलाई व इतर खर्च तपासा.','Charges cannot be negative':'खर्च उणे असू शकत नाही','Bill total must be more than zero. Please check the charges.':'बिलाची एकूण रक्कम शून्यापेक्षा जास्त हवी. खर्च तपासा.','Sale return':'विक्री परतावा','Sale return (credit note)':'विक्री परतावा (क्रेडिट नोट)','Return':'परतावा','Buyer sends goods back. The buyer\'s account is credited and the goods come back into stock. Pay a refund separately with "Pay money".':'खरेदीदार माल परत पाठवतो. खरेदीदाराच्या खात्यात जमा होते व माल साठ्यात परत येतो. पैसे परत द्यायचे असल्यास "पैसे द्या" मधून स्वतंत्र नोंद करा.','Lot (goods returned from)':'लॉट (कोणत्या मालातून परत)','Quantity returned (kg)':'परत आलेले प्रमाण (किलो)','Rate (per unit of the item, as sold)':'दर (विकल्याप्रमाणे, एककानुसार)','Select lot':'लॉट निवडा','Enter quantity':'प्रमाण लिहा','Returned quantity is more than was sold from this lot. Continue?':'परत आलेले प्रमाण या लॉटमधून विकलेल्यापेक्षा जास्त आहे. सुरू ठेवायचे?','Sale return saved':'विक्री परतावा जतन केला','Add opening stock':'सुरुवातीचा साठा जोडा','For stock you already hold when you start using the app. No farmer account is affected.':'अ‍ॅप वापरायला सुरू करताना तुमच्याकडे असलेल्या मालासाठी. कोणत्याही शेतकऱ्याचे खाते बदलत नाही.','Weight in stock (kg)':'साठ्यातील वजन (किलो)','Your cost rate (per unit of the item)':'तुमचा खरेदी दर (एककानुसार)','Enter cost rate':'खरेदी दर लिहा','Opening stock added':'सुरुवातीचा साठा जोडला','Opening stock':'सुरुवातीचा साठा','Wastage / return to farmer':'घट / शेतकऱ्याला परत','Wastage / shrinkage (loss)':'घट / वजनातील तूट (नुकसान)','Returned to farmer (credit from farmer)':'शेतकऱ्याला परत (शेतकऱ्याकडून जमा)','Credit rate (per unit of the item)':'जमा दर (एककानुसार)','Enter credit rate':'जमा दर लिहा','This lot has no farmer account to credit.':'या लॉटला जमा करायला शेतकऱ्याचे खाते नाही.','Quantity is more than the stock left in this lot. Continue?':'प्रमाण या लॉटमधील शिल्लकपेक्षा जास्त आहे. सुरू ठेवायचे?','Returned to farmer':'शेतकऱ्याला परत केले','Quantity (kg)':'प्रमाण (किलो)','This is carried-forward / opening stock. Delete it and add it again if a change is needed.':'हा पुढे आणलेला / सुरुवातीचा साठा आहे. बदल हवा असल्यास तो हटवून पुन्हा जोडा.','Discount':'सूट','Discount given (-) / received (+)':'दिलेली (-) / मिळालेली (+) सूट','Save anyway?':'तरीही जतन करायचे?','Merge':'एकत्र करा','Merge duplicate party':'दुबार पार्टी एकत्र करा','Merge into (keep this one)':'यात एकत्र करा (ही ठेवायची)','This cannot be undone, so a backup is advised first.':'हे परत करता येत नाही, म्हणून आधी बॅकअप घ्या.','Select the party to keep':'ठेवायची पार्टी निवडा','Parties merged':'पार्ट्या एकत्र केल्या','Receive':'जमा घ्या','Pay':'द्या','Nothing is due on this bill':'या बिलावर काही बाकी नाही','Against ':'विरुद्ध ','Users and roles':'वापरकर्ते व भूमिका','Give each staff member their own login. When at least one user exists, the app asks who is using it. The first user must be an Owner.':'प्रत्येक कर्मचाऱ्याला स्वतःचा लॉगिन द्या. किमान एक वापरकर्ता असल्यास अ‍ॅप कोण वापरतो ते विचारते. पहिला वापरकर्ता मालक असला पाहिजे.','No users yet. The app opens without a login.':'अजून वापरकर्ता नाही. अ‍ॅप लॉगिनशिवाय उघडते.','+ Add user':'+ वापरकर्ता जोडा','Role':'भूमिका','Edit user':'वापरकर्ता बदला','New user':'नवा वापरकर्ता','Owner - everything':'मालक - सर्व काही','Accountant - everything except users, backup restore, close year, wipe':'मुनीम - वापरकर्ते, बॅकअप रिस्टोअर, वर्ष बंद व डेटा पुसणे सोडून सर्व','Operator - add entries only (no edit, delete, reports or settings)':'ऑपरेटर - फक्त नोंदी जोडणे (बदल, हटवणे, रिपोर्ट, सेटिंग्ज नाहीत)','PIN (4 or more digits)':'PIN (४ किंवा जास्त अंक)','New PIN (leave blank to keep)':'नवा PIN (तोच ठेवायचा असल्यास रिकामा सोडा)','This name is already used.':'हे नाव आधीच वापरले आहे.','The first user must be an Owner.':'पहिला वापरकर्ता मालक असला पाहिजे.','There must be at least one Owner.':'किमान एक मालक असला पाहिजे.','You cannot delete the user you are logged in as.':'तुम्ही ज्याने लॉगिन केले आहे तो वापरकर्ता हटवता येत नाही.','User saved':'वापरकर्ता जतन केला','Who is using the app?':'अ‍ॅप कोण वापरत आहे?','Not allowed for your login':'तुमच्या लॉगिनला परवानगी नाही','Amount too large':'रक्कम खूप मोठी आहे','Phone number must have at least 10 digits':'फोन नंबर किमान १० अंकी हवा','A party with the same name and village already exists. Save anyway?':'याच नाव व गावाची पार्टी आधीच आहे. तरीही जतन करायची?','Item cannot be changed - this lot already has sales.':'माल बदलता येणार नाही - या लॉटची विक्री झाली आहे.','Bill amount is above ₹10 crore. Is this correct?':'बिलाची रक्कम ₹१० कोटींपेक्षा जास्त आहे. हे बरोबर आहे का?','Purchase saved':'खरेदी जतन केली','Sale saved':'विक्री जतन केली','Adat deal saved':'अडत व्यवहार जतन केला','Saved':'जतन केले','Deleted':'काढले','Select farmer':'शेतकरी निवडा','Select item':'माल निवडा','Enter weight':'वजन टाका','Enter rate':'दर टाका','Select buyer':'खरेदीदार निवडा','Add an item with quantity':'प्रमाणासह माल जोडा','Enter rate for every item':'प्रत्येक मालाचा दर टाका','Select farmer and buyer':'शेतकरी आणि खरेदीदार निवडा','Enter item, weight and rate':'माल, वजन आणि दर टाका','Select party':'पार्टी निवडा','Enter amount':'रक्कम टाका','Select lot and enter kg':'लॉट निवडा आणि किलो टाका','Wastage recorded':'घट नोंदवली','Enter a rate':'दर टाका','Enter name':'नाव टाका','Settings saved':'सेटिंग्ज जतन केल्या','Image saved':'फोटो जतन केला','PIN set':'PIN लावला','Backup downloaded':'बॅकअप डाउनलोड झाला','Backup restored':'बॅकअप परत आणला','All data erased':'सर्व डेटा पुसला','Demo data loaded':'डेमो डेटा भरला',
+'This party has transactions, so it cannot be deleted.':'या पार्टीचे व्यवहार असल्यामुळे ती काढता येणार नाही.','Delete this party?':'ही पार्टी काढायची?','Delete this entry? This cannot be undone.':'ही नोंद काढायची? हे परत करता येणार नाही.','This lot already has sales or wastage entries. Remove those first.':'या लॉटवर आधीच विक्री किंवा घटीच्या नोंदी आहेत. आधी त्या काढा.','Paid amount is more than payable. Continue?':'दिलेली रक्कम देय रकमेपेक्षा जास्त आहे. पुढे जायचे?','Quantity is more than the stock in the selected lot. Continue?':'प्रमाण निवडलेल्या लॉटच्या साठ्यापेक्षा जास्त आहे. पुढे जायचे?','Received is more than the bill total. Continue?':'मिळालेली रक्कम बिलाच्या एकूणपेक्षा जास्त आहे. पुढे जायचे?','This item is used in entries and cannot be deleted.':'हा माल नोंदींमध्ये वापरला आहे, म्हणून काढता येणार नाही.','Delete this item?':'हा माल काढायचा?','Use at least 4 digits.':'किमान 4 अंक वापरा.','This file is not a valid Agrotrades backup.':'ही फाईल वैध Agrotrades बॅकअप नाही.','This will REPLACE all current data with the backup. Continue?':'सध्याचा सर्व डेटा बॅकअपने बदलला जाईल. पुढे जायचे?','This erases ALL data in this browser. Type DELETE to confirm.':'यामुळे या ब्राउझरमधील सर्व डेटा पुसला जाईल. खात्रीसाठी DELETE टाइप करा.',
+'Demo data can only be loaded when there are no entries yet. Take a backup and use "Erase all data" first if you want to try it.':'डेमो डेटा फक्त नोंदी नसतानाच भरता येतो. वापरून पाहायचा असल्यास आधी बॅकअप घ्या आणि "सर्व डेटा पुसून टाका" वापरा.','Load sample farmers, buyers and entries so you can try the app?':'अ‍ॅप वापरून पाहण्यासाठी नमुना शेतकरी, खरेदीदार आणि नोंदी भरायच्या?','Could not save data (browser storage full or blocked). Please take a backup now: Settings > Backup.':'डेटा जतन करता आला नाही (ब्राउझरची जागा संपली किंवा बंद आहे). कृपया आत्ता बॅकअप घ्या: सेटिंग्ज > बॅकअप.',
+/* documents */
+'Slip no':'पावती क्र.','Vehicle':'गाडी','Gross kg':'एकूण किलो','Tare kg':'पोते वजन किलो','Cut %':'कपात %','Net kg':'निव्वळ किलो','Less: hamali':'वजा: हमाली','Less: tolai / weighing':'वजा: तोलाई','Less: other deduction':'वजा: इतर कपात','Less: other':'वजा: इतर','Net payable to farmer':'शेतकऱ्याला निव्वळ देय','Net payable':'निव्वळ देय','Authorised signatory':'अधिकृत सही','Bill no':'बिल क्र.','Billed to':'प्रति','Taxable value':'करपात्र रक्कम','Freight / hamali / other':'भाडे / हमाली / इतर','Round off':'पूर्णांक','Balance on this bill':'या बिलावरील बाकी','Qty':'प्रमाण','Total payable by buyer':'खरेदीदाराने द्यायची एकूण रक्कम','Account balance now':'सध्याची खात्याची शिल्लक','Received from':'यांच्याकडून मिळाले','Paid to':'यांना दिले','Period':'कालावधी','Start':'सुरुवात','Debit (they owe)':'नावे (त्यांच्याकडे येणे)','Credit (we owe)':'जमा (आम्हाला देणे)','Ref':'संदर्भ','Closing balance':'शेवटची शिल्लक','Opening balance':'सुरुवातीची शिल्लक',
+"Farmer's signature / thumb: ____________________":'शेतकऱ्याची सही / अंगठा: ____________________',"Receiver's signature: ____________________":'स्वीकारणाऱ्याची सही: ____________________','Show buyer bill':'खरेदीदार बिल दाखवा','Show farmer patti':'शेतकरी पट्टी दाखवा',
+'Purchase slip':'खरेदी पावती','Tax invoice':'कर बीजक','Adat patti':'अडत पट्टी','Account statement for':'खाते उतारा','Amount due from you':'तुमच्याकडून येणे','Amount payable to you':'तुम्हाला देणे','Total outstanding':'एकूण थकबाकी','Account balance':'खात्याची शिल्लक'
+};
+const LABELS=['Date','Vehicle','Slip no','Bill no','No','Period','Farmer','Buyer','Billed to','Received from','Paid to'];
+const MRP=[
+ [/^Delete user "(.+)"\? Entries made by this user stay in the books\.$/,m=>`वापरकर्ता "${m[1]}" हटवायचा? त्याने केलेल्या नोंदी वहीत राहतील.`],
+ [/^Entered by (.+)$/,m=>'नोंद केली: '+m[1]],
+ [/^Merge "(.+)" into "(.+)"\? All entries move to "(.+)" and "(.+)" is removed\.$/,m=>`"${m[1]}" ला "${m[2]}" मध्ये एकत्र करायचे? सर्व नोंदी "${m[3]}" कडे जातील व "${m[4]}" काढली जाईल.`],
+ [/^The year up to (.+) is closed\. Use a date after (.+)\.$/,m=>`${m[1]} पर्यंतचे वर्ष बंद आहे. ${m[2]} नंतरची तारीख वापरा.`],
+ [/^The date (.+) is in the future\. Is the date correct\?$/,m=>`तारीख ${m[1]} भविष्यातील आहे. तारीख बरोबर आहे का?`],
+ [/^The date (.+) is more than 5 years old\. Is the date correct\?$/,m=>`तारीख ${m[1]} पाच वर्षांपेक्षा जुनी आहे. तारीख बरोबर आहे का?`],
+ [/^(.+) will owe (₹.+), above the credit limit of (₹.+)\. Save anyway\?$/,m=>`${m[1]} कडे ${m[2]} येणे होईल, जे ${m[3]} च्या उधारी मर्यादेपेक्षा जास्त आहे. तरीही जतन करायचे?`],
+ [/^Last backup was (\d+) days ago\. Data lives only in this browser -$/,m=>`शेवटचा बॅकअप ${m[1]} दिवसांपूर्वी घेतला. डेटा फक्त याच ब्राउझरमध्ये आहे -`],
+ [/^(\d+) bills - total (.+) - profit (.+)$/,m=>`${m[1]} बिले - एकूण ${m[2]} - नफा ${m[3]}`],[/^(.+) - profit (.+)$/,m=>`${m[1]} - नफा ${m[2]}`],[/^(₹.+) to receive$/,m=>m[1]+' येणे'],[/^(₹.+) to pay$/,m=>m[1]+' देणे'],
+ [/^Setup (\d+)\/(\d+)$/,m=>`सेटअप ${m[1]}/${m[2]}`],
+ [/^Scan to pay (.*)$/,m=>`पैसे भरण्यासाठी स्कॅन करा ${m[1]}`],
+ [/^Pending to receive (.*) - Pending to pay (.*) - Due today or earlier: (\d+)$/,m=>`येणे प्रलंबित ${m[1]} - देणे प्रलंबित ${m[2]} - आजपर्यंत देय: ${m[3]}`],
+ [/^(\d+) cheque\(s\) due within 3 days or overdue -$/,m=>`${m[1]} धनादेश 3 दिवसांत देय किंवा थकीत -`],
+ [/^Over credit limit: (.*)$/,m=>'क्रेडिट मर्यादा ओलांडली: '+m[1]],
+ [/^Stock held too long \(over (\d+) days\)$/,m=>`खूप दिवस पडून असलेला माल (${m[1]} दिवसांपेक्षा जास्त)`],
+ [/^Sales (.+)$/,m=>'विक्री '+m[1]],[/^Purchase (₹.+)$/,m=>'खरेदी '+m[1]],
+ [/^(\d+) entries - payable (.+) - (.+)$/,m=>`${m[1]} नोंदी - देय ${m[2]} - ${m[3]}`],
+ [/^(\d+) deals - turnover (.+) - commission (.+)$/,m=>`${m[1]} व्यवहार - उलाढाल ${m[2]} - कमिशन ${m[3]}`],
+ [/^Received (₹.+) - Paid (₹.+)$/,m=>`मिळाले ${m[1]} - दिले ${m[2]}`],[/^Total (₹.+)$/,m=>'एकूण '+m[1]],
+ [/^Show more \((\d+) left\)$/,m=>`अधिक दाखवा (${m[1]} बाकी)`],
+ [/^New purchase (.+)$/,m=>'नवी खरेदी '+m[1]],[/^Edit purchase (.+)$/,m=>'खरेदी बदला '+m[1]],
+ [/^New sale (.+)$/,m=>'नवी विक्री '+m[1]],[/^Edit sale (.+)$/,m=>'विक्री बदला '+m[1]],
+ [/^New adat deal (.+)$/,m=>'नवा अडत व्यवहार '+m[1]],[/^Edit adat (.+)$/,m=>'अडत बदला '+m[1]],[/^Edit entry (.+)$/,m=>'नोंद बदला '+m[1]],
+ [/^Lot trace - (.+)$/,m=>'लॉट मागोवा - '+m[1]],[/^History - (.+)$/,m=>'इतिहास - '+m[1]],[/^Statement - (.+)$/,m=>'खाते उतारा - '+m[1]],
+ [/^Purchase slip (.+)$/,m=>'खरेदी पावती '+m[1]],[/^Bill (S-\d+)$/,m=>'बिल '+m[1]],[/^Farmer patti (.+)$/,m=>'शेतकरी पट्टी '+m[1]],[/^Buyer bill (.+)$/,m=>'खरेदीदार बिल '+m[1]],[/^Receipt (R-\d+)$/,m=>'पावती '+m[1]],[/^Voucher (V-\d+)$/,m=>'व्हाउचर '+m[1]],
+ [/^Rate (\/.+)$/,m=>'दर '+m[1]],[/^\((per .+)\)$/,m=>'('+trC(m[1])+')'],
+ [/^- stock after: (.+)$/,m=>'- नंतर साठा: '+m[1]],[/^Avg cost (.+) - (.+)$/,m=>`सरासरी खर्च ${m[1]} - ${m[2]}`],
+ [/^(.+ - .+) - (.+ q) left$/,m=>`${m[1]} - ${m[2]} शिल्लक`],
+ [/^(\d\d-\d\d-\d{4}) from (.+)$/,m=>`${m[1]} रोजी ${m[2]} कडून`],[/^total (₹.+)$/,m=>'एकूण '+m[1]],
+ [/^Purchase ([PS]-\d+) - (.+)$/,m=>`खरेदी ${m[1]} - ${m[2]}`],[/^Sale (S-\d+) - (.+)$/,m=>`विक्री ${m[1]} - ${m[2]}`],
+ [/^Adat (A-\d+) (paid|received) - (.+)$/,m=>`अडत ${m[1]} ${m[2]==='paid'?'दिले':'मिळाले'} - ${m[3]}`],[/^(Receipt|Payment) ([RV]-\d+) - (.+)$/,m=>`${m[1]==='Receipt'?'पावती':'भरणा'} ${m[2]} - ${m[3]}`],
+ [/^Expense - (.+)$/,m=>'खर्च - '+trC(m[1])],
+ [/^Purchase (.+)$/,m=>'खरेदी '+m[1]],[/^Sale (.+)$/,m=>'विक्री '+m[1]],[/^Adat sale (.+)$/,m=>'अडत विक्री '+m[1]],[/^Adat purchase (.+)$/,m=>'अडत खरेदी '+m[1]],
+ [/^(Paid|Received) \((.+)\)(.*)$/,m=>`${m[1]==='Paid'?'दिले':'मिळाले'} (${trC(m[2])})${m[3]}`],
+ [/^(Paid now|Received) \((.+)\)$/,m=>`${m[1]==='Paid now'?'आता दिले':'मिळाले'} (${trC(m[2])})`],
+ [/^Paid at purchase$/,()=>'खरेदीच्या वेळी दिले'],
+ [/^Less: commission @ (.+)$/,m=>'वजा: कमिशन @ '+m[1]],[/^Add: commission @ (.+)$/,m=>'अधिक: कमिशन @ '+m[1]],[/^Add: market fee @ (.+)$/,m=>'अधिक: बाजार शुल्क @ '+m[1]],
+ [/^Total outstanding in your account: (.+)$/,m=>'तुमच्या खात्यातील एकूण थकबाकी: '+m[1]],
+ [/^Closing balance: (.+)$/,m=>'शेवटची शिल्लक: '+m[1]],[/^Period: (.+) to (.+)$/,m=>`कालावधी: ${trC(m[1])} ते ${m[2]}`],
+ [/^For (.+)$/,m=>m[1]+' साठी'],[/^Day book (.+)$/,m=>'रोजमेळ '+m[1]],
+ [/^Last backup: (.+)\. Your data is stored in this browser only\. Download a backup every week and keep a copy on a pen drive or Google Drive\.$/,m=>`शेवटचा बॅकअप: ${m[1]==='never'?'कधीच नाही':m[1]}. तुमचा डेटा फक्त याच ब्राउझरमध्ये साठवला आहे. दर आठवड्याला बॅकअप डाउनलोड करा आणि एक प्रत पेन ड्राइव्ह किंवा Google Drive वर ठेवा.`],
+ [/^Last backup: never\. (.+)$/,m=>'शेवटचा बॅकअप: कधीच नाही. '+trC(m[1])],
+ [/^Expense - (.+)$/,m=>'खर्च - '+trC(m[1])]
+];
+const unitsMr=s=>s.replace(/\/(10|20) kg\b/g,'/$1 किलो').replace(/\/qtl\b/g,'/क्विं').replace(/\/kg\b/g,'/किलो').replace(/\/candy\b/g,'/कँडी').replace(/\/tonne\b/g,'/टन').replace(/(\d)\s?kg\b/g,'$1 किलो').replace(/(\d)\s?(?:q|qtl)\b/g,'$1 क्विं').replace(/(\d) Dr\b/g,'$1 नावे').replace(/(\d) Cr\b/g,'$1 जमा').replace(/\bPh:/g,'फोन:').replace(/APMC Lic:/g,'APMC परवाना:');
+function trC(c){if(Object.prototype.hasOwnProperty.call(MRD,c))return MRD[c];
+ if(c.endsWith(':')&&Object.prototype.hasOwnProperty.call(MRD,c.slice(0,-1)))return MRD[c.slice(0,-1)]+':';
+ for(const [re,fn] of MRP){const m=c.match(re);if(m)return fn(m)}
+ const lm=c.match(/^([A-Za-z ]+): (.*)$/);if(lm&&LABELS.includes(lm[1])&&Object.prototype.hasOwnProperty.call(MRD,lm[1]))return MRD[lm[1]]+': '+lm[2];
+ return c}
+function tr(s){if(s==null||LANG()!=='mr')return s;s=String(s);const m=s.match(/^(\s*)([\s\S]*?)(\s*)$/);if(!m[2])return s;return m[1]+unitsMr(trC(m[2]))+m[3]}
+const t=tr;
+function trNode(root){if(LANG()!=='mr'||!root)return;
+ if(root.nodeType===3){const o=root.nodeValue;if(o.trim()){const x=tr(o);if(x!==o)root.nodeValue=x}return}
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const L=[];while(w.nextNode()){const p=w.currentNode.parentNode;if(p&&(p.nodeName==='SCRIPT'||p.nodeName==='STYLE'||p.nodeName==='TEXTAREA'))continue;L.push(w.currentNode)}
+ L.forEach(n=>{const o=n.nodeValue;if(!o.trim())return;const x=tr(o);if(x!==o)n.nodeValue=x});
+ if(root.querySelectorAll)root.querySelectorAll('[placeholder]').forEach(e=>{const o=e.getAttribute('placeholder'),x=tr(o);if(x!==o)e.setAttribute('placeholder',x)})}
+function trHtml(h){if(LANG()!=='mr')return h;const d=document.createElement('div');d.innerHTML=h;trNode(d);return d.innerHTML}
+const _trCfg={childList:true,subtree:true,characterData:true};
+const _mo=new MutationObserver(ms=>{if(LANG()!=='mr')return;_mo.disconnect();try{ms.forEach(m=>{if(m.type==='characterData')trNode(m.target);else m.addedNodes.forEach(n=>trNode(n))})}finally{_mo.observe(document.body,_trCfg)}});
+const _al=window.alert.bind(window),_cf=window.confirm.bind(window),_pr=window.prompt.bind(window);
+window.alert=m=>_al(tr(m));window.confirm=m=>_cf(tr(m));window.prompt=(m,d)=>_pr(tr(m),d);
+function setLang(l){db.settings.lang=l;save();document.querySelectorAll('.ov').forEach(o=>o.remove());render();toast(l==='mr'?'भाषा: मराठी':'Language: English')}
+/* WhatsApp message builders (language aware) */
+const waFix=s=>LANG()==='mr'?unitsMr(s):s;
+function waPur(p,pt){return waFix(`*${db.settings.firm}*\n${t('Purchase slip')} ${p.no} - ${dmy(p.date)}\n${t('Farmer')}: ${pt.name}\n${C(p.commId).name}${p.grade?' ('+p.grade+')':''}: ${r2(p.net)} kg (${qtlS(p.net)}) @ ${n2(p.rate)}${UN[p.unit]}\n${t('Amount')}: ${money(p.amount)}\n${t('Deductions')}: ${money(p.ded)}\n*${t('Payable')}: ${money(p.payable)}*\n${t('Paid')}: ${money(p.paid)}\n${t('Balance')}: ${money(p.payable-p.paid)}`)}
+function waSale(s,pt,bal,gstOn){const st=db.settings;return waFix(`*${st.firm}*\n${gstOn?t('Tax invoice'):t('Bill')} ${s.no} - ${dmy(s.date)}\n${t('Billed to')}: ${pt.name}\n`+s.lines.map(l=>`${C(l.commId).name}: ${r2(l.qty)} kg (${qtlS(l.qty)}) @ ${n2(l.rate)}${UN[l.unit]} = ${money(l.amount)}`).join('\n')+(s.gstAmt?`\nGST: ${money(s.gstAmt)}`:'')+(s.charges?`\n${t('Charges')}: ${money(s.charges)}`:'')+`\n*${t('Total')}: ${money(s.total)}*\n${t('Received')}: ${money(s.received)}\n*${t('Balance')}: ${money(s.total-s.received)}*`+(bal>0.5?`\n${t('Total outstanding')}: ${money(bal)}`:'')+(st.upi?`\nUPI: ${st.upi}`:''))}
+function waAdat(a,fm,pt){const s=db.settings;const it=`${C(a.commId).name}: ${qtlS(a.net)} @ ${n2(a.rate)}${UN[a.unit]} = ${money(a.amount)}`;
+ return waFix(fm?`*${s.firm}*\n${t('Adat patti')} ${a.no} - ${dmy(a.date)}\n${t('Farmer')}: ${pt.name}\n${it}\n${a.commPayer==='farmer'?t('Commission')+': '+money(a.comm)+'\n':''}${t('Deductions')}: ${money(a.ded)}\n*${t('Net payable')}: ${money(a.farmerNet)}*\n${t('Paid')}: ${money(a.farmerPaid)}\n${t('Balance')}: ${money(a.farmerNet-a.farmerPaid)}`:`*${s.firm}*\n${t('Bill')} ${a.no} - ${dmy(a.date)}\n${t('Billed to')}: ${pt.name}\n${it}\n${a.commPayer==='buyer'?t('Commission')+': '+money(a.comm)+'\n':''}${a.fee?t('Market fee')+': '+money(a.fee)+'\n':''}*${t('Total')}: ${money(a.buyerTotal)}*\n${t('Received')}: ${money(a.buyerRecv)}\n*${t('Balance')}: ${money(a.buyerTotal-a.buyerRecv)}*${s.upi?'\nUPI: '+s.upi:''}`)}
+function waPay(y,pt,inn,b){const bt=b>0?money(b)+' '+t('to receive'):b<0?money(-b)+' '+t('to pay'):t('nil');return waFix(`*${db.settings.firm}*\n${inn?t('Receipt'):t('Payment')} ${y.no} - ${dmy(y.date)}\n${inn?t('Received from'):t('Paid to')}: ${pt.name} - *${money(y.amount)}* (${t(y.mode)})\n${t('Account balance')}: ${bt}`)}
+function waStat(p,L){const s=db.settings;return waFix(`*${s.firm}*\n${t('Account statement for')} ${p.name}\n${L.closing>0?t('Amount due from you'):t('Amount payable to you')}: ${money(Math.abs(L.closing))}\n`+L.rows.slice(-8).map(r=>`${dmy(r.date)} ${tr(r.desc)}: ${r.dr?'+'+n2(r.dr):'-'+n2(r.cr)}`).join('\n')+(s.upi?`\nUPI: ${s.upi}`:''))}
+function waRemind(p,b){const s=db.settings;return LANG()==='mr'?`नमस्कार ${p.name},\n*${s.firm}* कडून आठवण: तुमची थकबाकी *${money(b)}* आहे.\nकृपया लवकरात लवकर भरणा करावा.${s.upi?'\nUPI: '+s.upi:''}\nधन्यवाद.`:`Namaste ${p.name},\nThis is a reminder from *${s.firm}*. Your outstanding balance is *${money(b)}*.\nKindly arrange payment at the earliest.${s.upi?'\nUPI: '+s.upi:''}\nThank you.`}
+_mo.observe(document.body,_trCfg);trNode(document.body);
+
+/* ================= start ================= */
+initPerms();render();showLock();
+</script>
+</body>
+</html>

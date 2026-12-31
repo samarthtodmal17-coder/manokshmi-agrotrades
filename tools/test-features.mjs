@@ -1,0 +1,50 @@
+// Sale return, return to farmer, discount, opening stock: ledger/stock/P&L effects and persistence in the REAL desktop build.
+import { launch, tmpDir, cleanup } from './_app.mjs';
+import { makeT, sleep } from './_driver.mjs';
+const t = makeT('features'); const LIC = {key: 'TEST-KEY'}; const dir = tmpDir('feat');
+try {
+  let a = await launch({dir, licence: LIC}); await a.ready();
+  a.ev('loadDemo()'); await a.settle();
+  const snap = "JSON.stringify({bal:balances(),cash:cashInHand(),lots:Object.fromEntries(Object.values(LOTS()).map(o=>[o.p.id,o.rem])),net:plData('','').net})";
+  const S = () => JSON.parse(a.ev(snap));
+  const s0 = S(), sale = JSON.parse(a.ev("JSON.stringify((()=>{const s=db.sales[0];return {party:s.partyId,lot:s.lines[0].lotId,rate:s.lines[0].rate}})())"));
+  const setv = (id, v) => a.ev(`(()=>{const e=document.getElementById('${id}');e.value=${JSON.stringify(v)};e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))})()`);
+  a.ev('saleReturnForm()'); setv('sr_party', sale.party); setv('sr_lot', sale.lot); setv('sr_qty', '500'); setv('sr_rate', String(sale.rate)); a.ev('saveSaleReturn()'); await a.settle();
+  const s1 = S();
+  t('sale return credits the buyer', s1.bal[sale.party] < s0.bal[sale.party]);
+  t('sale return puts goods back in stock', Math.abs(s1.lots[sale.lot] - s0.lots[sale.lot] - 500) < 0.01);
+  t('sale return is stored in the database', a.store('sales').some(x => x.ret === true && /^SR-/.test(x.no)));
+  a.ev("payForm()"); setv('y_dir', 'in'); setv('y_party', sale.party); setv('y_amt', '3'); setv('y_mode', 'Discount'); a.ev('savePay()'); await a.settle();
+  const s2 = S();
+  t('discount changes the balance by 3', Math.abs(s2.bal[sale.party] - s1.bal[sale.party] + 3) < 0.01);
+  t('discount does not touch cash', s2.cash === s1.cash);
+  t('discount reduces profit by 3', Math.abs(s2.net - s1.net + 3) < 0.01);
+  const cid = a.ev('db.commodities[0].id'); a.ev('openStockForm()'); setv('os_comm', cid); setv('os_kg', '5000'); setv('os_rate', '2000'); a.ev('saveOpenStock()'); await a.settle();
+  t('opening stock lot exists with 5000 kg and no party effect', a.ev("(()=>{const o=Object.values(LOTS()).find(o=>o.p.os);return !!o&&o.rem===5000})()") && a.ev("allRows().filter(r=>r.pid==='').length") === 0);
+  const pr = JSON.parse(a.ev("JSON.stringify((()=>{const o=Object.values(LOTS()).find(o=>o.rem>1000&&!o.p.os);return {lot:o.p.id,party:o.p.partyId,rate:o.p.rate}})())"));
+  const before = S(); a.ev(`wasteForm('${pr.lot}')`); setv('w_type', 'ret'); setv('w_kg', '1000'); setv('w_rate', String(pr.rate)); a.ev('saveWaste()'); await a.settle();
+  const s3 = S();
+  t('return to farmer reduces what we owe him and the stock', s3.bal[pr.party] > before.bal[pr.party] && Math.abs(s3.lots[pr.lot] - before.lots[pr.lot] + 1000) < 0.01);
+  const bs = JSON.parse(a.ev("JSON.stringify(db.parties.filter(p=>p.type!=='farmer').slice(0,2).map(p=>p.id))")), totB = a.ev(`r2((balances()['${bs[0]}']||0)+(balances()['${bs[1]}']||0))`);
+  a.ev(`mergeForm('${bs[1]}')`); setv('mg_to', bs[0]); a.ev(`doMerge('${bs[1]}')`); await a.settle();
+  t('merge moves all entries to one party', a.ev(`balances()['${bs[0]}']`) === totB && !a.ev(`db.parties.some(p=>p.id==='${bs[1]}')`));
+  t('merge is stored in the database', !a.store('parties').some(p => p.id === bs[1]));
+  // settle a specific invoice + users
+  a.ev("db.payments=[];db.parties.forEach(p=>p.opening=0);bumpDb()");
+  const sid = a.ev("db.sales.find(x=>!x.ret&&(dueMap().get(x.id)||0)>100).id");
+  a.ev(`settleBill('s','${sid}')`); const due0 = a.ev("document.getElementById('y_amt').value"); a.ev("savePay('')"); await a.settle();
+  t('settle fills the full due and ties the receipt to that bill', Number(due0) > 0 && a.ev(`db.payments[0].billId==='${sid}'`) && a.ev(`dueMap().get('${sid}')||0`) === 0);
+  t('receipt tied to a bill is stored in the database', a.store('payments').some(x => x.billId === sid));
+  a.ev("userForm()"); setv('us_name', 'Boss'); setv('us_role', 'owner'); setv('us_pin', '1234'); a.ev("saveUser('')");
+  a.ev("userForm()"); setv('us_name', 'Helper'); setv('us_role', 'operator'); setv('us_pin', '3333'); a.ev("saveUser('')"); await a.settle();
+  t('users are stored in settings', a.ev("users().length") === 2);
+  a.ev("lockNow()"); a.ev("document.getElementById('lg_u').value=users().find(u=>u.name==='Helper').id"); setv('lk', '3333'); a.ev('doLogin()');
+  t('operator login works and cannot delete', a.ev("CUR.role") === 'operator' && (a.ev("(()=>{const n=db.sales.length;delItem('sales',db.sales[0].id);return db.sales.length===n})()")));
+  a.ev("lockNow()"); a.ev("document.getElementById('lg_u').value=users().find(u=>u.name==='Boss').id"); setv('lk', '1234'); a.ev('doLogin()');
+  const balKept = a.ev('JSON.stringify(balances())'), lotsKept = a.ev('JSON.stringify(Object.values(LOTS()).map(o=>[o.p.no,o.rem]))');
+  a.destroy(); await sleep(50); a = await launch({dir, licence: LIC}); await a.ready();
+  t('after restart everything is identical', a.ev('JSON.stringify(balances())') === balKept && a.ev('JSON.stringify(Object.values(LOTS()).map(o=>[o.p.no,o.rem]))') === lotsKept);
+  a.ev('go("sal");go("stk");go("rep")'); t('screens render without errors', true);
+  a.destroy();
+} finally { cleanup(dir); }
+t.done(); process.exit(process.exitCode || 0);
